@@ -1,0 +1,10 @@
+# Instructions for Claude in this project
+
+1. At the start of every session, read `CONTEXT.md` fully, then `docs/decision_log.md`. Continue from "Next actions" in `CONTEXT.md`.
+2. At the end of every session (or when the owner says "update context"), update `CONTEXT.md`: Current status, Phase checklist, Next actions, Open questions, and add a Session log entry (newest first). Log decisions in `docs/decision_log.md`.
+3. Git: **never add Claude or any AI as author or co-author. No `Co-Authored-By` lines, no "Generated with Claude" lines** in commit messages or PRs. Prefer to let the owner run `git commit` and `git push` themselves.
+4. Never commit `Datasets/`, audio, checkpoints, PDFs, or private speaker data (see `.gitignore`).
+5. Working plan = `project end to end plan/tn_e_sevai_tanglish_asr_solo_start_guide.md`. Scope and schedule in `CONTEXT.md` override it where they differ (1-month deadline, core scope).
+6. Owner's machine: MacBook Air M5 (use `mps` for local Whisper inference). Training runs on Kaggle GPUs; write training code as Kaggle notebooks/scripts that checkpoint often and can resume.
+7. Never touch the test split for tuning. Log every test run in `logs/test_access_log.md`.
+8. Explain steps simply; the owner is a student finishing fast.

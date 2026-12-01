@@ -1,0 +1,12 @@
+# Local Mac env (Python 3.12, Apple Silicon / MPS). Exact versions pinned in requirements.lock.txt
+torch
+torchaudio
+transformers
+peft
+accelerate
+datasets
+jiwer
+soundfile
+numpy
+pandas
+gradio

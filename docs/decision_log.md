@@ -12,3 +12,6 @@ One line per decision. Never delete; if a decision changes, add a new entry that
 | D-006 | 2026-12-01 | Owner transcribes all clips; friend independently transcribes test clips; test typed by hand, train/dev from Whisper draft | Gives a human-agreement number; draft would bias the answer key |
 | D-007 | 2026-12-01 | Both collectors record speakers in all three splits, same recorder and cards | Avoid mixing up collector/equipment with gender |
 | D-008 | 2026-12-01 | Git commits by owner only; no AI co-author lines | Owner's instruction |
+| D-009 | 2026-12-01 | Local env = `.venv` with Python 3.12 (not system 3.15); exact versions in `requirements.lock.txt` | PyTorch/ML packages lag new Python versions; pinned versions make runs repeatable |
+| D-010 | 2026-12-01 | Smoke tests and any local checks use SPRING `dev`, never `eval` | Keep the test split untouched for tuning (CLAUDE.md rule 7) |
+| D-011 | 2026-12-01 | P8 will drop SPRING clips whose text length does not fit duration (chars/sec filter, thresholds set on train) | About 1.5 % of segments have mismatched text (e.g. swapped on overlapping turns); these would teach wrong labels |
