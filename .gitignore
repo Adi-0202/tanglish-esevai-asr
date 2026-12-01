@@ -1,0 +1,39 @@
+# --- Big data: never commit ---
+Datasets/
+data/audio/
+data/raw/
+data/clips/
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.webm
+*.ogg
+
+# --- Models and training outputs ---
+checkpoints/
+models/
+runs/
+wandb/
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+
+# --- Reference papers (copyrighted; keep local only) ---
+speech processing ref and base paper/
+*.pdf
+
+# --- Private speaker data (consent forms, real names) ---
+data/private/
+
+# --- Python / OS / editors ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+.env
+.vscode/
+.idea/
