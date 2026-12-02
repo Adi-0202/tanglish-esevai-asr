@@ -9,6 +9,11 @@ data/clips/
 *.m4a
 *.webm
 *.ogg
+*.aac
+*.amr
+*.3gp
+*.opus
+*.wma
 
 # --- Models and training outputs ---
 checkpoints/

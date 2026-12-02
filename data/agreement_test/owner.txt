@@ -1,0 +1,20 @@
+agr_01: e-sevai portal ல login பண்ணும்போது OTP வரல
+agr_02: 60 rupees pay பண்ண fees க்கு ஆனா payment failed நு வருது 
+agr_03: nativity certificate க்கு எந்தெந்த documents வேணும் like aadhar ration card அந்த மாதிரி வேணுமா இல்ல எப்படி
+agr_04: application number வந்து TN-60318-20451 அதோட status என்ன
+agr_05: photo வும் and signature வும் JPEG format ல upload பண்ணனும்
+agr_06: income certificate வரதுக்கு எவ்வளவு நாள் ஆகும் like minimum ஒரு 15 days குள்ள வந்துருமா இல்ல எப்படி
+agr_07: smart card ல என் பேரு தப்பா இருக்கு
+agr_08: பட்டா transfer பண்ண முடியுமா தமிழ் நிலம் ல
+agr_09: CAN number வந்து என்னோட mobile number க்கு link ஆகல
+agr_10: REV-103 என்ன பண்ணும் அப்புறம் அதோட service charge எவ்வளவு 
+agr_11: புதுமைப் பெண் scholarship க்கு eligibility என்ன
+agr_12: EB bill அப்புறம் அதோட service number வும் சேர்த்து எடுத்துட்டு வாங்க அப்பா
+agr_13: application reject ஆயிடுச்சு இப்ப அந்த application வந்து reapply பண்ணனும்
+agr_14: VAO இல்லனா taluk office ல sign பண்ணுவாங்களா i mean certificate sign பண்ணுவாங்களா
+agr_15: acknowledgement slip அ PDF ஆ எங்க download பண்றது
+agr_16: 98765 43210
+agr_17: SIH website ல காலையில இருந்து server error
+agr_18: first graduate certificate வந்து எப்படின்னு தெரியுமா
+agr_19: learners licence க்கு fee வேணும் அப்புறம் வந்து நீங்க எந்த date ல எடுக்கணும்னு சொன்னீங்கன்னா அதுக்கு தகுந்த மாதிரி நம்ம எடுத்துக்கலாம்
+agr_20: FIR status எப்படி online ல பாக்குறது

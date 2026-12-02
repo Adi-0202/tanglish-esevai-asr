@@ -1,0 +1,223 @@
+id,word,type,group,other_spellings,meaning,source_link,date_checked,status,role
+G001,community certificate,certificate,A,caste certificate,REV-101,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G002,nativity certificate,certificate,A,,REV-102,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G003,income certificate,certificate,A,,REV-103,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G004,first graduate certificate,certificate,A,no graduate certificate,REV-104 (official name: No Graduate Certificate),https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G005,deserted woman certificate,certificate,A,,REV-105,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G006,agricultural income certificate,certificate,A,,REV-106,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G007,family migration certificate,certificate,A,,REV-107,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G008,unemployment certificate,certificate,A,,REV-108,https://it.tn.gov.in/en/node/162,2026-12-01,checked,dev_unseen
+G009,widow certificate,certificate,A,,REV-109,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G010,birth certificate,certificate,A,,REV-110 / COC-101,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G011,death certificate,certificate,A,,REV-112 / COC-102,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G012,old age pension,scheme,A,OAP,REV-201,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G013,widow pension,scheme,A,,REV-202,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G014,disability pension,scheme,A,handicapped pension,REV-203/204,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G015,unmarried women pension,scheme,A,,REV-206,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G016,petition,scheme,A,grievance day petition,REV-701,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G017,marriage assistance,scheme,A,,"SWN-201..207, WDA-201",https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G018,girl child protection scheme,scheme,A,,SWN-202/203,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G019,legal heir certificate,certificate,A,legal heirship certificate,legal heirs of a dead person,https://tnesevai.tn.gov.in/,,to_verify,seen
+G020,residence certificate,certificate,A,,,https://tnesevai.tn.gov.in/,,to_verify,seen
+G021,solvency certificate,certificate,A,,financial capacity proof,https://tnesevai.tn.gov.in/,,to_verify,test_unseen
+G022,OBC certificate,certificate,A,,central govt jobs/education,https://tnesevai.tn.gov.in/,,to_verify,seen
+G023,EWS certificate,certificate,A,,economically weaker section,https://tnesevai.tn.gov.in/,,to_verify,seen
+G024,inter caste marriage certificate,certificate,A,,,https://tnesevai.tn.gov.in/,,to_verify,seen
+G025,small farmer certificate,certificate,A,,,https://tnesevai.tn.gov.in/,,to_verify,seen
+G026,pension,scheme,A,,generic,https://tnesevai.tn.gov.in/,,to_verify,seen
+G027,தாசில்தார்,tamil_word,A,tahsildar,taluk revenue officer,,,generic,seen
+G028,VAO,acronym,A,,village administrative officer,,,generic,seen
+G029,RI,acronym,A,,revenue inspector,,,generic,seen
+G030,taluk office,portal_word,A,,,,,generic,seen
+G031,collector office,portal_word,A,,,,,generic,seen
+G032,REV-101,code,A,,Community Certificate,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G033,REV-102,code,A,,Nativity Certificate,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G034,REV-103,code,A,,Income Certificate,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G035,REV-104,code,A,,No Graduate Certificate,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G036,REV-105,code,A,,Deserted Woman Certificate,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G037,REV-106,code,A,,Agricultural Income Certificate,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G038,REV-107,code,A,,Family Migration Certificate,https://it.tn.gov.in/en/node/162,2026-12-01,checked,test_unseen
+G039,REV-108,code,A,,Unemployment Certificate,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G040,REV-109,code,A,,Widow Certificate,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G041,REV-110,code,A,,Print out of Birth Certificate for Revenue Villages,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G042,REV-112,code,A,,Print out of Death Certificate for Revenue Villages,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G043,REV-201,code,A,,Indira Gandhi National Old Age Pension Scheme,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G044,REV-202,code,A,,Indira Gandhi National Widow Pension Scheme,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G045,REV-203,code,A,,Indira Gandhi National Disability Pension Scheme,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G046,REV-204,code,A,,Physically Handicapped Pension scheme,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G047,REV-205,code,A,,Destitute Deserted Wives Pension Scheme,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G048,REV-206,code,A,,Unmarried Women Pension Scheme,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G049,REV-207,code,A,,Destitute Widow Pension Scheme,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G050,REV-501,code,D,,Tamil Nilam - Full Field Patta Transfer,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G051,REV-502,code,D,,Tamil Nilam - Joint Patta Transfer,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G052,REV-503,code,D,,Tamil Nilam - Subdivision,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G053,REV-701,code,D,,Grievance Day Petition,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G054,REV-702,code,D,,Tamil Nilam - Extract of Areg,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G055,REV-703,code,D,,Tamil Nilam - Extract of Chitta,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G056,SWN-201,code,B,,Annai Terasa Ammaiyar Ninaivu Orphan Girl Marriage Assistance scheme,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G057,SWN-202,code,B,,Girl Child Protection Scheme- I,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G058,SWN-203,code,B,,Girl Child Protection Scheme- II,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G059,SWN-204,code,B,,Dharmambal Ammaiyar Ninaivu Widow Re-marriage Assistance scheme,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G060,SWN-205,code,B,,Dr. Muthulakshmi Reddy Ninaivu Intercaste Marriage Assistance scheme,https://it.tn.gov.in/en/node/162,2026-12-01,checked,test_unseen
+G061,SWN-206,code,B,,EVR Maniammaiyar Ninaivu Widow Daughter Marriage Assistance scheme,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G062,SWN-207,code,B,,Moovalur Ramamirtham Ammaiyar Ninaivu Marriage Assistance scheme,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G063,PDS-501,code,C,,Apply for New Card,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G064,PDS-502,code,C,,Card Mutation,https://it.tn.gov.in/en/node/162,2026-12-01,checked,dev_unseen
+G065,PDS-504,code,C,,Printing of Smart Card,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G066,CSC-024,code,C,,PDS Aadhaar Enrollment,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G067,TEB-601,code,D,,Electricity Bill Payment,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G068,TNP-701,code,D,,CSR Status,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G069,TNP-702,code,D,,FIR Status,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G070,TNP-703,code,D,,Online Complaint Registration,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G071,STA-301,code,D,,Booking Appointment for Driving license,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G072,STA-501,code,D,,Learner's licence Online application,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G073,EMP-503,code,C,,Application for Registration,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G074,EMP-504,code,C,,Application for Renewal,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G075,IGR-301,code,D,,Online appointment for Marriage/ Document registration,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G076,CTP-601,code,D,,Challan Payment,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G077,COC-101,code,D,,Printing of Birth Certificate,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G078,CMW-601,code,D,,Water and Sewerage Tax,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G079,CSD-702,code,D,,Consumer complaint related to PDS,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G080,புதுமைப் பெண்,scheme,B,pudhumai penn,Rs 1000/month for girls from govt schools,https://dte.tn.gov.in/pudhumai-penn-schemes,,to_verify,seen
+G081,தமிழ்ப் புதல்வன்,scheme,B,tamil pudhalvan; தமிழ் புதல்வன்,Rs 1000/month for boys from govt schools,https://dte.tn.gov.in/tamil-pudhalvan,,to_verify,test_unseen
+G082,நான் முதல்வன்,scheme,B,naan mudhalvan,skilling portal,https://www.naanmudhalvan.tn.gov.in/,,to_verify,seen
+G083,மகளிர் உரிமைத் தொகை,scheme,B,magalir urimai thogai; kalaignar magalir urimai thogai,Rs 1000/month for women heads of family,,,generic,seen
+G084,காலை உணவுத் திட்டம்,scheme,B,breakfast scheme,CM breakfast scheme for school children,,,generic,seen
+G085,scholarship,portal_word,B,,,https://www.tnscholarships.tn.gov.in/,,to_verify,seen
+G086,post matric scholarship,scheme,B,post-matric,,https://www.tnscholarships.tn.gov.in/,,to_verify,seen
+G087,pre matric scholarship,scheme,B,pre-matric,,https://www.tnscholarships.tn.gov.in/,,to_verify,seen
+G088,UMIS,acronym,B,,university management information system (student ID for scholarships),https://www.tnscholarships.tn.gov.in/,,to_verify,test_unseen
+G089,EMIS,acronym,B,,school student ID number,https://www.tnscholarships.tn.gov.in/,,to_verify,dev_unseen
+G090,SSP,acronym,B,,state scholarship portal,https://www.tnscholarships.tn.gov.in/,,to_verify,seen
+G091,bonafide certificate,certificate,B,bonafide,,https://www.tnscholarships.tn.gov.in/,,to_verify,seen
+G092,transfer certificate,certificate,B,,,https://www.tnscholarships.tn.gov.in/,,to_verify,seen
+G093,TC,acronym,B,,transfer certificate,https://www.tnscholarships.tn.gov.in/,,to_verify,seen
+G094,mark sheet,portal_word,B,marksheet,,,,generic,seen
+G095,fee receipt,portal_word,B,,,,,generic,seen
+G096,bank passbook,portal_word,B,passbook,,,,generic,seen
+G097,IFSC code,acronym,B,,,https://www.tnscholarships.tn.gov.in/,,to_verify,seen
+G098,bank account number,portal_word,B,account number,,,,generic,seen
+G099,DBT,acronym,B,,direct benefit transfer,https://www.tnscholarships.tn.gov.in/,,to_verify,seen
+G100,NPCI,acronym,B,NPCI mapping,bank-aadhaar mapping for DBT,https://www.tnscholarships.tn.gov.in/,,to_verify,test_unseen
+G101,aadhaar seeding,portal_word,B,,link aadhaar to bank account,,,generic,seen
+G102,first graduate,portal_word,B,,first in family to graduate,,,generic,seen
+G103,college,portal_word,B,,,,,generic,seen
+G104,hostel,portal_word,B,,,,,generic,seen
+G105,free bus pass,portal_word,B,bus pass,,,,generic,seen
+G106,CAN,acronym,C,CAN number,common application number (e-Sevai citizen ID),https://tnesevai.tn.gov.in/,,to_verify,seen
+G107,OTP,acronym,C,,one time password,,,generic,seen
+G108,aadhaar,portal_word,C,aadhar; aadhaar card,,,,generic,seen
+G109,aadhaar number,portal_word,C,,,,,generic,seen
+G110,e-sevai,portal_word,C,esevai; இ-சேவை,,https://tnesevai.tn.gov.in/,,to_verify,seen
+G111,e-sevai centre,portal_word,C,e-sevai center,,https://tnesevai.tn.gov.in/,,to_verify,seen
+G112,TNEGA,acronym,C,TNeGA,TN e-Governance Agency,https://tnega.tn.gov.in/,,to_verify,seen
+G113,TNPDS,acronym,C,,TN public distribution system portal,https://www.tnpds.gov.in/,,to_verify,seen
+G114,PDS,acronym,C,,public distribution system,https://www.tnpds.gov.in/,,to_verify,seen
+G115,smart card,portal_word,C,ration smart card,,https://www.tnpds.gov.in/,,to_verify,seen
+G116,ration card,portal_word,C,family card,,https://www.tnpds.gov.in/,,to_verify,seen
+G117,ration shop,portal_word,C,,,https://www.tnpds.gov.in/,,to_verify,seen
+G118,card mutation,portal_word,C,,PDS-502: add/remove member,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G119,new card,portal_word,C,,PDS-501,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G120,CSC,acronym,C,,common service centre,,,generic,seen
+G121,digilocker,portal_word,C,DigiLocker,govt document wallet,https://www.digilocker.gov.in/,,to_verify,test_unseen
+G122,e-district,portal_word,C,,,,,generic,seen
+G123,mobile number,portal_word,C,,,,,generic,seen
+G124,email ID,portal_word,C,,,,,generic,seen
+G125,login,portal_word,C,,,,,generic,seen
+G126,logout,portal_word,C,,,,,generic,seen
+G127,password,portal_word,C,,,,,generic,seen
+G128,username,portal_word,C,,,,,generic,seen
+G129,captcha,portal_word,C,,,,,generic,seen
+G130,acknowledgement,portal_word,C,acknowledgment,,,,generic,seen
+G131,acknowledgement slip,portal_word,C,acknowledgment,,,,generic,seen
+G132,application number,portal_word,C,,,,,generic,seen
+G133,application status,portal_word,C,,,,,generic,seen
+G134,reference number,portal_word,C,,,,,generic,seen
+G135,transaction ID,portal_word,C,,,,,generic,seen
+G136,UPI,acronym,C,,,,,generic,seen
+G137,net banking,portal_word,C,,,,,generic,seen
+G138,debit card,portal_word,C,,,,,generic,seen
+G139,payment,portal_word,C,,,,,generic,seen
+G140,payment failed,portal_word,C,,,,,generic,seen
+G141,receipt,portal_word,C,,,,,generic,seen
+G142,digital signature,portal_word,C,,,,,generic,seen
+G143,QR code,acronym,C,,,,,generic,seen
+G144,download,portal_word,C,,,,,generic,seen
+G145,upload,portal_word,C,,,,,generic,seen
+G146,PDF,acronym,C,,,,,generic,seen
+G147,JPEG,acronym,C,,,,,generic,seen
+G148,file size,portal_word,C,,,,,generic,seen
+G149,KB,acronym,C,,,,,generic,seen
+G150,scan,portal_word,C,,,,,generic,seen
+G151,xerox,portal_word,C,,,,,generic,seen
+G152,self attested,portal_word,C,,,,,generic,seen
+G153,rejected,portal_word,C,,,,,generic,seen
+G154,pending,portal_word,C,,,,,generic,seen
+G155,approved,portal_word,C,,,,,generic,seen
+G156,verification,portal_word,C,,,,,generic,seen
+G157,objection,portal_word,C,,,,,generic,seen
+G158,SMS,acronym,C,,,,,generic,seen
+G159,register,portal_word,C,,,,,generic,seen
+G160,profile update,portal_word,C,,,,,generic,seen
+G161,print,portal_word,C,,,,,generic,seen
+G162,photo,portal_word,C,,,,,generic,seen
+G163,signature,portal_word,C,,,,,generic,seen
+G164,address proof,portal_word,C,,,,,generic,seen
+G165,ID proof,acronym,C,,,,,generic,seen
+G166,renewal,portal_word,C,,,,,generic,seen
+G167,name correction,portal_word,C,,,,,generic,seen
+G168,date of birth,portal_word,C,,,,,generic,seen
+G169,DOB,acronym,C,,,,,generic,seen
+G170,website,portal_word,C,,,,,generic,seen
+G171,portal,portal_word,C,,,,,generic,seen
+G172,server,portal_word,C,,,,,generic,seen
+G173,error,portal_word,C,,,,,generic,seen
+G174,helpline,portal_word,C,,,,,generic,seen
+G175,toll free number,portal_word,C,,,,,generic,seen
+G176,token,portal_word,C,,,,,generic,seen
+G177,queue,portal_word,C,,,,,generic,seen
+G178,operator,portal_word,C,,,,,generic,seen
+G179,service charge,portal_word,C,,,,,generic,seen
+G180,fee,portal_word,C,,,,,generic,seen
+G181,தமிழ் நிலம்,portal_word,D,tamil nilam,TN land records portal,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G182,பட்டா,tamil_word,D,patta,land ownership record,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G183,சிட்டா,tamil_word,D,chitta,"land extract (owner, area)",https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G184,அடங்கல்,tamil_word,D,adangal,village crop/land register extract,https://eservices.tn.gov.in/,,to_verify,test_unseen
+G185,a-register,portal_word,D,A register; areg,REV-702 extract of A register,https://it.tn.gov.in/en/node/162,2026-12-01,checked,dev_unseen
+G186,FMB,acronym,D,FMB sketch,field measurement book,https://eservices.tn.gov.in/,,to_verify,test_unseen
+G187,patta transfer,portal_word,D,,REV-501,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G188,joint பட்டா,portal_word,D,joint patta,REV-502,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G189,subdivision,portal_word,D,sub division,REV-503,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G190,survey number,portal_word,D,SF number,,https://eservices.tn.gov.in/,,to_verify,seen
+G191,EC,acronym,D,encumbrance certificate,,https://tnreginet.gov.in/,,to_verify,seen
+G192,guideline value,portal_word,D,,govt land value,https://tnreginet.gov.in/,,to_verify,test_unseen
+G193,sub registrar office,portal_word,D,,,https://tnreginet.gov.in/,,to_verify,seen
+G194,document registration,portal_word,D,,IGR-301,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G195,marriage registration,portal_word,D,,IGR-301,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G196,challan,portal_word,D,,IGR-701 / CTP-601,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G197,TNEB,acronym,D,EB,TN electricity board,https://www.tnebltd.gov.in/,,to_verify,seen
+G198,TANGEDCO,acronym,D,,TN generation and distribution corp,https://it.tn.gov.in/en/node/162,2026-12-01,checked,dev_unseen
+G199,EB bill,portal_word,D,current bill,TEB-601,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G200,service number,portal_word,D,EB number; consumer number,EB connection number,https://www.tnebltd.gov.in/,,to_verify,seen
+G201,meter reading,portal_word,D,,,,,generic,seen
+G202,property tax,portal_word,D,,COC-603 / CMA-603,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G203,water tax,portal_word,D,water charges,CMW-601 / CMA-605,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G204,professional tax,portal_word,D,,COC-602,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G205,trade licence,portal_word,D,trade license,COC-401,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G206,metro water,portal_word,D,,CMW-601,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G207,CMCHIS,acronym,D,CM insurance,chief minister's comprehensive health insurance scheme,https://www.cmchistn.com/,,to_verify,test_unseen
+G208,insurance card,portal_word,D,,,https://www.cmchistn.com/,,to_verify,seen
+G209,FIR,acronym,D,FIR status,TNP-702,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G210,CSR,acronym,D,CSR status,TNP-701 community service register,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G211,online complaint,portal_word,D,,TNP-703,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G212,vehicle search,portal_word,D,,TNP-705,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G213,learners licence,portal_word,D,learner licence,STA-501,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G214,LLR,acronym,D,,learner's licence,https://tnsta.gov.in/,,to_verify,test_unseen
+G215,driving licence,portal_word,D,license,STA-301,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G216,RTO,acronym,D,,regional transport office,https://tnsta.gov.in/,,to_verify,seen
+G217,grievance,portal_word,D,,,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G218,consumer complaint,portal_word,D,,CSD-701/702,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G219,CM cell,portal_word,D,CM special cell,,,,generic,seen
+G220,முதல்வரின் முகவரி,scheme,D,mudhalvarin mugavari,CM grievance helpline/portal,,,generic,seen
+G221,employment registration,portal_word,D,employment office,EMP-503,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen
+G222,registration ID,portal_word,D,,EMP-502,https://it.tn.gov.in/en/node/162,2026-12-01,checked,seen

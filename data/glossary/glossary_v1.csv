@@ -1,0 +1,242 @@
+id,word,type,group,other_spellings,meaning,status,evidence,source_link,date_checked,role
+G001,EWS certificate,certificate,A,,economically weaker section,verified_variant,Issuance of Income and Asset Certificate for EWS (REV-121),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G002,OBC certificate,certificate,A,,central govt jobs/education,verified_variant,Other Backward Class (OBC) Certificate (REV-115),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G003,RI,acronym,A,,revenue inspector,verified,concerned Revenue Inspector (RI),https://tnesevai.tn.gov.in/Pages/ServiceList.aspx,2026-12-02,seen
+G004,VAO,acronym,A,,village administrative officer,verified_variant,(V.A.O) Village administrative officer,https://tnesevai.tn.gov.in/Pages/ServiceList.aspx,2026-12-02,seen
+G005,agricultural income certificate,certificate,A,,REV-106,verified,Agricultural Income Certificate (REV-106),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G006,birth certificate,certificate,A,,REV-110 / COC-101,verified,"Printing of Birth Certificate (COC-101, DPH-102)",https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G007,collector office,portal_word,A,,,spoken_only,not on pages read,,2026-12-02,seen
+G008,community certificate,certificate,A,caste certificate,REV-101,verified,Community Certificate (REV-101),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G009,death certificate,certificate,A,,REV-112 / COC-102,verified,"Printing of Death Certificate (COC-102, DPH-103)",https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G010,deserted woman certificate,certificate,A,,REV-105,verified,Deserted Woman Certificate (REV-105),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G011,destitute widow certificate,certificate,A,,REV-123,verified,Destitute Widow Certificate (REV-123),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G012,disability pension,scheme,A,handicapped pension,REV-206 Differently Abled Pension Scheme,verified_variant,Differently Abled Pension Scheme(DAPS) REV-206,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G013,family migration certificate,certificate,A,,REV-107,verified,Family Migration Certificate (REV-107),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G014,first graduate certificate,certificate,A,no graduate certificate,REV-104,verified,First Graduate Certificate (REV-104),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G015,girl child protection scheme,scheme,A,,SWN-202/203,old_list_only,Girl Child Protection Scheme- I (SWN-202),https://it.tn.gov.in/en/node/162,2026-12-01,seen
+G016,income certificate,certificate,A,,REV-103,verified,"Income Certificate (REV-103), timeline 15 days",https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G017,inter caste marriage certificate,certificate,A,,,verified,Inter-caste Marriage certificate (REV-113),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G018,legal heir certificate,certificate,A,legal heirship certificate,legal heirs of a dead person,verified,Legal Heir Certificate (REV-114),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G019,marriage assistance,scheme,A,,WDA-201,verified,Marriage Assistance (WDA-201),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G020,nativity certificate,certificate,A,,REV-102,verified,Nativity Certificate (REV-102),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G021,no male child certificate,certificate,A,,REV-119,verified,No Male Child Certificate (REV-119),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G022,old age pension,scheme,A,OAP,REV-201,verified,Indira Gandhi National Old Age Pension Scheme (IGNOPS) REV-201,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G023,pension,scheme,A,,generic,verified,... Pension Scheme (REV-201..206),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G024,petition,scheme,A,grievance day petition,REV-701,old_list_only,Grievance Day Petition (REV-701),https://it.tn.gov.in/en/node/162,2026-12-01,seen
+G025,residence certificate,certificate,A,,,verified,Residence Certificate (REV-116),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G026,small farmer certificate,certificate,A,,,verified_variant,Small / Marginal Farmer Certificate (REV-117),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G027,solvency certificate,certificate,A,,financial capacity proof,verified,Solvency Certificate (REV-118),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,test_unseen
+G028,taluk office,portal_word,A,,,verified_variant,field label 'Taluk',https://www.tnesevai.tn.gov.in/Citizen/Registration.aspx,2026-12-02,seen
+G029,unemployment certificate,certificate,A,,REV-108,verified,Unemployment Certificate (REV-108),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,dev_unseen
+G030,unmarried certificate,certificate,A,,REV-120,verified,Unmarried Certificate (REV-120),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G031,unmarried women pension,scheme,A,,REV-204,verified,Unmarried Women Pension Scheme (UWPS) REV-204,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G032,widow certificate,certificate,A,,REV-109,verified,Widow Certificate (REV-109),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G033,widow pension,scheme,A,,REV-202 Destitute Widow Pension Scheme,verified_variant,Destitute Widow Pension Scheme (DWPS) REV-202,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G034,தாசில்தார்,tamil_word,A,tahsildar,taluk revenue officer,spoken_only,not on pages read,https://tnesevai.tn.gov.in/Pages/ServiceList.aspx,2026-12-02,seen
+G035,REV-101,code,A,,Community Certificate,verified,REV-101 Community Certificate,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G036,REV-102,code,A,,Nativity Certificate,verified,REV-102 Nativity Certificate,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G037,REV-103,code,A,,Income Certificate,verified,REV-103 Income Certificate,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G038,REV-104,code,A,,First Graduate Certificate,verified,REV-104 First Graduate Certificate,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G039,REV-105,code,A,,Deserted Woman Certificate,verified,REV-105 Deserted Woman Certificate,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G040,REV-106,code,A,,Agricultural Income Certificate,verified,REV-106 Agricultural Income Certificate,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G041,REV-107,code,A,,Family Migration Certificate,verified,REV-107 Family Migration Certificate,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,test_unseen
+G042,REV-108,code,A,,Unemployment Certificate,verified,REV-108 Unemployment Certificate,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G043,REV-109,code,A,,Widow Certificate,verified,REV-109 Widow Certificate,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G044,REV-111,code,A,,Certificate for Loss of Educational Records due to Natural Disaster,verified,REV-111 Certificate for Loss of Educational Records due to Natural Disaster,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G045,REV-113,code,A,,Inter-caste Marriage certificate,verified,REV-113 Inter-caste Marriage certificate,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G046,REV-114,code,A,,Legal Heir Certificate,verified,REV-114 Legal Heir Certificate,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G047,REV-115,code,A,,Other Backward Class (OBC) Certificate,verified,REV-115 Other Backward Class (OBC) Certificate,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G048,REV-116,code,A,,Residence Certificate,verified,REV-116 Residence Certificate,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G049,REV-117,code,A,,Small / Marginal Farmer Certificate,verified,REV-117 Small / Marginal Farmer Certificate,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G050,REV-118,code,A,,Solvency Certificate,verified,REV-118 Solvency Certificate,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,test_unseen
+G051,REV-119,code,A,,No Male Child Certificate,verified,REV-119 No Male Child Certificate,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G052,REV-120,code,A,,Unmarried Certificate,verified,REV-120 Unmarried Certificate,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G053,REV-121,code,A,,Income and Asset Certificate for EWS,verified,REV-121 Income and Asset Certificate for EWS,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G054,REV-123,code,A,,Destitute Widow Certificate,verified,REV-123 Destitute Widow Certificate,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G055,REV-201,code,A,,Indira Gandhi National Old Age Pension Scheme (IGNOPS),verified,REV-201 Indira Gandhi National Old Age Pension Scheme (IGNOPS),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G056,REV-202,code,A,,Destitute Widow Pension Scheme (DWPS),verified,REV-202 Destitute Widow Pension Scheme (DWPS),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G057,REV-203,code,A,,Destitute Deserted Woman Pension Scheme (DDWPS),verified,REV-203 Destitute Deserted Woman Pension Scheme (DDWPS),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G058,REV-204,code,A,,Unmarried Women Pension Scheme (UWPS),verified,REV-204 Unmarried Women Pension Scheme (UWPS),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G059,REV-205,code,A,,Chief Minister Uzhavar Pathukapu Thittam (CMUPT),verified,REV-205 Chief Minister Uzhavar Pathukapu Thittam (CMUPT),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G060,REV-206,code,A,,Differently Abled Pension Scheme(DAPS),verified,REV-206 Differently Abled Pension Scheme(DAPS),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G061,DBT,acronym,B,,direct benefit transfer,verified,Cash incentive ... as DBT,https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/pudhumai-penn,2026-12-02,seen
+G062,EMIS,acronym,B,,"Educational Management Information System (school student ID, School Education Dept)",verified,"Educational Management Information System; official website of EMIS, School Education Department, Government of Tamil Nadu",https://emis.tnschools.gov.in/auth/login?returnUrl=%2Fdashboard,2026-12-02,dev_unseen
+G063,IFSC code,acronym,B,,,spoken_only,not on official pages read,,2026-12-02,seen
+G064,NPCI,acronym,B,NPCI mapping,bank-aadhaar mapping for DBT,spoken_only,not on official pages read,,2026-12-02,seen
+G065,SSP,acronym,B,,state scholarship portal,site_down,ssp.tn.gov.in certificate expired,https://ssp.tn.gov.in/,2026-12-02,seen
+G066,TC,acronym,B,,transfer certificate,spoken_only,short form not seen,,2026-12-02,seen
+G067,UMIS,acronym,B,,university management information system (student ID for scholarships),verified,UMIS-University Management and Information System,https://umis.tn.gov.in/,2026-12-02,test_unseen
+G068,aadhaar seeding,portal_word,B,,link aadhaar to bank account,spoken_only,not on official pages read,,2026-12-02,seen
+G069,bank account number,portal_word,B,account number,,verified_variant,paid ... directly into their bank account,https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/pudhumai-penn,2026-12-02,seen
+G070,bank passbook,portal_word,B,passbook,,verified_variant,First page of bank pass book,https://tnesevai.tn.gov.in/Pages/ServiceList.aspx,2026-12-02,seen
+G071,bonafide certificate,certificate,B,bonafide,,verified,Bonafide Certificate,https://tnesevai.tn.gov.in/Pages/ServiceList.aspx,2026-12-02,seen
+G072,college,portal_word,B,,,verified,recognized Institutions / Colleges,https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/pudhumai-penn,2026-12-02,seen
+G073,fee receipt,portal_word,B,,,spoken_only,not on pages read,,2026-12-02,seen
+G074,first graduate,portal_word,B,,first in family to graduate,verified,First Graduate Certificate,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G075,free bus pass,portal_word,B,bus pass,,spoken_only,not on pages read,,2026-12-02,seen
+G076,hostel,portal_word,B,,,spoken_only,not on pages read,,2026-12-02,seen
+G077,mark sheet,portal_word,B,marksheet,,verified,Mark sheet,https://tnesevai.tn.gov.in/Pages/ServiceList.aspx,2026-12-02,seen
+G078,post matric scholarship,scheme,B,post-matric,,site_down,ssp.tn.gov.in certificate expired,https://ssp.tn.gov.in/,2026-12-02,seen
+G079,pre matric scholarship,scheme,B,pre-matric,,site_down,ssp.tn.gov.in certificate expired,https://ssp.tn.gov.in/,2026-12-02,seen
+G080,scholarship,portal_word,B,,,verified,eligible ... in addition to other scholarships,https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/pudhumai-penn,2026-12-02,seen
+G081,transfer certificate,certificate,B,,,verified,Applicant Transfer Certificate,https://tnesevai.tn.gov.in/Pages/ServiceList.aspx,2026-12-02,seen
+G082,zero balance account,portal_word,B,,,verified,open 'zero balance' bank account,https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/pudhumai-penn,2026-12-02,seen
+G083,காலை உணவு திட்டம்,scheme,B,முதலமைச்சரின் காலை உணவு திட்டம்; breakfast scheme,CM breakfast scheme for school children,verified,Tamil menu 'முதலமைச்சரின் காலை உணவு திட்டம்',https://www.tnsocialwelfare.tn.gov.in/ta (Tamil menu),2026-12-02,seen
+G084,தமிழ் புதல்வன்,scheme,B,தமிழ்ப் புதல்வன்; tamil pudhalvan; tamizh pudhalvan; tamil puthalvan,Rs 1000/month for boys from govt Tamil-medium schools; apply via UMIS,verified,Tamil Pudhalvan; Tamil menu 'தமிழ் புதல்வன் திட்டம்',https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/tamil-pudhalvan ; https://www.tnsocialwelfare.tn.gov.in/ta (Tamil menu),2026-12-02,test_unseen
+G085,நான் முதல்வன்,scheme,B,naan mudhalvan,skilling portal,verified_variant,Naan Mudhalvan (English only),https://www.tnskill.tn.gov.in/naan-mudhalvan/,2026-12-02,seen
+G086,புதுமை பெண்,scheme,B,புதுமைப் பெண்; pudhumai penn; moovalur ramamirtham ammaiyar higher education assurance scheme,Rs 1000/month for girls from govt schools; apply via Penkalvi,verified,PUDHUMAI PENN; Tamil menu 'புதுமை பெண்',https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/pudhumai-penn ; https://www.tnsocialwelfare.tn.gov.in/ta (Tamil menu),2026-12-02,seen
+G087,பெண்கல்வி,portal_word,B,penkalvi,portal for Pudhumai Penn applications,verified_variant,online portal 'Penkalvi',https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/pudhumai-penn,2026-12-02,seen
+G088,மகளிர் உரிமைத் தொகை,scheme,B,magalir urimai thogai; kalaignar magalir urimai thogai,Rs 1000/month for women heads of family,site_down,kmut.tn.gov.in certificate expired; only news sites,https://kmut.tn.gov.in/,2026-12-02,seen
+G089,AAY,acronym,C,,Antyodaya ration card type,verified,AAY / PHH-குடும்ப அட்டை,https://www.tnpds.gov.in/pages/home,2026-12-02,seen
+G090,CAN,acronym,C,CAN number,Citizen Access Number (e-Sevai citizen ID),verified_variant,CAN is Citizen Access Number required to avail all e-Sevai services,https://tnesevai.tn.gov.in/Pages/FAQ.aspx,2026-12-02,seen
+G091,CSC,acronym,C,,common service centre,verified,Common Service Centers (CSC's),https://tnesevai.tn.gov.in/Default.aspx,2026-12-02,seen
+G092,DOB,acronym,C,,,generic,common word; no official source needed,,,seen
+G093,ID proof,acronym,C,,,generic,common word; no official source needed,,,seen
+G094,JPEG,acronym,C,,,verified,Signature ... (in Jpeg format),https://tnesevai.tn.gov.in/Pages/ServiceList.aspx,2026-12-02,seen
+G095,KB,acronym,C,,,generic,common word; no official source needed,,,seen
+G096,KYC,acronym,C,e-KYC,fingerprint/iris check at ration shop,verified,e-KYC மேற்கொள்ளுமாறு,https://www.tnpds.gov.in/pages/home,2026-12-02,seen
+G097,OTP,acronym,C,,one time password,verified,Generate OTP / Confirm OTP,https://tnesevai.tn.gov.in/Pages/FAQ.aspx,2026-12-02,seen
+G098,PAN card,portal_word,C,,,verified,PAN Card,https://tnesevai.tn.gov.in/Pages/ServiceList.aspx,2026-12-02,seen
+G099,PDF,acronym,C,,,verified,in pdf format,https://tnesevai.tn.gov.in/Pages/ServiceList.aspx,2026-12-02,seen
+G100,PDS,acronym,C,,public distribution system,verified,Public Distribution System; SMS code 'PDS 101',https://www.tnpds.gov.in/pages/home,2026-12-02,seen
+G101,PHH,acronym,C,,priority household ration card type,verified,AAY / PHH-குடும்ப அட்டை,https://www.tnpds.gov.in/pages/home,2026-12-02,seen
+G102,QR code,acronym,C,,,generic,common word; no official source needed,,,seen
+G103,SMS,acronym,C,,,generic,common word; no official source needed,,,seen
+G104,TNEGA,acronym,C,TNeGA,TN e-Governance Agency,verified_variant,"TNeGA, Tamil Nadu e-Governance Agency",https://tnesevai.tn.gov.in/Default.aspx,2026-12-02,seen
+G105,TNPDS,acronym,C,,TN public distribution system portal,verified_variant,site domain tnpds.gov.in (Public Distribution System),https://www.tnpds.gov.in/pages/home,2026-12-02,seen
+G106,UPI,acronym,C,,,generic,common word; no official source needed,,,seen
+G107,aadhaar,portal_word,C,aadhar; aadhaar card,,verified,Aadhaar Card (also spelled 'Aadhar Card' on same page),https://tnesevai.tn.gov.in/Pages/ServiceList.aspx,2026-12-02,seen
+G108,aadhaar number,portal_word,C,,,verified_variant,Aadhar No / ஆதார் எண்,https://www.tnesevai.tn.gov.in/Citizen/Registration.aspx,2026-12-02,seen
+G109,acknowledgement,portal_word,C,acknowledgment,,verified_variant,Tamil: ஒப்புகை சீட்டு,https://tnesevai.tn.gov.in/Default.aspx,2026-12-02,seen
+G110,acknowledgement slip,portal_word,C,acknowledgment,,verified_variant,Tamil: ஒப்புகை சீட்டு வழங்கப்படும்,https://tnesevai.tn.gov.in/,2026-12-02,seen
+G111,address proof,portal_word,C,,,verified,Address Proof,https://tnesevai.tn.gov.in/Pages/ServiceList.aspx,2026-12-02,seen
+G112,application number,portal_word,C,,,verified,enter your application number to check the status,https://tnesevai.tn.gov.in/Pages/FAQ.aspx,2026-12-02,seen
+G113,application status,portal_word,C,,,verified,Application Status / விண்ணப்ப நிலை,https://eservices.tn.gov.in/,2026-12-02,seen
+G114,approved,portal_word,C,,,generic,common word; no official source needed,,,seen
+G115,captcha,portal_word,C,,,verified,Captcha Code,https://tnesevai.tn.gov.in/Default.aspx,2026-12-02,seen
+G116,card mutation,portal_word,C,,PDS-502: add/remove member,verified,Card Mutation (PDS-502),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G117,check status,portal_word,C,,,verified,Check Status tab,https://tnesevai.tn.gov.in/Pages/FAQ.aspx,2026-12-02,seen
+G118,date of birth,portal_word,C,,,generic,common word; no official source needed,,,seen
+G119,debit card,portal_word,C,,,verified,furnish the debit card,https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/pudhumai-penn,2026-12-02,seen
+G120,digilocker,portal_word,C,DigiLocker,govt document wallet,verified,"DigiLocker | Access, Share & Verify Digital Documents",https://www.digilocker.gov.in/,2026-12-02,test_unseen
+G121,digital signature,portal_word,C,,,verified_variant,Tamil: டிஜிட்டல் கையொப்ப,https://tnesevai.tn.gov.in/,2026-12-02,seen
+G122,download,portal_word,C,,,verified,EC Download; e-Adangal Extract Download,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G123,e-district,portal_word,C,,,verified_variant,Edistrict Manager (login role),https://tnesevai.tn.gov.in/Default.aspx,2026-12-02,seen
+G124,e-sevai,portal_word,C,esevai; இ-சேவை,,verified,e-Sevai Services,https://tnesevai.tn.gov.in/Default.aspx,2026-12-02,seen
+G125,e-sevai centre,portal_word,C,e-sevai center,,verified_variant,e-Sevai Centres Address,https://tnesevai.tn.gov.in/Default.aspx,2026-12-02,seen
+G126,email ID,portal_word,C,,,verified,Email Id / மின்னஞ்சல் முகவரி,https://www.tnesevai.tn.gov.in/Citizen/Registration.aspx,2026-12-02,seen
+G127,error,portal_word,C,,,generic,common word; no official source needed,,,seen
+G128,fee,portal_word,C,,,verified,Application Fees Details,https://eservices.tn.gov.in/,2026-12-02,seen
+G129,file size,portal_word,C,,,generic,common word; no official source needed,,,seen
+G130,forgot password,portal_word,C,,,verified,Forgot Password?,https://tnesevai.tn.gov.in/Default.aspx,2026-12-02,seen
+G131,helpline,portal_word,C,,,verified_variant,Helpdesk,https://tnesevai.tn.gov.in/Default.aspx,2026-12-02,seen
+G132,login,portal_word,C,,,verified,Citizen Login,https://tnesevai.tn.gov.in/Pages/FAQ.aspx,2026-12-02,seen
+G133,login ID,portal_word,C,,,verified,Login Id / உள்நுழை ஐடி,https://www.tnesevai.tn.gov.in/Citizen/Registration.aspx,2026-12-02,seen
+G134,logout,portal_word,C,,,generic,common word; no official source needed,,,seen
+G135,mobile number,portal_word,C,,,verified,Mobile Number / கைபேசி எண்,https://www.tnesevai.tn.gov.in/Citizen/Registration.aspx,2026-12-02,seen
+G136,name correction,portal_word,C,,,generic,common word; no official source needed,,,seen
+G137,net banking,portal_word,C,,,generic,common word; no official source needed,,,seen
+G138,new card,portal_word,C,,PDS-501,verified,Apply for New Card (PDS-501),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G139,objection,portal_word,C,,,generic,common word; no official source needed,,,seen
+G140,operator,portal_word,C,,,generic,common word; no official source needed,,,seen
+G141,passport,portal_word,C,,,verified,Passport,https://tnesevai.tn.gov.in/Pages/ServiceList.aspx,2026-12-02,seen
+G142,password,portal_word,C,,,verified,Password / கடவுச்சொல்,https://www.tnesevai.tn.gov.in/Citizen/Registration.aspx,2026-12-02,seen
+G143,payment,portal_word,C,,,verified,Electricity Bill Payment,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G144,payment failed,portal_word,C,,,generic,common word; no official source needed,,,seen
+G145,pending,portal_word,C,,,generic,common word; no official source needed,,,seen
+G146,photo,portal_word,C,,,verified,Applicant's Recent Photo,https://tnesevai.tn.gov.in/Pages/ServiceList.aspx,2026-12-02,seen
+G147,portal,portal_word,C,,,generic,common word; no official source needed,,,seen
+G148,print,portal_word,C,,,generic,common word; no official source needed,,,seen
+G149,profile update,portal_word,C,,,generic,common word; no official source needed,,,seen
+G150,queue,portal_word,C,,,generic,common word; no official source needed,,,seen
+G151,ration card,portal_word,C,family card,,verified_variant,Smart Ration Card No; Tamil site: குடும்ப அட்டை,https://tnesevai.tn.gov.in/Pages/ServiceList.aspx ; https://www.tnpds.gov.in/pages/home,2026-12-02,seen
+G152,ration shop,portal_word,C,,,verified_variant,நியாய விலைக் கடை (fair price shop),https://www.tnpds.gov.in/pages/home,2026-12-02,seen
+G153,receipt,portal_word,C,,,verified_variant,Discharge Receipt; Tamil ரசீது,https://tnesevai.tn.gov.in/Pages/ServiceList.aspx,2026-12-02,seen
+G154,reference number,portal_word,C,,,generic,common word; no official source needed,,,seen
+G155,register,portal_word,C,,,generic,common word; no official source needed,,,seen
+G156,rejected,portal_word,C,,,generic,common word; no official source needed,,,seen
+G157,renewal,portal_word,C,,,generic,common word; no official source needed,,,seen
+G158,rental agreement,portal_word,C,,,verified,Rental Agreement,https://tnesevai.tn.gov.in/Pages/ServiceList.aspx,2026-12-02,seen
+G159,returned application,portal_word,C,,application sent back for correction,verified,Returned application tab,https://tnesevai.tn.gov.in/Pages/FAQ.aspx,2026-12-02,seen
+G160,scan,portal_word,C,,,generic,common word; no official source needed,,,seen
+G161,self attested,portal_word,C,,,verified,Self attested / Self-Attested,https://tnesevai.tn.gov.in/Pages/ServiceList.aspx,2026-12-02,seen
+G162,server,portal_word,C,,,generic,common word; no official source needed,,,seen
+G163,service charge,portal_word,C,,,verified,Service Charge (column),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G164,sign up,portal_word,C,,,verified,New User? SignUp here,https://tnesevai.tn.gov.in/citizen/,2026-12-02,seen
+G165,signature,portal_word,C,,,verified,Signature of the Owner/Manager,https://tnesevai.tn.gov.in/Pages/ServiceList.aspx,2026-12-02,seen
+G166,smart card,portal_word,C,ration smart card,,verified,Printing of Smart Card (PDS-504); Family or Smart Card,https://tnesevai.tn.gov.in/Pages/ServiceList.aspx,2026-12-02,seen
+G167,token,portal_word,C,,,generic,common word; no official source needed,,,seen
+G168,toll free number,portal_word,C,,,verified,Toll Free Number :18004256000,https://tnesevai.tn.gov.in/Default.aspx,2026-12-02,seen
+G169,transaction ID,portal_word,C,,,generic,common word; no official source needed,,,seen
+G170,upload,portal_word,C,,,verified,upload in the portal in pdf format,https://tnesevai.tn.gov.in/Pages/ServiceList.aspx,2026-12-02,seen
+G171,username,portal_word,C,,,generic,common word; no official source needed,,,seen
+G172,verification,portal_word,C,,,generic,common word; no official source needed,,,seen
+G173,voter ID,portal_word,C,voter card,,verified,Voter Card; Voter ID Card,https://tnesevai.tn.gov.in/Pages/ServiceList.aspx,2026-12-02,seen
+G174,website,portal_word,C,,,generic,common word; no official source needed,,,seen
+G175,xerox,portal_word,C,,,generic,common word; no official source needed,,,seen
+G176,CSC-024,code,C,,PDS Aadhaar Enrollment,verified,CSC-024 PDS Aadhaar Enrollment,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G177,EMP-503,code,C,,Application for Registration,verified,EMP-503 Application for Registration,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G178,EMP-504,code,C,,Application for Renewal,verified,EMP-504 Application for Renewal,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G179,PDS-501,code,C,,Apply for New Card,verified,PDS-501 Apply for New Card,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G180,PDS-502,code,C,,Card Mutation,verified,PDS-502 Card Mutation,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,dev_unseen
+G181,PDS-504,code,C,,Printing of Smart Card,verified,PDS-504 Printing of Smart Card,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G182,CM cell,portal_word,D,CM special cell,,spoken_only,not on pages read,,2026-12-02,seen
+G183,CMCHIS,acronym,D,CM insurance,chief minister's comprehensive health insurance scheme,verified,news ticker 'CMCHIS - CLAIMS ...',https://www.cmchistn.com/,2026-12-02,test_unseen
+G184,CSR,acronym,D,CSR status,TNP-701 community service register,old_list_only,CSR Status (TNP-701); police site certificate expired,https://it.tn.gov.in/en/node/162,2026-12-01,seen
+G185,EB bill,portal_word,D,current bill,TEB-601,verified_variant,Electricity Bill Payment (TEB-601),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G186,EC,acronym,D,encumbrance certificate,,verified,Issuance of Encumbrance Certificate; வில்லங்கச் சான்று (EC),https://tnesevai.tn.gov.in/Pages/ServiceList.aspx ; https://tnreginet.gov.in/portal/,2026-12-02,seen
+G187,FIR,acronym,D,FIR status,TNP-702,old_list_only,FIR Status (TNP-702); police site certificate expired,https://it.tn.gov.in/en/node/162,2026-12-01,seen
+G188,FMB,acronym,D,FMB sketch,field measurement book,verified,FMB Sketch,https://eservices.tn.gov.in/,2026-12-02,test_unseen
+G189,LLR,acronym,D,,learner's licence,verified,How can I get LLR ?,https://tnsta.gov.in/Indexes/faq_learning,2026-12-02,test_unseen
+G190,PMJAY,acronym,D,AB-PMJAY,central health insurance linked with CMCHIS,verified,Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB-PMJAY),https://www.cmchistn.com/,2026-12-02,seen
+G191,RTO,acronym,D,,regional transport office,verified_variant,Tamil only: வட்டார போக்குவரத்து அலுவலகம்,https://tnsta.gov.in/,2026-12-02,seen
+G192,TANGEDCO,acronym,D,,TN electricity distribution corp; renamed TNPDCL in 2024,verified,"TANGEDCO (renamed TNPDCL, 27.06.2024)",https://www.tnebltd.org/en/tneb/,2026-12-02,dev_unseen
+G193,TNEB,acronym,D,EB,TN electricity board,verified,Welcome to TNEB,https://www.tnebltd.org/en/tneb/,2026-12-02,seen
+G194,TNPDCL,acronym,D,,new name of TANGEDCO (2024),verified,Tamil Nadu Power Distribution Corporation Limited,https://www.tnebltd.org/en/tneb/,2026-12-02,seen
+G195,TSLR,acronym,D,TSLR extract,town survey land register (urban land record),verified,TSLR Extract,https://eservices.tn.gov.in/,2026-12-02,test_unseen
+G196,a-register,portal_word,D,A register; areg,REV-702 extract of A register,verified,View A-Register Extract; அ-பதிவேடு,https://eservices.tn.gov.in/,2026-12-02,dev_unseen
+G197,certified copy,portal_word,D,CC,IGR-402,verified,Issue of Certified Copies (IGR-402),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G198,challan,portal_word,D,,IGR-701 / CTP-601,verified,Challan Payment (CTP-601),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G199,consumer complaint,portal_word,D,,CSD-701/702,old_list_only,Consumer complaint related to PDS (CSD-702),https://it.tn.gov.in/en/node/162,2026-12-01,seen
+G200,document registration,portal_word,D,,IGR-301,verified_variant,Tamil ஆவணப் பதிவு; 'Registration of Property',https://tnreginet.gov.in/portal/,2026-12-02,seen
+G201,driving licence,portal_word,D,license,STA-301,verified,Driving Licence,https://tnsta.gov.in/Indexes/service_licenseservices,2026-12-02,seen
+G202,driving licence renewal,portal_word,D,renewal of driving licence,,verified,Renewal of Driving Licence,https://tnsta.gov.in/Indexes/service_licenseservices,2026-12-02,seen
+G203,duplicate driving licence,portal_word,D,,,verified,Duplicate Driving Licence,https://tnsta.gov.in/Indexes/service_licenseservices,2026-12-02,seen
+G204,employment registration,portal_word,D,employment office,EMP-503,verified_variant,Application for Registration (EMP-503),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G205,grievance,portal_word,D,,,verified,Grievances (menu),https://www.tn.gov.in/,2026-12-02,seen
+G206,guideline value,portal_word,D,,govt land value,verified_variant,Tamil only: வழிகாட்டி மதிப்பு,https://tnreginet.gov.in/portal/,2026-12-02,test_unseen
+G207,insurance card,portal_word,D,,,verified_variant,Health Insurance Smart Card,https://tnesevai.tn.gov.in/Pages/ServiceList.aspx,2026-12-02,seen
+G208,joint பட்டா,portal_word,D,joint patta,REV-502,old_list_only,Tamil Nilam - Joint Patta Transfer (REV-502),https://it.tn.gov.in/en/node/162,2026-12-01,seen
+G209,learners licence,portal_word,D,learner licence,STA-501,verified_variant,Learner Licence / Learner License,https://tnsta.gov.in/Indexes/service_licenseservices ; https://tnsta.gov.in/Indexes/faq_learning,2026-12-02,seen
+G210,marriage registration,portal_word,D,,IGR-301,verified,Registration of Marriage; திருமணப் பதிவு,https://tnreginet.gov.in/portal/,2026-12-02,seen
+G211,meter reading,portal_word,D,,,spoken_only,not on pages read,,2026-12-02,seen
+G212,metro water,portal_word,D,,CMW-601,verified_variant,Chennai Metro Water Supply & Sewerage Board,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G213,online complaint,portal_word,D,,TNP-703,old_list_only,Online Complaint Registration (TNP-703),https://it.tn.gov.in/en/node/162,2026-12-01,seen
+G214,patta appeal,portal_word,D,,CSS-701,verified,CSS-701 Patta Appeal,https://tnesevai.tn.gov.in/Pages/ServiceList.aspx,2026-12-02,seen
+G215,patta transfer,portal_word,D,,REV-501,verified,Apply Online Patta Transfer; பட்டா மாறுதல்,https://eservices.tn.gov.in/,2026-12-02,seen
+G216,professional tax,portal_word,D,,COC-602,verified,Collection of professional tax,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G217,property tax,portal_word,D,,COC-603 / CMA-603,verified,Collection of Property tax,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G218,registration ID,portal_word,D,,EMP-502,verified,Printing of registration ID (EMP-502),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G219,service number,portal_word,D,EB number; consumer number,EB connection number,verified_variant,LT Service Connection,https://www.tnebltd.org/en/tneb/,2026-12-02,seen
+G220,sub registrar office,portal_word,D,,,verified_variant,Tamil only: சார்பதிவாளர் அலுவலகம்,https://tnreginet.gov.in/portal/,2026-12-02,seen
+G221,subdivision,portal_word,D,sub division,REV-503,old_list_only,Tamil Nilam - Subdivision (REV-503),https://it.tn.gov.in/en/node/162,2026-12-01,seen
+G222,survey number,portal_word,D,SF number,,verified_variant,Tamil: புல எண்; 'Commissionerate of Survey & Settlement',https://tnreginet.gov.in/portal/ ; https://tnesevai.tn.gov.in/Pages/ServiceList.aspx,2026-12-02,seen
+G223,trade licence,portal_word,D,trade license,COC-401,verified_variant,Renewal of trade license (COC-401),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G224,vehicle search,portal_word,D,,TNP-705,old_list_only,Vehicle Search (TNP-705),https://it.tn.gov.in/en/node/162,2026-12-01,seen
+G225,water tax,portal_word,D,water charges,CMW-601 / CMA-605,verified,Water and Sewerage Tax (CMW-601),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G226,அடங்கல்,tamil_word,D,adangal,village crop/land register extract,verified,e-Adangal Extract Download; Last One Year Adangal,https://tnesevai.tn.gov.in/Pages/ServiceList.aspx,2026-12-02,test_unseen
+G227,சிட்டா,tamil_word,D,chitta,"land extract (owner, area)",verified,Chitta / சிட்டா,https://eservices.tn.gov.in/,2026-12-02,seen
+G228,தமிழ் நிலம்,portal_word,D,tamil nilam,TN land records portal,verified_variant,"Tamil NILAM, Version-3.0",https://tamilnilam.tn.gov.in/,2026-12-02,seen
+G229,நத்தம்,tamil_word,D,natham,village residential land,verified,Rural / Natham; ஊரகம் / நத்தம்,https://eservices.tn.gov.in/,2026-12-02,seen
+G230,பட்டா,tamil_word,D,patta,land ownership record,verified,Patta / பட்டா,https://eservices.tn.gov.in/,2026-12-02,seen
+G231,புறம்போக்கு,tamil_word,D,poramboke,government land,verified,அரசு புறம்போக்கு நில விவரம்,https://eservices.tn.gov.in/,2026-12-02,seen
+G232,மின்னகம்,tamil_word,D,minnagam,electricity complaint centre 94987 94987,verified,மின்னகம் 94987 94987,https://www.tnebltd.org/en/tneb/,2026-12-02,seen
+G233,முதல்வரின் முகவரி,scheme,D,mudhalvarin mugavari,CM grievance helpline/portal,verified_variant,page title 'Mudhalvarin Mugavari',https://cmhelpline.tnega.org/,2026-12-02,seen
+G234,CMW-601,code,D,,Water and Sewerage Tax,verified,CMW-601 Water and Sewerage Tax,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G235,COC-101,code,D,,Printing of Birth Certificate,verified,COC-101 Printing of Birth Certificate,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G236,CTP-601,code,D,,Challan Payment,verified,CTP-601 Challan Payment,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G237,DPH-102,code,D,,Printing of Birth Certificate,verified,DPH-102 Printing of Birth Certificate,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G238,IGR-401,code,D,,Issue of Encumbrance Certificate,verified,IGR-401 Issue of Encumbrance Certificate,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G239,IGR-402,code,D,,Issue of Certified Copies,verified,IGR-402 Issue of Certified Copies,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G240,IGR-403,code,D,,EC Download,verified,IGR-403 EC Download,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
+G241,TEB-601,code,D,,Electricity Bill Payment,verified,TEB-601 Electricity Bill Payment,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen

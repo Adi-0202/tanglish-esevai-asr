@@ -1,0 +1,92 @@
+# Source: https://it.tn.gov.in/en/node/162 ("List of services offered in e-sevai centres"), fetched 2026-12-01. Page shows no last-updated date.
+department	code	service	govt_fee	service_charge
+Revenue	REV-101	Community Certificate	0	60
+Revenue	REV-102	Nativity Certificate	0	60
+Revenue	REV-103	Income Certificate	0	60
+Revenue	REV-104	No Graduate Certificate	0	60
+Revenue	REV-105	Deserted Woman Certificate	0	60
+Revenue	REV-106	Agricultural Income Certificate	0	60
+Revenue	REV-107	Family Migration Certificate	0	60
+Revenue	REV-108	Unemployment Certificate	0	60
+Revenue	REV-109	Widow Certificate	0	60
+Revenue	REV-110	Print out of Birth Certificate for Revenue Villages	0	20
+Revenue	REV-112	Print out of Death Certificate for Revenue Villages	0	20
+Revenue (Social Security Scheme)	REV-201	Indira Gandhi National Old Age Pension Scheme	0	60
+Revenue (Social Security Scheme)	REV-202	Indira Gandhi National Widow Pension Scheme	0	60
+Revenue (Social Security Scheme)	REV-203	Indira Gandhi National Disability Pension Scheme	0	60
+Revenue (Social Security Scheme)	REV-204	Physically Handicapped Pension scheme	0	60
+Revenue (Social Security Scheme)	REV-205	Destitute Deserted Wives Pension Scheme	0	60
+Revenue (Social Security Scheme)	REV-206	Unmarried Women Pension Scheme	0	60
+Revenue (Social Security Scheme)	REV-207	Destitute Widow Pension Scheme	0	60
+Revenue (Land)	REV-501	Tamil Nilam - Full Field Patta Transfer	0	60
+Revenue (Land)	REV-502	Tamil Nilam - Joint Patta Transfer	0	60
+Revenue (Land)	REV-503	Tamil Nilam - Subdivision	0	60
+Revenue (Land)	REV-701	Grievance Day Petition	0	20
+Revenue (Land)	REV-702	Tamil Nilam - Extract of Areg	0	20
+Revenue (Land)	REV-703	Tamil Nilam - Extract of Chitta	0	20
+Social Welfare	SWN-201	Annai Terasa Ammaiyar Ninaivu Orphan Girl Marriage Assistance scheme	0	100
+Social Welfare	SWN-202	Girl Child Protection Scheme- I	0	100
+Social Welfare	SWN-203	Girl Child Protection Scheme- II	0	100
+Social Welfare	SWN-204	Dharmambal Ammaiyar Ninaivu Widow Re-marriage Assistance scheme	0	100
+Social Welfare	SWN-205	Dr. Muthulakshmi Reddy Ninaivu Intercaste Marriage Assistance scheme	0	100
+Social Welfare	SWN-206	EVR Maniammaiyar Ninaivu Widow Daughter Marriage Assistance scheme	0	100
+Social Welfare	SWN-207	Moovalur Ramamirtham Ammaiyar Ninaivu Marriage Assistance scheme	0	100
+Civil Supplies	CSD-701	Consumer complaint other than PDS	0	20
+Civil Supplies	CSD-702	Consumer complaint related to PDS	0	20
+TN Police	TNP-701	CSR Status	0	10
+TN Police	TNP-702	FIR Status	0	10
+TN Police	TNP-703	Online Complaint Registration	0	20
+TN Police	TNP-704	Status Viewing	0	10
+TN Police	TNP-705	Vehicle Search	0	10
+TN Transport	STA-301	Booking Appointment for Driving license	0	60
+TN Transport	STA-501	Learner's licence Online application	0	60
+TN Transport	STA-701	Reprint Leaner's licence Online application	0	20
+TN Registration	IGR-601	Application through offline Payment	0	60
+TN Registration	IGR-701	Print Challan for offline Payment	0	20
+TN Registration	IGR-301	Online appointment for Marriage/ Document registration	0	60
+TN Registration	IGR-702	Printing Acknowledgement for Appointment	0	10
+TANGEDCO	TEB-601	Electricity Bill Payment	tiered	15/25/40/50/60
+TNEA	TNE-501	Tamil Nadu Engineering Admission 2016 B.E. / B.Tech Online Registration	General 500; OBC/SC/ST 250	60
+Corporation of Chennai	COC-101	Printing of Birth Certificate	0	30
+Corporation of Chennai	COC-102	Printing of Death Certificate	0	30
+Corporation of Chennai	COC-401	Renewal of trade license	tiered	15/25/40/50/60
+Corporation of Chennai	COC-601	Collection of company tax	not shown	not shown
+Corporation of Chennai	COC-602	Collection of professional tax	not shown	not shown
+Corporation of Chennai	COC-603	Collection of property tax	not shown	not shown
+Chennai Metro Water	CMW-601	Water and Sewerage Tax	tiered	15/25/40/50/60
+CMA	CMA-601	Collection of Non Tax	tiered	15/25/40/50/60
+CMA	CMA-602	Collection of Professional Tax	not shown	not shown
+CMA	CMA-603	Collection of Property tax	not shown	not shown
+CMA	CMA-604	Collection of Underground Drainage Charge	not shown	not shown
+CMA	CMA-605	Collection of Water Charges	not shown	not shown
+Directorate of Boilers	DBL-401	Registration of License under boilers act	blank	blank
+Directorate of Boilers	DBL-402	Renewal of License under boilers act	blank	blank
+Directorate of Boilers	DBL-403	Application for Approval of Manufacturer/Erector of Boilers	0	15
+Directorate of Boilers	DBL-404	Application for Renewal of Manufacturer/Erector of Boilers	0	15
+Employment Training	EMP-501	Application for profile updation	0	60
+Employment Training	EMP-502	Printing of registration ID	0	15
+Employment Training	EMP-503	Application for Registration	0	60
+Employment Training	EMP-504	Application for Renewal	0	15
+Drug Control Administration	DCA-401	Licence grant/renewal allopathic drugs	0	15
+Drug Control Administration	DCA-402	Licence grant/renewal Homoeopathic Medicines	0	15
+Drug Control Administration	DCA-403	Licence grant/renewal restricted licence (allopathic)	0	15
+Drug Control Administration	DCA-404	Licence grant/renewal Schedule X drugs	0	15
+Drug Control Administration	DCA-405	Duplicate license	0	15
+Fire & Rescue	DFR-101	NOC for MSB Compliance	0	15
+Fire & Rescue	DFR-102	NOC for MSB Planning Permission	0	15
+Fire & Rescue	DFR-103	NOC for Non-MSB Planning Permission	0	15
+Fire & Rescue	DFR-401	MSB Fire License Registration and Renewal	0	15
+Fire & Rescue	DFR-402	Non-MSB Fire License Registration and Renewal	0	15
+Civil Supplies and Consumer Protection	PDS-501	Apply for New Card	0	60
+Civil Supplies and Consumer Protection	PDS-502	Card Mutation	0	60
+Civil Supplies and Consumer Protection	PDS-504	Printing of Smart Card	0	15
+TNEGA	CSC-024	PDS Aadhaar Enrollment	0	15
+Chennai Traffic Police	CTP-601	Challan Payment	0	15
+WAQF Board	WQA-201	Ulema Pension Scheme	0	15
+TN Electrical Inspectorate	TEI-401	Issuance of Drawing Approval	0	15
+TN Electrical Inspectorate	TEI-402	Issuance of Safety Certificate	0	15
+Directorate of Fisheries	ADF-203	Relief Assistance to marine Fishermen families during Fishing Ban period	0	15
+Directorate of Fisheries	ADF-204	Special Allowance to marine Fishermen families during Fishing lean period	0	15
+Welfare of Differently Abled Persons	WDA-801	Loan Assistance	0	15
+Welfare of Differently Abled Persons	WDA-201	Marriage Assistance	0	15
+Welfare of Differently Abled Persons	WDA-202	Maintenance Support	0	15

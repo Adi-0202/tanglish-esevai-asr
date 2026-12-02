@@ -7,7 +7,7 @@
 > 4. Any decision (what, why, date) also goes into `docs/decision_log.md`.
 > 5. Git: commits are made by the owner only. **Never add Claude/AI as author or co-author** (no `Co-Authored-By` lines).
 
-Last updated: 2026-12-01 (session 2, Claude Code)
+Last updated: 2026-12-02 (session 4, Claude Code)
 
 ---
 
@@ -122,8 +122,8 @@ Legend: [ ] not started, [~] in progress, [x] done
 
 **Lane A: our dataset**
 - [x] **P0 Setup** (Step 1): context files, git + GitHub, folders, Python env, Whisper-Small runs on 5 SPRING clips (done 2026-12-01)
-- [ ] **P1 Writing rules** (Step 2): `docs/transcription_guide.md` with 20 solved examples; agreement test with friend; freeze
-- [ ] **P2 Glossary** (Step 3): 150 to 300 civic words with source + date; pick 12 `test_unseen` + 5 `dev_unseen`; freeze
+- [x] **P1 Writing rules** (Step 2): `docs/transcription_guide.md` with 20 solved examples; agreement test with friend; freeze
+- [x] **P2 Glossary** (Step 3): 150 to 300 civic words with source + date; pick 12 `test_unseen` + 5 `dev_unseen`; freeze
 - [ ] **P3 Dataset design** (Step 4): choose size (min / recommended / ideal); speaker sheet with split + collector + gender
 - [ ] **P4 Cards** (Step 5): templates, generator, review; separate pools train / dev / test_main / test_unseen; grep leak check
 - [ ] **P5 Recorder + pilot + collection** (Step 6): Gradio recorder with consent + audio check; pilot 5 dev speakers; then record
@@ -144,24 +144,22 @@ Legend: [ ] not started, [~] in progress, [x] done
 
 ## 10. Current status
 
-**P0 done.** Git repo is on GitHub (`Adi-0202/tanglish-esevai-asr`, 1 commit pushed). Folders `data/ src/ notebooks/ results/ logs/` created. Local env: `.venv` with **Python 3.12** (system `python3` is 3.15, too new for PyTorch, so always use `.venv/bin/python`); torch 2.15, transformers 5.24, peft 0.22; MPS works. Versions pinned in `requirements.lock.txt`. `src/smoke_test_whisper.py` cuts clips from `segments` (no ffmpeg needed: SPRING audio is already 16 kHz mono wav) and runs Whisper-Small on 5 **dev** clips: it works, about 0.5 to 8 s per clip on MPS.
+**P0, P1, P2 done.** Guide frozen v1.0 (D-021); glossary v1 + 17 unseen words frozen (D-022).
 
-Findings from the smoke test:
-- Raw Whisper-Small writes formal Tamil (`செய்கிறாய்` for spoken `பண்ற`) and English words in Tamil script; it also **loops** on some clips (repeats `விட்டு`). Need `no_repeat_ngram_size` / length cap and a loop counter in P10.
-- **Some SPRING segments have the wrong text** (e.g. dev `utt…048` is 0.7 s with a long sentence; the next clip `utt…050` is 8.3 s with text `ஆஹ்`, so text and times look swapped on overlapping turns). By a chars-per-second check: train 221 too-fast + 1,216 too-slow (of 94,281, about 1.5 %); dev 13 + 122. P8 will drop these with a chars/sec filter.
-- `logs/test_access_log.md` created (empty).
+- **P1:** guide v0.2 (`docs/transcription_guide.md`). Agreement round 1 done by owner + friend (`data/agreement_test/owner.txt`, `friend.txt`, audio local only): 13/20 identical, **WER 3.9 %**. Every difference is now covered by a rule (table in guide section 5). `text_norm.py` updated (-um ending, `னு`, spelling map licence/aadhaar, digit groups joined, Tamil-letter English check). `compare_transcripts.py` accepts `id: text` lines.
+- **P2:** `data/glossary/glossary_v1.csv` = 241 rows, each with status + evidence + URL (see `data/glossary/README.md`): 146 verified, 38 verified_variant, 33 generic, 11 spoken_only, 9 old_list_only, 4 site_down. Codes from the **current** e-Sevai portal list. All 17 unseen words verified (D-019), waiting for owner OK.
+- Sites that could not be read on 2026-12-02 (expired certificates / refused): kmut.tn.gov.in, ssp.tn.gov.in, dte.tn.gov.in, penkalvi, tnscholarships, eservices.tnpolice.gov.in.
+- Useful for P4 cards: https://tnesevai.tn.gov.in/Pages/ServiceList.aspx lists the **required documents and timeline** for every service (e.g. income certificate 15 days).
 
 ## 11. Next actions (in order)
 
-1. Owner: commit and push the P0 files (`CLAUDE.md`, `CONTEXT.md`, `requirements*.txt`, `src/`, folders, `logs/`).
-2. P1 + P2 together: `docs/transcription_guide.md` (20 solved examples) and glossary v0 (target 150 words, time-box 2 days).
-3. P8 in parallel: script to cut a 10 h SPRING-INX train subset + 300-utt dev list + 500-utt test list from `segments`, with the chars/sec filter; upload as a private Kaggle dataset.
-4. P9: normalizer (strip punctuation, same as writing rules) + WER/CER scorer.
+1. P8 (Claude): cut 10 h SPRING train subset + 300-utt dev list + 500-utt eval list with chars/sec filter + drop empty-after-normalize; package for Kaggle.
+2. P3 + P4: speaker sheet; card templates + generator using the ServiceList document lists; grep leak check for unseen words and their linked partners.
 
 ## 12. Open questions for the owner
 
 - Is the friend available to also double-transcribe the 160 test clips (about 3 hours)?
-- Final dataset size: aim recommended (48 speakers), accept minimum (30). Decide at end of week 1 based on confirmed speakers.
+- Final dataset size: aim recommended (48 speakers), accept minimum (30). Decide at end of week 1.
 - Kaggle account ready, with phone verification (needed for GPU)?
 
 ## 12b. One-month schedule (minimum-to-recommended size, core scope)
@@ -176,6 +174,20 @@ Findings from the smoke test:
 Scope cuts for 1 month: no DoRA, 1 seed (3 seeds only for model C if time), no LLM corrector; Path 1 only as a cheap inference-time glossary prompt if time is left.
 
 ## 13. Session log (newest first)
+
+### Session 4b: 2026-12-02 (Claude Code)
+- EMIS full form confirmed (emis.tnschools.gov.in). Owner approved: unseen words + glossary v1 frozen (D-022). Committed and pushed.
+- Owner resolved round-1 differences → `agreed.txt` (owner 0.0 %, friend 3.9 %). Guide frozen v1.0; round 2 skipped (D-021).
+
+### Session 4: 2026-12-02 (Claude Code)
+- Agreement round 1 compared (WER 5.5 % → 3.9 % after tool fixes); guide v0.2 with R5b, R20, R21 and spelling list.
+- Glossary verified on official sites (e-Sevai portal, eservices, tnreginet, tnpds, cmchis, tnebltd, tnsta, tnsocialwelfare, tnskill, umis, emis, digilocker) → glossary_v1 (241 rows, evidence per row). Found old code list outdated; CAN = Citizen Access Number.
+- Unseen set updated (D-019). Decisions D-017 to D-020.
+
+### Session 3: 2026-12-01 (Claude Code)
+- P1 draft: transcription guide v0.1, `text_norm.py` (normalize + rule checker), `compare_transcripts.py`, 20 agreement situations.
+- P2 draft: glossary v0 (222 rows) from the official e-Sevai service list + scheme/portal words; proposed unseen sets.
+- Analysed SPRING label style; decisions D-012 to D-016. Added phone audio types to `.gitignore`.
 
 ### Session 2: 2026-12-01 (Claude Code)
 - P0 done: folders, `requirements.txt` + `requirements.lock.txt`, `.venv` (Python 3.12), `logs/test_access_log.md`, `src/smoke_test_whisper.py`.
