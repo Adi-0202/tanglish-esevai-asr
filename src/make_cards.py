@@ -47,6 +47,8 @@ PER_SPEAKER = {"train": {"train": (10, 10)}, "dev": {"dev": (10, 10)},          
 LABEL = {"{CODE}": "service code", "{APP_ID}": "application number", "{MOB4}": "mobile number (last 4 digits)",
          "{SERVICE_NO}": "service number", "{REF}": "reference number", "{TXN}": "transaction ID",
          "{SURVEY}": "survey number", "{YEAR}": "year"}
+# intents where the person applies for / waits for a service: paid, print-only, view-only topics never go here
+APPLY_INTENTS = {"apply_new", "reapply", "how_many_days", "check_status", "upload_docs", "which_docs"}
 TAMIL = re.compile(r"[஀-௿]")
 
 
@@ -72,7 +74,7 @@ def values(rng):
         "{APP_ID}": f"TN-{rng.randint(10000, 99999)}-{rng.randint(10000, 99999)}",
         "{FEE}": str(rng.choice([30, 60, 100, 120, 150, 200, 250, 500])),
         "{AMOUNT}": str(rng.choice(range(450, 5001, 50))),
-        "{SMALL}": str(rng.choice([500, 1000, 1200, 1500, 2000])),
+        "{SMALL}": str(rng.choice([1000, 1200, 1500])),
         "{DAYS}": str(rng.choice([3, 5, 7, 10, 15, 21, 30])),
         "{MONTHS}": str(rng.choice([2, 3, 4, 5, 6])),
         "{MOB4}": f"{rng.randint(0, 9999):04d}",
@@ -103,7 +105,7 @@ def make(spec, gloss, rng):
     topics = []
     for t in spec["topics"]:
         d = t["domain"] if isinstance(t["domain"], list) else [t["domain"]]
-        topics.append(dict(word=t["word"], domains=set(d), code=t.get("code")))
+        topics.append(dict(word=t["word"], domains=set(d), code=t.get("code"), tags=set(t.get("tags", []))))
     groups = spec["word_groups"]
     cards = []
     for pool in ("train", "dev", "test_main"):
@@ -120,10 +122,14 @@ def make(spec, gloss, rng):
             per = [n_total // len(tt) + (i < n_total % len(tt)) for i in range(len(tt))]
             for t, n in zip(tt, per):
                 needs_code = "{CODE}" in t.get("situation", "") + " ".join(t.get("must", []))
-                cand = [tp for tp in topics if tp["domains"] & set(t["domains"]) and role(tp["word"]) in allowed
+                cand = [tp for tp in topics if role(tp["word"]) in allowed
+                        and (tp["word"] in t["topics"] if "topics" in t else tp["domains"] & set(t["domains"]))
+                        and ("need_tag" not in t or t["need_tag"] in tp["tags"])
+                        and not ("noapply" in tp["tags"] and t["intent"] in APPLY_INTENTS and "topics" not in t)
+                        and not (tp["domains"] & set(t.get("no_domain", [])))
                         and (not needs_code or (tp["code"] and role(tp["code"]) in allowed))]
                 assert cand, f"{t['id']}: no topic fits"
-                seen_texts, k = set(), 0
+                seen_texts, k, tries = set(), 0, 0
                 while k < n:
                     def score(w):
                         return (use[w], rng.random())
@@ -154,8 +160,10 @@ def make(spec, gloss, rng):
                     for a, b in v.items():
                         sit = sit.replace(a, b)
                     sig = (tp["word"], tuple(sorted(words)))
-                    if sig in seen_texts and len(seen_texts) < 40:
-                        use[tp["word"]] += 1            # try another topic next time
+                    tries += 1
+                    if sig in seen_texts and tries < 200:   # same topic + words again: nudge and retry
+                        for w in words:
+                            use[w] += rng.random()
                         continue
                     seen_texts.add(sig)
                     for w in set(words) | ({tp["code"]} if needs_code else set()):
@@ -332,6 +340,30 @@ def check(cards, rows, speakers, gloss):
     return ok, "\n".join(out)
 
 
+def write_template_review(cards):
+    """One entry per template with 2 example cards: what the owner reviews (not all 600 cards)."""
+    by = defaultdict(list)
+    for c in cards:
+        by[c["template"]].append(c)
+    names = {"TR": "TRAIN", "DV": "DEV", "TS": "TEST MAIN", "TU": "TEST UNSEEN (hand-written)"}
+    out = [f"# Card review: one entry per template ({len(by)} items)", "",
+           "Wording does not matter (speakers say it their own way). Check only: can all the words fit? is the "
+           "situation possible? anything clearly wrong? Write the ID + note and send it to Claude.", ""]
+    cur = None
+    for t in sorted(by, key=lambda x: (list(names).index(x[:2]), x)):
+        if t[:2] != cur:
+            cur = t[:2]
+            out += ["", f"## {names[cur]}", ""]
+        cs = by[t]
+        out.append(f"### {t}  ({len(cs)} cards, {cs[0]['type']}, {cs[0]['intent']})  ☐ OK ☐ fix")
+        out.append(f"topics: {', '.join(sorted({c['topic'] for c in cs}))}")
+        for c in cs[:2]:
+            m = f" · must say: {c['must_say'].replace(' | ', ', ')}" if c["must_say"] else ""
+            out.append(f"- {c['situation']}  \n  *words:* {c['words'].replace(' | ', ', ')}{m}")
+        out.append("")
+    (OUT / "review" / "TEMPLATES_REVIEW.md").write_text("\n".join(out), encoding="utf-8")
+
+
 def main():
     spec = yaml.safe_load(open(SPEC, encoding="utf-8"))
     gloss = load_glossary()
@@ -365,6 +397,7 @@ def main():
         for r in rs:
             body.append(f"## Clip {r['clip_no']:02d} ({r['room']} room)\n" + card_text(byid[r["card_id"]], spec) + "\n")
         (OUT / "speakers" / f"{s['speaker_id']}.md").write_text("\n".join(body), encoding="utf-8")
+    write_template_review(cards)
     ok, rep = check(cards, rows, speakers, gloss)
     REPORT.write_text(rep + "\n", encoding="utf-8")
     print(rep)

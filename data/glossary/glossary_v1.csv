@@ -212,8 +212,8 @@ G210,marriage registration,portal_word,D,,IGR-301,verified,Registration of Marri
 G211,meter reading,portal_word,D,,,spoken_only,not on pages read,,2026-12-02,seen
 G212,metro water,portal_word,D,,CMW-601,verified_variant,Chennai Metro Water Supply & Sewerage Board,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
 G213,online complaint,portal_word,D,,TNP-703,old_list_only,Online Complaint Registration (TNP-703),https://it.tn.gov.in/en/node/162,2026-12-01,seen
-G214,patta appeal,portal_word,D,,CSS-701,verified,CSS-701 Patta Appeal,https://tnesevai.tn.gov.in/Pages/ServiceList.aspx,2026-12-02,seen
-G215,patta transfer,portal_word,D,,REV-501,verified,Apply Online Patta Transfer; பட்டா மாறுதல்,https://eservices.tn.gov.in/,2026-12-02,seen
+G214,பட்டா appeal,portal_word,D,patta appeal,CSS-701,verified,CSS-701 Patta Appeal,https://tnesevai.tn.gov.in/Pages/ServiceList.aspx,2026-12-02,seen
+G215,பட்டா transfer,portal_word,D,patta transfer,REV-501,verified,Apply Online Patta Transfer; பட்டா மாறுதல்,https://eservices.tn.gov.in/,2026-12-02,seen
 G216,professional tax,portal_word,D,,COC-602,verified,Collection of professional tax,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
 G217,property tax,portal_word,D,,COC-603 / CMA-603,verified,Collection of Property tax,https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen
 G218,registration ID,portal_word,D,,EMP-502,verified,Printing of registration ID (EMP-502),https://tnesevai.tn.gov.in/Pages/EsevaiServiceList.aspx,2026-12-02,seen

@@ -5,7 +5,7 @@ Review: is the Tamil natural? Would a student say this? Fix the TEMPLATE in `car
 **Card TU01**
 - **Words to use:** solvency certificate, REV-118
 - **Must say:** service code REV-118
-- **Situation:** bank loan க்கு solvency certificate கேக்குறாங்க. REV-118 க்கு என்ன documents வேணும்னு கேளுங்க.
+- **Situation:** contract க்கு solvency certificate கேக்குறாங்க. REV-118 க்கு என்ன documents வேணும்னு கேளுங்க.
 - *உங்க சொந்த வார்த்தைகள்ல சொல்லுங்க. 'Must say' ல இருக்குற code, number எல்லாம் கண்டிப்பா சொல்லுங்க.*
 
 **Card TU02**
@@ -20,7 +20,7 @@ Review: is the Tamil natural? Would a student say this? Fix the TEMPLATE in `car
 
 **Card TU04**
 - **Words to use:** solvency certificate, அடங்கல்
-- **Situation:** solvency certificate க்கு VAO அடங்கல் copy கேக்குறாரு. அது எப்படி வாங்குறதுனு கேளுங்க.
+- **Situation:** solvency certificate க்கு அடங்கல் போதுமா, இல்ல பட்டா உம் EC உம் வேணுமானு கேளுங்க.
 - *உங்க சொந்த வார்த்தைகள்ல, friend கிட்ட பேசுற மாதிரி சொல்லுங்க. மேல இருக்குற English words எல்லாம் use பண்ணுங்க.*
 
 **Card TU05**
@@ -30,7 +30,7 @@ Review: is the Tamil natural? Would a student say this? Fix the TEMPLATE in `car
 
 **Card TU06**
 - **Words to use:** REV-118, digilocker
-- **Must say:** service code REV-118, application number TN-64757-86082
+- **Must say:** service code REV-118, application number TN-57696-92439
 - **Situation:** REV-118 certificate digilocker ல வருமா, இல்ல print தான் எடுக்கணுமானு கேளுங்க.
 - *உங்க சொந்த வார்த்தைகள்ல சொல்லுங்க. 'Must say' ல இருக்குற code, number எல்லாம் கண்டிப்பா சொல்லுங்க.*
 
@@ -55,12 +55,12 @@ Review: is the Tamil natural? Would a student say this? Fix the TEMPLATE in `car
 **Card TU10**
 - **Words to use:** REV-107, UMIS
 - **Must say:** service code REV-107
-- **Situation:** உங்க குடும்பம் வேற district க்கு shift ஆனதால college ல REV-107 certificate கேக்குறாங்க. அதை UMIS ல upload பண்ணணும். எப்படினு கேளுங்க.
+- **Situation:** district மாறிட்டதால UMIS ல address மாத்தணும். REV-107 certificate ஐ proof ஆ குடுக்கலாமானு கேளுங்க.
 - *உங்க சொந்த வார்த்தைகள்ல சொல்லுங்க. 'Must say' ல இருக்குற code, number எல்லாம் கண்டிப்பா சொல்லுங்க.*
 
 **Card TU11**
 - **Words to use:** REV-107, digilocker
-- **Must say:** service code REV-107, application number TN-21604-87082
+- **Must say:** service code REV-107, application number TN-88250-97009
 - **Situation:** REV-107 certificate வந்துருச்சு. digilocker ல சேக்க என்ன பண்ணணும்னு கேளுங்க.
 - *உங்க சொந்த வார்த்தைகள்ல சொல்லுங்க. 'Must say' ல இருக்குற code, number எல்லாம் கண்டிப்பா சொல்லுங்க.*
 
@@ -94,12 +94,12 @@ Review: is the Tamil natural? Would a student say this? Fix the TEMPLATE in `car
 
 **Card TU17**
 - **Words to use:** CMCHIS, FMB
-- **Situation:** இன்னைக்கு e-sevai centre ல ரெண்டு வேலை: அம்மாவுக்கு CMCHIS card, அப்பா நிலத்துக்கு FMB copy. ரெண்டுக்கும் என்ன வேணும்னு கேளுங்க.
+- **Situation:** அம்மாவுக்கு CMCHIS card, அப்பா நிலத்துக்கு FMB copy வேணும். ரெண்டும் e-sevai centre லயே கிடைக்குமா, வேற எங்க போகணும்னு கேளுங்க.
 - *உங்க சொந்த வார்த்தைகள்ல, friend கிட்ட பேசுற மாதிரி சொல்லுங்க. மேல இருக்குற English words எல்லாம் use பண்ணுங்க.*
 
 **Card TU18**
 - **Words to use:** CMCHIS, LLR
-- **Situation:** இன்னைக்கு ரெண்டு வேலை: CMCHIS card renewal, தம்பிக்கு LLR. ரெண்டும் ஒரே இடத்துல முடியுமானு கேளுங்க.
+- **Situation:** இன்னைக்கு ரெண்டு வேலை: அம்மா பேர CMCHIS card ல சேக்கணும், தம்பிக்கு LLR. ரெண்டுக்கும் எங்க போகணும்னு கேளுங்க.
 - *உங்க சொந்த வார்த்தைகள்ல, friend கிட்ட பேசுற மாதிரி சொல்லுங்க. மேல இருக்குற English words எல்லாம் use பண்ணுங்க.*
 
 **Card TU19**
@@ -114,7 +114,7 @@ Review: is the Tamil natural? Would a student say this? Fix the TEMPLATE in `car
 
 **Card TU21**
 - **Words to use:** FMB, guideline value
-- **Situation:** நிலம் வாங்கப்போறீங்க. FMB ல அளவு உம் guideline value உம் check பண்ணணும்னு friend கிட்ட சொல்லுங்க.
+- **Situation:** நிலம் வாங்கப்போறீங்க. FMB ல அளவு, tnreginet ல guideline value check பண்ணணும்னு friend கிட்ட சொல்லுங்க.
 - *உங்க சொந்த வார்த்தைகள்ல, friend கிட்ட பேசுற மாதிரி சொல்லுங்க. மேல இருக்குற English words எல்லாம் use பண்ணுங்க.*
 
 **Card TU22**
@@ -124,7 +124,7 @@ Review: is the Tamil natural? Would a student say this? Fix the TEMPLATE in `car
 
 **Card TU23**
 - **Words to use:** அடங்கல், guideline value
-- **Situation:** crop loan க்கு அடங்கல் உம் guideline value விவரம் உம் கேக்குறாங்க. என்ன பண்ணணும்னு கேளுங்க.
+- **Situation:** crop loan க்கு அடங்கல் கேக்குறாங்க, நிலத்த அடமானம் வைக்க guideline value விவரம் உம் கேக்குறாங்க. என்ன பண்ணணும்னு கேளுங்க.
 - *உங்க சொந்த வார்த்தைகள்ல, friend கிட்ட பேசுற மாதிரி சொல்லுங்க. மேல இருக்குற English words எல்லாம் use பண்ணுங்க.*
 
 **Card TU24**
@@ -134,7 +134,7 @@ Review: is the Tamil natural? Would a student say this? Fix the TEMPLATE in `car
 
 **Card TU25**
 - **Words to use:** TSLR, guideline value
-- **Situation:** town ல plot வாங்கப்போறீங்க. TSLR ல owner பேரு உம் guideline value உம் எப்படி பாக்குறதுனு கேளுங்க.
+- **Situation:** town ல plot வாங்கப்போறீங்க. TSLR ல owner பேரு, guideline value எங்க பாக்குறதுனு கேளுங்க.
 - *உங்க சொந்த வார்த்தைகள்ல, friend கிட்ட பேசுற மாதிரி சொல்லுங்க. மேல இருக்குற English words எல்லாம் use பண்ணுங்க.*
 
 **Card TU26**

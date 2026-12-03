@@ -155,7 +155,7 @@ Legend: [ ] not started, [~] in progress, [x] done
 ## 11. Next actions (in order)
 
 1. ✅ SPRING uploaded (2026-12-03): private Kaggle dataset `adityasuresh1010/spring-inx-tamil-flac` (985 FLAC + 10 manifests + loader + README, status ready). Last P8 check: a Kaggle notebook reads one clip by offset (done inside the P11 notebook).
-2. P4 finish: owner reviews `data/cards/review/*.md` (fix templates in `card_spec.yaml`, re-run `src/make_cards.py`); friend tries 10 cards aloud; then cards frozen. Owner + friend read `docs/data_collection_guide.md` and start booking speakers (pilot first).
+2. P4 finish: owner reviews `data/cards/review/TEMPLATES_REVIEW.md` (one entry per template) (fix templates in `card_spec.yaml`, re-run `src/make_cards.py`); friend tries 10 cards aloud; then cards frozen. Owner + friend read `docs/data_collection_guide.md` and start booking speakers (pilot first).
 2b. P5: recorder (Gradio: consent, card display from `assignment.csv`, record/re-record, audio check, 16 kHz wav).
 3. P9: scorer (WER/CER + civic metrics). P10: zero-shot Whisper-Small on test_heldout (log in `logs/test_access_log.md`).
 4. P11: Kaggle training notebook (LoRA, checkpoint/resume), speed test on train_10h packed vs unpacked.
@@ -183,7 +183,8 @@ Scope cuts for 1 month: no DoRA, 1 seed (3 seeds only for model C if time), no L
 - SPRING uploaded to Kaggle (`adityasuresh1010/spring-inx-tamil-flac`, 997 files verified). Fallback 6-part resumable upload + live progress script added. P8 done.
 - Re-checked all six SPRING Kaldi files: consistent; utt2spk has no speaker info (each utterance = own speaker).
 - P3: owner targets 60 speakers, minimum 48 (D-027). `src/make_speaker_sheet.py` → `data/speaker_sheet.csv` (60 slots) + `data/private/speakers.csv`. `docs/data_collection_guide.md`.
-- P4: `data/cards/card_spec.yaml` (40 train / 10 dev / 14 test templates + 30 hand-written test_unseen cards), `src/make_cards.py` → 600 cards, assignment of 20 cards per speaker, per-speaker sheets, review files, checks (D-028).
+- P4: `data/cards/card_spec.yaml` (38 train / 10 dev / 14 test templates + 30 hand-written test_unseen cards), `src/make_cards.py` → 600 cards, assignment of 20 cards per speaker, per-speaker sheets, review files, checks (D-028).
+- Cards checked by two agents (template realism; facts on official TN sites) and fixed: topic tags, current codes only, word groups split, 8 unseen cards corrected (D-029). Owner's point accepted: speakers rephrase, so review only checks 'words fit / situation possible'.
 
 ### Session 5: 2026-12-02 (Claude Code)
 - Decided 48 speakers (D-023). Wrote `ROADMAP.md`.

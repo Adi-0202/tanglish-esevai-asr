@@ -56,9 +56,9 @@ Main result table (the whole project exists to fill this):
 - **Card = situation + topic (the service) + 2 glossary words (+ dummy code/number/fee on detail cards).** 10 keyword + 10 detail cards per speaker.
 - **How:** templates in `data/cards/card_spec.yaml` (separate templates per pool; test_unseen cards hand-written) → `.venv/bin/python src/make_cards.py` fills them with the least-used glossary words, assigns 20 cards per speaker and runs the checks.
 - **Pools:** train 400, dev 100, test_main 70, test_unseen 30 (each card used by 2 speakers of the same split).
-- **Checks** (`results/card_checks.md`): templates and texts disjoint by pool; unseen words only in their pool (also absent from SPRING train); every speaker 20 distinct cards of their own split; 221/224 seen words ≥ 5 training uses; each test_unseen word on ≥ 5 core test speakers; 66 % of clips have an acronym/code, 59 % a number.
+- **Checks** (`results/card_checks.md`): templates and texts disjoint by pool; unseen words only in their pool (also absent from SPRING train); every speaker 20 distinct cards of their own split; 220/224 seen words ≥ 5 training uses; each test_unseen word on ≥ 5 core test speakers; 68 % of clips have an acronym/code, 60 % a number. Realism + fact check on official sites done (D-029): only current service codes, no paid/print-only topics on apply cards.
 - **Output:** `data/cards/cards.tsv`, `assignment.csv`, `review/<pool>.md`, `speakers/SPK_xxx.md`.
-- **Done when:** owner reviewed the templates (`review/*.md`), friend tried 10 cards aloud, cards frozen.
+- **Done when:** owner skimmed `review/TEMPLATES_REVIEW.md` (only: can the words fit? is it possible?), friend tried 10 cards aloud, cards frozen.
 
 ## P5 Recorder + pilot + collection ⬜
 - **What:** Gradio recorder: consent screen, card display, record, playback, audio check (too quiet / clipped / too short), saves 16 kHz mono wav + metadata.
