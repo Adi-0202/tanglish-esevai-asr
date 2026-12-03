@@ -41,23 +41,24 @@ Main result table (the whole project exists to fill this):
 - **How:** official portals (e-Sevai service list, eservices, tnreginet, tnpds, …); every row has `status`, `evidence`, `source_link`.
 - **Output:** `data/glossary/glossary_v1.csv` (241 words; 12 `test_unseen`, 5 `dev_unseen`). See `data/glossary/README.md`.
 
-## P3 Dataset design ⬜ (next in Lane A)
-- **What:** decide exactly who records what, before recording.
-- **Size (D-023): 48 speakers = 32 train / 8 dev / 8 test, 24 men / 24 women, 20 clips each = 960 clips ≈ 2.7 h.**
-- **Who records whom:** owner and friend each record 24 speakers (16 train, 4 dev, 4 test), and each records 2 men + 2 women of the test speakers. Same recorder, same cards.
-- **Per speaker:** 20 clips × about 10 s = about 3.5 min of speech; one session ≈ 25–30 min (consent, 2 practice clips, recording, re-records).
-- **Test speakers:** each gets 14 normal cards (`test_main`) + 6 unseen-word cards (`test_unseen`) → 112 + 48 clips. 48 clips × 2 unseen words = 96 = 12 words × 8 uses, from at least 4 speakers each.
-- **Order:** pilot (5 dev speakers) → test speakers → rest of dev → train. If time runs out, only train shrinks.
-- **Output:** `data/private/speakers.csv` (real names, never in git) + `data/speaker_sheet.csv` (SPK_001…, split, collector, gender, age band, district, phone, room; no names).
-- **Done when:** every planned speaker has a split; counts and gender balance check out.
+## P3 Dataset design ✅ (D-027)
+- **What:** decide exactly who records what, before recording (no voice in two splits).
+- **Size: target 60 speakers (40 train / 10 dev / 10 test, 30 M / 30 F), guaranteed minimum 48 (32/8/8).** The first 48 slots (`core`) are complete on their own; 12 `stretch` slots only if people are available.
+- **Who records whom:** owner and friend each hold 30 slots (24 core + 6 stretch), men and women in every split. Same recorder, same cards.
+- **Per speaker:** 2 practice + 20 clips × ~10 s ≈ 3.5 min of speech; session 25–30 min. Clips 1–13 quiet room, 14–20 noisy place.
+- **Test speakers:** 14 `test_main` + 6 `test_unseen` cards.
+- **Order:** pilot (5 dev) → test → rest of dev → train → stretch.
+- **How:** `.venv/bin/python src/make_speaker_sheet.py` (creates the sheet once; `--check` validates counts, gender, consent at any time).
+- **Output:** `data/speaker_sheet.csv` (IDs only, in git), `data/private/speakers.csv` (real names, never in git), **`docs/data_collection_guide.md`** (session script, consent text, privacy, what to fill in).
 
-## P4 Cards ⬜
+## P4 Cards 🔄 (D-028)
 - **What:** short situation cards that make people speak natural Tanglish (not sentences to read).
-- **Card = one intent + 3–4 glossary words + one question frame.** Type 1 keyword card ×10, type 2 detail card (dummy numbers, codes, fees) ×10 per speaker.
-- **How:** ~25 templates by hand → generator script fills glossary words → owner reviews every card. Use the official required-documents and timelines from https://tnesevai.tn.gov.in/Pages/ServiceList.aspx for realistic situations.
-- **Pools (never shared across splits):** train ≈ 320, dev ≈ 80, test_main ≈ 56, test_unseen ≈ 24 (each card used by 2 speakers of the same split).
-- **Leak check:** unseen words (and their linked partners, e.g. REV-108 ↔ unemployment certificate) appear only in the right pool; every seen word ≥ 5 times in train cards.
-- **Done when:** 4 pools exist, grep leak check passes, friend tried 10 cards aloud.
+- **Card = situation + topic (the service) + 2 glossary words (+ dummy code/number/fee on detail cards).** 10 keyword + 10 detail cards per speaker.
+- **How:** templates in `data/cards/card_spec.yaml` (separate templates per pool; test_unseen cards hand-written) → `.venv/bin/python src/make_cards.py` fills them with the least-used glossary words, assigns 20 cards per speaker and runs the checks.
+- **Pools:** train 400, dev 100, test_main 70, test_unseen 30 (each card used by 2 speakers of the same split).
+- **Checks** (`results/card_checks.md`): templates and texts disjoint by pool; unseen words only in their pool (also absent from SPRING train); every speaker 20 distinct cards of their own split; 221/224 seen words ≥ 5 training uses; each test_unseen word on ≥ 5 core test speakers; 66 % of clips have an acronym/code, 59 % a number.
+- **Output:** `data/cards/cards.tsv`, `assignment.csv`, `review/<pool>.md`, `speakers/SPK_xxx.md`.
+- **Done when:** owner reviewed the templates (`review/*.md`), friend tried 10 cards aloud, cards frozen.
 
 ## P5 Recorder + pilot + collection ⬜
 - **What:** Gradio recorder: consent screen, card display, record, playback, audio check (too quiet / clipped / too short), saves 16 kHz mono wav + metadata.
@@ -65,8 +66,8 @@ Main result table (the whole project exists to fill this):
 - **Done when:** all speakers recorded, audio checks passed.
 
 ## P6 Transcription ⬜
-- **Owner:** all 960 clips. Test (160) typed **by hand**, no model draft (≈ 1.5–2 min per clip ≈ 5 h). Train + dev (800) by **correcting a draft from model B** (≈ 0.8 min per clip ≈ 11 h).
-- **Friend:** the 160 test clips, by hand, **independently** (≈ 5 h). Gives the human-agreement number for the paper.
+- **Owner:** all clips (1,200 at 60 speakers; 960 at 48). Test (200 / 160) typed **by hand**, no model draft (≈ 1.5–2 min per clip ≈ 6 / 5 h). Train + dev (1,000 / 800) by **correcting a draft from model B** (≈ 0.8 min per clip ≈ 13 / 11 h).
+- **Friend:** the test clips (200 / 160), by hand, **independently** (≈ 6 / 5 h). Gives the human-agreement number for the paper.
 - **Tools:** `check_rules` on every line; `compare_transcripts.py` for owner vs friend on test.
 
 ## P7 Freeze our data ⬜

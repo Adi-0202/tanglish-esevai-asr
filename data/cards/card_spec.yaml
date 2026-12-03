@@ -1,0 +1,341 @@
+# P4 card specification. src/make_cards.py turns this into cards; the OWNER reviews every template here.
+#
+# A card = one situation (template) + one topic (the service) + 2 portal words (+ dummy values on detail cards).
+# Speakers read the card silently and SAY IT IN THEIR OWN WORDS. They never read the card aloud.
+#
+# Leak protection (why the pools are separate):
+#   - train / dev / test templates are DIFFERENT situations -> no near-copy sentence across splits.
+#   - test_unseen words (12) appear ONLY on the test_unseen cards at the bottom (hand-written).
+#   - dev_unseen words (5) appear ONLY on dev cards.
+#   - a topic's service code is shown only if that code is allowed in the pool
+#     (e.g. card mutation may appear in train, but its code PDS-502 only in dev).
+# Writing rules (guide v1.0): Tamil in Tamil script, English lowercase Latin, acronyms in capitals, one space at
+# every Tamil/English boundary (portal ல), digits for numbers.
+
+pool_sizes:   # cards per pool, for 60 speakers, each card used by 2 speakers of the same split
+  train: 400        # 40 speakers x 20 / 2
+  dev: 100          # 10 x 20 / 2
+  test_main: 70     # 10 x 14 / 2
+  test_unseen: 30   # 10 x 6 / 2   (hand-written below)
+
+instruction:
+  keyword: "உங்க சொந்த வார்த்தைகள்ல, friend கிட்ட பேசுற மாதிரி சொல்லுங்க. மேல இருக்குற English words எல்லாம் use பண்ணுங்க."
+  detail: "உங்க சொந்த வார்த்தைகள்ல சொல்லுங்க. 'Must say' ல இருக்குற code, number எல்லாம் கண்டிப்பா சொல்லுங்க."
+
+practice:   # 2 warm-up cards per session; recorded but NEVER used as data (not about e-Sevai)
+  - "நேத்து college canteen ல என்ன சாப்பிட்டீங்கனு friend கிட்ட சொல்லுங்க. Words to use: canteen, lunch, rate"
+  - "உங்க phone ல அதிகமா use பண்ற app எது, ஏன்னு சொல்லுங்க. Words to use: app, phone, update"
+
+# ---------------------------------------------------------------- topics (the service the card is about)
+# domain: cert, pension, edu, ration, land, transport, utility, police, reg, id
+# code: shown only on detail cards that need {CODE}, and only if allowed in that pool.
+topics:
+  - {word: community certificate, domain: cert, code: REV-101}
+  - {word: nativity certificate, domain: cert, code: REV-102}
+  - {word: income certificate, domain: cert, code: REV-103}
+  - {word: first graduate certificate, domain: [cert, edu], code: REV-104}
+  - {word: deserted woman certificate, domain: cert, code: REV-105}
+  - {word: agricultural income certificate, domain: cert, code: REV-106}
+  - {word: family migration certificate, domain: cert, code: REV-107}
+  - {word: unemployment certificate, domain: cert, code: REV-108}
+  - {word: REV-108, domain: cert}            # code alone: its name is dev_unseen, so train cards say only the code
+  - {word: widow certificate, domain: cert, code: REV-109}
+  - {word: birth certificate, domain: cert, code: COC-101}
+  - {word: birth certificate print, domain: cert, code: DPH-102}
+  - {word: death certificate, domain: cert}
+  - {word: inter caste marriage certificate, domain: cert, code: REV-113}
+  - {word: legal heir certificate, domain: cert, code: REV-114}
+  - {word: OBC certificate, domain: cert, code: REV-115}
+  - {word: residence certificate, domain: cert, code: REV-116}
+  - {word: small farmer certificate, domain: [cert, land], code: REV-117}
+  - {word: solvency certificate, domain: cert, code: REV-118}
+  - {word: no male child certificate, domain: cert, code: REV-119}
+  - {word: unmarried certificate, domain: cert, code: REV-120}
+  - {word: EWS certificate, domain: cert, code: REV-121}
+  - {word: destitute widow certificate, domain: cert, code: REV-123}
+  - {word: certificate for loss of educational records, domain: [cert, edu], code: REV-111}
+  - {word: old age pension, domain: pension, code: REV-201}
+  - {word: widow pension, domain: pension, code: REV-202}
+  - {word: deserted woman pension, domain: pension, code: REV-203}
+  - {word: unmarried women pension, domain: pension, code: REV-204}
+  - {word: uzhavar pathukappu scheme, domain: pension, code: REV-205}
+  - {word: disability pension, domain: pension, code: REV-206}
+  - {word: girl child protection scheme, domain: pension}
+  - {word: marriage assistance, domain: pension}
+  - {word: மகளிர் உரிமைத் தொகை, domain: pension}
+  - {word: scholarship, domain: edu}
+  - {word: post matric scholarship, domain: edu}
+  - {word: pre matric scholarship, domain: edu}
+  - {word: bonafide certificate, domain: edu}
+  - {word: transfer certificate, domain: edu}
+  - {word: free bus pass, domain: edu}
+  - {word: புதுமை பெண், domain: edu}
+  - {word: நான் முதல்வன், domain: edu}
+  - {word: தமிழ் புதல்வன், domain: edu}
+  - {word: ration card, domain: ration}
+  - {word: new card, domain: ration, code: PDS-501}
+  - {word: card mutation, domain: ration, code: PDS-502}
+  - {word: smart card, domain: [ration, id], code: PDS-504}
+  - {word: aadhaar enrollment, domain: [ration, id], code: CSC-024}
+  - {word: பட்டா, domain: land}
+  - {word: patta transfer, domain: land, code: REV-501}
+  - {word: joint பட்டா, domain: land, code: REV-502}
+  - {word: subdivision, domain: land, code: REV-503}
+  - {word: சிட்டா, domain: land}
+  - {word: a-register, domain: land, code: REV-702}
+  - {word: EC, domain: land, code: IGR-401}
+  - {word: certified copy, domain: [land, reg], code: IGR-402}
+  - {word: EC download, domain: land, code: IGR-403}
+  - {word: patta appeal, domain: land, code: CSS-701}
+  - {word: petition, domain: [cert, land], code: REV-701}
+  - {word: driving licence, domain: transport, code: STA-301}
+  - {word: learners licence, domain: transport, code: STA-501}
+  - {word: driving licence renewal, domain: transport}
+  - {word: duplicate driving licence, domain: transport}
+  - {word: EB bill, domain: utility, code: TEB-601}
+  - {word: property tax, domain: utility, code: COC-603}
+  - {word: water tax, domain: utility, code: CMW-601}
+  - {word: professional tax, domain: utility, code: COC-602}
+  - {word: trade licence, domain: utility, code: COC-401}
+  - {word: metro water, domain: utility, code: CMW-601}
+  - {word: FIR, domain: police, code: TNP-702}
+  - {word: CSR, domain: police, code: TNP-701}
+  - {word: online complaint, domain: police, code: TNP-703}
+  - {word: vehicle search, domain: police, code: TNP-705}
+  - {word: consumer complaint, domain: police, code: CSD-701}
+  - {word: challan, domain: [police, transport], code: CTP-601}
+  - {word: marriage registration, domain: reg, code: IGR-301}
+  - {word: document registration, domain: reg, code: IGR-301}
+  - {word: employment registration, domain: reg, code: EMP-503}
+  - {word: employment renewal, domain: reg, code: EMP-504}
+  - {word: voter ID, domain: id}
+  - {word: PAN card, domain: id}
+  - {word: passport, domain: id}
+  - {word: CAN, domain: id}
+
+# ---------------------------------------------------------------- portal-word groups (2 picked per card)
+word_groups:
+  otp: [OTP, mobile number, SMS, aadhaar number, helpline, toll free number, server]
+  login: [login, login ID, username, password, forgot password, captcha, sign up, register, logout, email ID,
+          profile update, registration ID, CAN, website, portal, e-sevai]
+  upload: [upload, scan, PDF, JPEG, file size, KB, photo, signature, self attested, xerox, ID proof, address proof,
+           rental agreement, date of birth, DOB, bank passbook, mark sheet, fee receipt, voter ID, PAN card]
+  pay: [fee, service charge, payment, payment failed, UPI, net banking, debit card, transaction ID, receipt, challan]
+  status: [application number, application status, check status, pending, approved, rejected, returned application,
+           acknowledgement, acknowledgement slip, reference number, verification, objection, renewal]
+  download: [download, print, digital signature, QR code, PDF, e-district, smart card, TNEGA]
+  place: [e-sevai centre, CSC, operator, VAO, RI, தாசில்தார், taluk office, collector office, queue, token,
+          sub registrar office, RTO, ration shop]
+  error: [error, server, website, portal, captcha, e-district]
+  correction: [name correction, date of birth, DOB, profile update, address proof, ID proof]
+  complaint: [grievance, CM cell, முதல்வரின் முகவரி, helpline, online complaint, petition, toll free number,
+              மின்னகம், TANGEDCO]
+  aadhaar: [aadhaar, aadhaar seeding, KYC, NPCI, DBT, bank account number, IFSC code, zero balance account, PDS,
+            TNPDS, AAY, PHH, aadhaar number]
+  edu: [scholarship, SSP, college, hostel, bonafide certificate, mark sheet, TC, first graduate, fee receipt,
+        bank passbook, பெண்கல்வி, EMIS, காலை உணவு திட்டம்]
+  land: [survey number, தமிழ் நிலம், நத்தம், புறம்போக்கு, VAO, EC, சிட்டா, பட்டா]
+  utility: [service number, meter reading, TNEB, TNPDCL, EB bill, TANGEDCO, receipt]
+  health: [insurance card, PMJAY, aadhaar, income certificate]
+  reg: [registration ID, renewal, acknowledgement, mark sheet]
+
+# ---------------------------------------------------------------- templates
+# type keyword: Words to use = topic + one word from each group in `words` (+ the topic's code if with_code).
+# type detail:  Must say = the values in `must`; Words to use = topic + one word per group.
+# Slots: {T} topic, {CODE} topic code, {APP_ID} TN-xxxxx-xxxxx, {FEE} {AMOUNT} {SMALL} rupees, {DAYS},
+#        {MONTHS}, {MOB4} last 4 digits, {TOKEN}, {SURVEY} 245/2B style, {SERVICE_NO}, {REF}, {TXN},
+#        {YEAR}, {KB}, {SC} service charge, {MEMBERS}
+templates:
+  # ======================= TRAIN (38) =======================
+  - {id: TR01, pool: train, type: keyword, with_code: true, intent: apply_new, domains: [cert, pension], words: [upload, place],
+     situation: "உங்க அம்மாக்கு {T} apply பண்ணணும். e-sevai centre ல என்னென்ன பண்ணணும்னு அவங்ககிட்ட சொல்லுங்க."}
+  - {id: TR02, pool: train, type: keyword, intent: apply_new, domains: [land, reg, utility], words: [login, upload],
+     situation: "உங்க அப்பா {T} க்கு online ல apply பண்ண try பண்றாரு. எப்படி பண்ணணும்னு step by step சொல்லுங்க."}
+  - {id: TR03, pool: train, type: keyword, with_code: true, intent: check_status, domains: [cert, edu, ration], words: [status, otp],
+     situation: "போன வாரம் {T} க்கு apply பண்ணீங்க. இன்னும் ஒண்ணும் வரல. status எப்படி பாக்குறதுனு friend கிட்ட கேளுங்க."}
+  - {id: TR04, pool: train, type: keyword, intent: download, domains: [cert, ration, land], words: [download, login],
+     situation: "உங்க {T} approved ஆயிடுச்சுனு SMS வந்துருக்கு. அதை எப்படி எடுக்குறதுனு கேளுங்க."}
+  - {id: TR05, pool: train, type: keyword, intent: otp_problem, domains: [cert, ration, edu, id, pension], words: [otp, login],
+     situation: "{T} க்கு apply பண்ணும்போது OTP ஏ வரல. என்ன பண்ணலாம்னு friend கிட்ட கேளுங்க."}
+  - {id: TR06, pool: train, type: keyword, intent: login_problem, domains: [land, transport, utility, edu], words: [login, error],
+     situation: "{T} application பாக்க portal ல login பண்ணா password தப்புனு வருது. என்ன பண்ணணும்னு சொல்லுங்க."}
+  - {id: TR07, pool: train, type: keyword, with_code: true, intent: upload_docs, domains: [cert, edu, pension], words: [upload, upload],
+     situation: "{T} க்கு documents upload பண்ணணும், ஆனா file ஏறவே மாட்டேங்குது. என்ன problem இருக்கலாம்னு சொல்லுங்க."}
+  - {id: TR08, pool: train, type: keyword, intent: pay_fee, domains: [utility, ration, land], words: [pay, pay],
+     situation: "{T} க்கு பணம் கட்டும்போது account ல இருந்து பணம் போயிடுச்சு, ஆனா receipt வரல. operator கிட்ட கேளுங்க."}
+  - {id: TR09, pool: train, type: keyword, intent: portal_error, domains: [cert, transport, police, reg], words: [error, login],
+     situation: "நைட் {T} apply பண்ணும்போது website ல error வந்துச்சு. என்ன ஆச்சுனு friend கிட்ட explain பண்ணுங்க."}
+  - {id: TR10, pool: train, type: keyword, intent: correction, domains: [id, ration, cert], words: [correction, upload],
+     situation: "உங்க {T} ல பேரு தப்பா வந்துருக்கு. அதை எப்படி சரி பண்றதுனு கேளுங்க."}
+  - {id: TR11, pool: train, type: keyword, with_code: true, intent: which_docs, domains: [cert, pension, reg], words: [upload, upload],
+     situation: "{T} க்கு என்னென்ன documents எடுத்துட்டு போகணும்னு உங்க தம்பிக்கு சொல்லுங்க."}
+  - {id: TR12, pool: train, type: keyword, with_code: true, intent: how_many_days, domains: [cert, land, transport, pension], words: [status, place],
+     situation: "{T} க்கு apply பண்ணி ஒரு வாரம் ஆச்சு. இன்னும் எத்தனை நாள் ஆகும்னு e-sevai centre ல கேளுங்க."}
+  - {id: TR13, pool: train, type: keyword, intent: which_office, domains: [land, cert, transport], words: [place, place],
+     situation: "{T} விஷயமா யாரை பாக்கணும், எந்த office க்கு போகணும்னு பக்கத்து வீட்டுக்காரர்கிட்ட கேளுங்க."}
+  - {id: TR14, pool: train, type: keyword, intent: complaint, domains: [utility, police, ration], words: [complaint, status],
+     situation: "{T} problem பத்தி ஒரு மாசமா யாரும் பதில் சொல்லல. எங்க complaint குடுக்கலாம்னு சொல்லுங்க."}
+  - {id: TR15, pool: train, type: keyword, intent: link_aadhaar, domains: [ration, edu, pension], words: [aadhaar, aadhaar],
+     situation: "{T} பணம் bank ல வரணும்னா aadhaar link ஆகியிருக்கணும். அதை எப்படி check பண்றதுனு சொல்லுங்க."}
+  - {id: TR16, pool: train, type: keyword, with_code: true, intent: reapply, domains: [cert, edu, pension], words: [status, upload],
+     situation: "உங்க {T} application rejected ஆயிடுச்சு. ஏன் ஆகியிருக்கும், மறுபடி எப்படி apply பண்றதுனு கேளுங்க."}
+  - {id: TR17, pool: train, type: keyword, intent: apply_new, domains: [edu], words: [edu, edu],
+     situation: "உங்க தங்கச்சி college first year. {T} க்கு எப்படி apply பண்றதுனு அவளுக்கு சொல்லுங்க."}
+  - {id: TR18, pool: train, type: keyword, intent: which_office, domains: [ration, id], words: [place, aadhaar],
+     situation: "{T} க்கு ration shop போகணுமா இல்ல e-sevai centre போகணுமானு கேளுங்க."}
+  - {id: TR19, pool: train, type: detail, intent: check_status, domains: [cert, pension], words: [status], must: ["{CODE}", "{APP_ID}"],
+     situation: "helpline க்கு call பண்ணி உங்க {T} status என்னனு கேளுங்க."}
+  - {id: TR20, pool: train, type: detail, intent: pay_fee, domains: [cert, reg], words: [pay], must: ["{CODE}", "fee {FEE}"],
+     situation: "{T} க்கு fee எவ்வளவுனு operator கிட்ட confirm பண்ணுங்க."}
+  - {id: TR21, pool: train, type: detail, intent: how_many_days, domains: [cert, land], words: [status], must: ["{CODE}", "{DAYS} நாள்"],
+     situation: "{T} {DAYS} நாள்ல வரும்னு சொன்னாங்க, ஆனா இன்னும் வரல. ஏன்னு கேளுங்க."}
+  - {id: TR22, pool: train, type: detail, intent: otp_problem, domains: [cert, ration, edu, id, transport], words: [otp], must: ["{MOB4}"],
+     situation: "{T} apply பண்ணும்போது {MOB4} ல முடியுற mobile number க்கு OTP வரல. என்ன பண்ணலாம்னு கேளுங்க."}
+  - {id: TR23, pool: train, type: detail, intent: pay_fee, domains: [utility], words: [utility, pay], must: ["{CODE}", "{SERVICE_NO}", "{AMOUNT} ரூபா"],
+     situation: "{T} க்கு {AMOUNT} ரூபா கட்டுனீங்க, ஆனா இன்னும் pending னு காட்டுது. friend கிட்ட சொல்லுங்க."}
+  - {id: TR24, pool: train, type: detail, intent: portal_error, domains: [land], words: [land], must: ["{SURVEY}", "{CODE}"],
+     situation: "{T} க்கு survey number {SURVEY} போட்டா details வரல. என்ன பண்ணலாம்னு VAO கிட்ட கேளுங்க."}
+  - {id: TR25, pool: train, type: detail, intent: download, domains: [cert, land, edu], words: [download], must: ["{APP_ID}"],
+     situation: "{T} download பண்ண application number {APP_ID} போட்டா invalid னு வருது. என்ன பண்ணணும்?"}
+  - {id: TR26, pool: train, type: detail, intent: which_office, domains: [cert, reg, ration], words: [place], must: ["token {TOKEN}", "{CODE}"],
+     situation: "e-sevai centre ல token {TOKEN} வாங்கிருக்கீங்க. {T} க்கு எவ்வளவு நேரம் ஆகும்னு கேளுங்க."}
+  - {id: TR27, pool: train, type: detail, intent: correction, domains: [id, cert, edu], words: [correction], must: ["{YEAR}"],
+     situation: "உங்க {T} ல பிறந்த year {YEAR} க்கு பதிலா வேற year வந்துருக்கு. மாத்த கேளுங்க."}
+  - {id: TR28, pool: train, type: detail, intent: apply_new, domains: [transport], words: [place], must: ["{CODE}", "fee {FEE}"],
+     situation: "{T} க்கு RTO போகணுமா, online லயே முடியுமானு கேளுங்க. fee எவ்வளவுனு உம் கேளுங்க."}
+  - {id: TR29, pool: train, type: detail, intent: complaint, domains: [police], words: [complaint], must: ["{CODE}", "{REF}"],
+     situation: "{T} online ல பண்ணீங்க, reference number {REF} வந்துச்சு. அடுத்து என்ன நடக்கும்னு கேளுங்க."}
+  - {id: TR30, pool: train, type: detail, intent: link_aadhaar, domains: [edu], words: [aadhaar, edu], must: ["{SMALL} ரூபா"],
+     situation: "{T} பணம் மாசம் {SMALL} ரூபா வரணும், இந்த மாசம் வரல. ஏன்னு கேளுங்க."}
+  - {id: TR31, pool: train, type: detail, intent: complaint, domains: [pension], words: [place], must: ["{CODE}", "{MONTHS} மாசம்"],
+     situation: "உங்க பாட்டிக்கு {T} {MONTHS} மாசமா வரல. என்ன பண்ணணும்னு taluk office ல கேளுங்க."}
+  - {id: TR32, pool: train, type: detail, intent: reapply, domains: [cert, land, reg], words: [upload], must: ["{CODE}", "{APP_ID}"],
+     situation: "{T} application returned application னு திரும்பி வந்துருக்கு. என்ன correct பண்ணணும்னு கேளுங்க."}
+  - {id: TR33, pool: train, type: detail, intent: correction, domains: [ration], words: [aadhaar], must: ["{CODE}", "{MEMBERS} பேர்"],
+     situation: "உங்க வீட்டு {T} விஷயமா: card ல இப்போ {MEMBERS} பேர் இருக்காங்க, புதுசா ஒருத்தர சேக்கணும். எப்படினு கேளுங்க."}
+  - {id: TR34, pool: train, type: detail, intent: complaint, domains: [utility], words: [complaint, utility], must: ["{CODE}", "{SERVICE_NO}"],
+     situation: "{T} பத்தி complaint குடுக்கணும். உங்க service number {SERVICE_NO} சொல்லி பேசுங்க."}
+  - {id: TR35, pool: train, type: detail, intent: pay_fee, domains: [cert, land, reg], words: [pay], must: ["fee {FEE}", "service charge {SC}"],
+     situation: "e-sevai centre ல {T} க்கு fee {FEE} ரூபா உம் service charge {SC} ரூபா உம் கேக்குறாங்க. இது சரியானு கேளுங்க."}
+  - {id: TR37, pool: train, type: keyword, intent: which_docs, domains: [id, cert], words: [health, health],
+     situation: "உங்க தாத்தாவுக்கு hospital ல free treatment கிடைக்க {T} உம் வேற என்ன வேணும்னு கேளுங்க."}
+  - {id: TR38, pool: train, type: keyword, intent: check_status, domains: [land], words: [land, login],
+     situation: "உங்க பாட்டி பேர்ல இருக்குற நிலத்துக்கு {T} online ல எப்படி பாக்குறதுனு கேளுங்க."}
+  - {id: TR36, pool: train, type: detail, intent: upload_docs, domains: [cert, edu, transport], words: [upload], must: ["{KB} KB"],
+     situation: "{T} க்கு photo upload பண்ணா file size {KB} KB க்கு கம்மியா இருக்கணும்னு வருது. எப்படி குறைக்கிறதுனு கேளுங்க."}
+
+  # ======================= DEV (10) =======================
+  - {id: DV01, pool: dev, type: keyword, intent: apply_new, domains: [cert, reg], words: [upload, place],
+     situation: "உங்க அண்ணன் வேலை தேடிட்டு இருக்காரு. {T} அவருக்கு எதுக்கு use ஆகும், எப்படி வாங்குறதுனு சொல்லுங்க."}
+  - {id: DV02, pool: dev, type: keyword, intent: which_docs, domains: [edu], words: [edu, upload],
+     situation: "உங்க cousin 10th படிக்கிறான். school ல {T} details கேக்குறாங்க. எங்க பாக்கலாம்னு சொல்லுங்க."}
+  - {id: DV03, pool: dev, type: keyword, intent: which_office, domains: [utility], words: [utility, complaint],
+     situation: "புது வீட்டுக்கு மாறிட்டீங்க. {T} விஷயமா யார்கிட்ட கேக்கணும்னு அம்மாகிட்ட சொல்லுங்க."}
+  - {id: DV04, pool: dev, type: detail, intent: which_docs, domains: [land], words: [land], must: ["{SURVEY}"],
+     situation: "survey number {SURVEY} நிலத்துக்கு {T} கேக்குறாங்க. என்ன document வேணும்னு village office ல கேளுங்க."}
+  - {id: DV05, pool: dev, type: detail, intent: correction, domains: [ration], words: [aadhaar], must: ["{CODE}"],
+     situation: "கல்யாணம் ஆகி உங்க அக்கா வேற வீட்டுக்கு போயிட்டாங்க. {T} க்கு {CODE} ல apply பண்ணணுமானு கேளுங்க."}
+  - {id: DV06, pool: dev, type: detail, intent: portal_error, domains: [cert, edu, reg], words: [error], must: ["{APP_ID}"],
+     situation: "இன்னைக்கு {T} க்கு last date. server down ஆ இருக்கு, {APP_ID} save ஆச்சானு தெரியல. என்ன பண்ணலாம்?"}
+  - {id: DV07, pool: dev, type: detail, intent: pay_fee, domains: [cert, utility, land], words: [pay], must: ["fee {FEE}", "{TXN}"],
+     situation: "{T} க்கு {FEE} ரூபா கட்டுனதுக்கு transaction ID {TXN} வந்துச்சு, ஆனா payment failed னு காட்டுது."}
+  - {id: DV08, pool: dev, type: keyword, intent: check_status, domains: [cert, pension, ration], words: [status, login],
+     situation: "உங்க friend க்கு phone ல portal use பண்ண தெரியல. {T} status எப்படி பாக்குறதுனு சொல்லிக்குடுங்க."}
+  - {id: DV09, pool: dev, type: detail, intent: which_office, domains: [cert, land, reg], words: [place], must: ["{CODE}", "token {TOKEN}"],
+     situation: "{T} application நீங்களே பண்ணணுமா, operator பண்ணுவாங்களானு கேளுங்க."}
+  - {id: DV10, pool: dev, type: keyword, intent: link_aadhaar, domains: [id, edu, utility], words: [otp, correction],
+     situation: "phone தொலைஞ்சு போச்சு, புது number வாங்கிட்டீங்க. {T} account ல number மாத்தணும். எப்படினு கேளுங்க."}
+
+  # ======================= TEST MAIN (14) =======================
+  - {id: TS01, pool: test_main, type: keyword, intent: apply_new, domains: [cert, pension], words: [upload, place],
+     situation: "உங்க மாமாவுக்கு படிக்க தெரியாது. அவருக்கு பதிலா நீங்க {T} க்கு apply பண்றீங்க. என்ன வேணும்னு phone ல கேளுங்க."}
+  - {id: TS02, pool: test_main, type: keyword, intent: how_many_days, domains: [cert, ration, transport], words: [place, status],
+     situation: "e-sevai centre மூடுற time ஆச்சு. {T} வேலை இன்னைக்கே முடியுமானு operator கிட்ட கேளுங்க."}
+  - {id: TS03, pool: test_main, type: keyword, intent: correction, domains: [cert, id, edu], words: [upload, correction],
+     situation: "{T} ல photo தெளிவா இல்ல. இது செல்லுமானு office ல கேளுங்க."}
+  - {id: TS04, pool: test_main, type: keyword, intent: which_office, domains: [land, cert, utility], words: [place, login],
+     situation: "உங்க ஊர்ல net கிடைக்காது. {T} க்கு town க்கு வந்து தான் பண்ணணுமானு கேளுங்க."}
+  - {id: TS05, pool: test_main, type: detail, intent: pay_fee, domains: [cert, reg, land], words: [pay], must: ["{APP_ID}", "fee {FEE}"],
+     situation: "{T} application ரெண்டு தடவை submit ஆயிடுச்சு, ரெண்டுக்கும் fee போயிருச்சு. பணம் திரும்ப கிடைக்குமானு கேளுங்க."}
+  - {id: TS06, pool: test_main, type: detail, intent: how_many_days, domains: [cert, land, transport], words: [status], must: ["{CODE}", "{DAYS} நாள்"],
+     situation: "helpline ல {T} {DAYS} நாள்ல ஆகும்னு சொன்னாங்க, ஆனா portal ல வேற date காட்டுது. எது சரினு கேளுங்க."}
+  - {id: TS07, pool: test_main, type: detail, intent: complaint, domains: [cert, transport, land], words: [complaint], must: ["{AMOUNT} ரூபா"],
+     situation: "ஒரு agent {T} சீக்கிரம் வாங்கித் தரேன்னு {AMOUNT} ரூபா கேக்குறான். இது சரியானு friend கிட்ட கேளுங்க."}
+  - {id: TS08, pool: test_main, type: keyword, intent: which_docs, domains: [cert, land, edu], words: [upload, upload],
+     situation: "{T} க்கு அப்பா பேர்ல இருக்குற document வச்சு apply பண்ணலாமானு கேளுங்க."}
+  - {id: TS09, pool: test_main, type: detail, intent: portal_error, domains: [cert, land, police, reg], words: [error], must: ["{CODE}"],
+     situation: "portal ல {T} க்கான option ஏ காட்டல. அந்த service code வச்சு எப்படி தேடுறதுனு கேளுங்க."}
+  - {id: TS10, pool: test_main, type: keyword, intent: apply_new, domains: [cert, land, reg, transport], words: [login, download],
+     situation: "நீங்க வெளியூர்ல இருக்கீங்க. {T} க்கு நேர்ல வராம online லயே முடிக்க முடியுமானு கேளுங்க."}
+  - {id: TS11, pool: test_main, type: detail, intent: otp_problem, domains: [id, ration, edu, cert], words: [otp], must: ["{MOB4}"],
+     situation: "உங்க {T} ல இருக்குறது {MOB4} ல முடியுற பழைய number. OTP அதுக்கு தான் போகுது. என்ன பண்ணலாம்?"}
+  - {id: TS12, pool: test_main, type: keyword, intent: correction, domains: [cert, edu, id], words: [upload, status],
+     situation: "{T} ல officer sign இல்லனு bank ல வாங்க மாட்டேங்குறாங்க. என்ன பண்ணலாம்னு கேளுங்க."}
+  - {id: TS13, pool: test_main, type: detail, intent: check_status, domains: [cert, pension, land], words: [status], must: ["{CODE}", "{MONTHS} மாசம்"],
+     situation: "{T} க்கு {MONTHS} மாசம் முன்னாடி apply பண்ணீங்க, இன்னும் verification ல இருக்கு. friend கிட்ட புலம்புங்க."}
+  - {id: TS14, pool: test_main, type: detail, intent: which_docs, domains: [cert, reg, land], words: [upload], must: ["{CODE}"],
+     situation: "{T} க்கு xerox போதுமா, original உம் கொண்டு போகணுமானு கேளுங்க."}
+
+# ---------------------------------------------------------------- TEST UNSEEN (30, hand-written)
+# Each card has exactly 2 test_unseen words; each of the 12 words is on 5 cards (x 2 speakers = 10 uses).
+test_unseen_cards:
+  - {id: TU01, words: [solvency certificate, REV-118], must: [REV-118],
+     situation: "bank loan க்கு solvency certificate கேக்குறாங்க. REV-118 க்கு என்ன documents வேணும்னு கேளுங்க."}
+  - {id: TU02, words: [solvency certificate, guideline value],
+     situation: "solvency certificate க்கு உங்க நிலத்தோட guideline value போடணுமாம். அது எங்க பாக்குறதுனு கேளுங்க."}
+  - {id: TU03, words: [solvency certificate, digilocker],
+     situation: "solvency certificate approve ஆயிடுச்சு. அதை digilocker ல வச்சுக்கலாமானு கேளுங்க."}
+  - {id: TU04, words: [solvency certificate, அடங்கல்],
+     situation: "solvency certificate க்கு VAO அடங்கல் copy கேக்குறாரு. அது எப்படி வாங்குறதுனு கேளுங்க."}
+  - {id: TU05, words: [solvency certificate, TSLR],
+     situation: "town ல இருக்குற வீட்டுக்கு solvency certificate வேணும். TSLR extract உம் வேணுமானு கேளுங்க."}
+  - {id: TU06, words: [REV-118, digilocker], must: [REV-118, "{APP_ID}"],
+     situation: "REV-118 certificate digilocker ல வருமா, இல்ல print தான் எடுக்கணுமானு கேளுங்க."}
+  - {id: TU07, words: [REV-118, guideline value], must: [REV-118],
+     situation: "REV-118 application ல guideline value இடத்துல என்ன போடணும்னு தெரியல. operator கிட்ட கேளுங்க."}
+  - {id: TU08, words: [REV-118, FMB], must: [REV-118],
+     situation: "REV-118 க்கு FMB sketch உம் attach பண்ணணுமானு operator கிட்ட கேளுங்க."}
+  - {id: TU09, words: [REV-118, TSLR], must: [REV-118],
+     situation: "REV-118 க்கு TSLR details கேக்குறாங்க. அது taluk office ல கிடைக்குமானு கேளுங்க."}
+  - {id: TU10, words: [REV-107, UMIS], must: [REV-107],
+     situation: "உங்க குடும்பம் வேற district க்கு shift ஆனதால college ல REV-107 certificate கேக்குறாங்க. அதை UMIS ல upload பண்ணணும். எப்படினு கேளுங்க."}
+  - {id: TU11, words: [REV-107, digilocker], must: [REV-107, "{APP_ID}"],
+     situation: "REV-107 certificate வந்துருச்சு. digilocker ல சேக்க என்ன பண்ணணும்னு கேளுங்க."}
+  - {id: TU12, words: [REV-107, தமிழ் புதல்வன்], must: [REV-107],
+     situation: "தமிழ் புதல்வன் scheme க்கு apply பண்ண REV-107 certificate தேவையானு கேளுங்க."}
+  - {id: TU13, words: [REV-107, LLR], must: [REV-107],
+     situation: "வேற ஊருக்கு shift ஆயிட்டீங்க. LLR க்கு address proof ஆ REV-107 certificate குடுக்கலாமானு கேளுங்க."}
+  - {id: TU14, words: [REV-107, CMCHIS], must: [REV-107],
+     situation: "புது ஊர்ல CMCHIS card எடுக்க REV-107 certificate வேணுமானு கேளுங்க."}
+  - {id: TU15, words: [CMCHIS, digilocker],
+     situation: "உங்க அப்பாவோட CMCHIS card தொலைஞ்சு போச்சு. digilocker ல இருக்குமானு கேளுங்க."}
+  - {id: TU16, words: [CMCHIS, தமிழ் புதல்வன்],
+     situation: "உங்க தம்பிக்கு தமிழ் புதல்வன் பணம் வருது. அவனுக்கு CMCHIS card தனியா எடுக்கணுமானு கேளுங்க."}
+  - {id: TU17, words: [CMCHIS, FMB],
+     situation: "இன்னைக்கு e-sevai centre ல ரெண்டு வேலை: அம்மாவுக்கு CMCHIS card, அப்பா நிலத்துக்கு FMB copy. ரெண்டுக்கும் என்ன வேணும்னு கேளுங்க."}
+  - {id: TU18, words: [CMCHIS, LLR],
+     situation: "இன்னைக்கு ரெண்டு வேலை: CMCHIS card renewal, தம்பிக்கு LLR. ரெண்டும் ஒரே இடத்துல முடியுமானு கேளுங்க."}
+  - {id: TU19, words: [FMB, அடங்கல்],
+     situation: "நிலம் விக்கப்போறீங்க. FMB sketch உம் அடங்கல் உம் எங்க வாங்கணும்னு கேளுங்க."}
+  - {id: TU20, words: [FMB, TSLR],
+     situation: "உங்க வீட்டு நிலம் town ல இருக்கு. FMB வேணுமா TSLR வேணுமானு கேளுங்க."}
+  - {id: TU21, words: [FMB, guideline value],
+     situation: "நிலம் வாங்கப்போறீங்க. FMB ல அளவு உம் guideline value உம் check பண்ணணும்னு friend கிட்ட சொல்லுங்க."}
+  - {id: TU22, words: [அடங்கல், TSLR],
+     situation: "கிராமத்து நிலத்துக்கு அடங்கல், town வீட்டுக்கு TSLR. ரெண்டும் online ல கிடைக்குமானு கேளுங்க."}
+  - {id: TU23, words: [அடங்கல், guideline value],
+     situation: "crop loan க்கு அடங்கல் உம் guideline value விவரம் உம் கேக்குறாங்க. என்ன பண்ணணும்னு கேளுங்க."}
+  - {id: TU24, words: [அடங்கல், LLR],
+     situation: "இன்னைக்கு ரெண்டு வேலை: அப்பாவுக்கு அடங்கல் copy, உங்களுக்கு LLR test date. ரெண்டும் எப்படி பண்றதுனு கேளுங்க."}
+  - {id: TU25, words: [TSLR, guideline value],
+     situation: "town ல plot வாங்கப்போறீங்க. TSLR ல owner பேரு உம் guideline value உம் எப்படி பாக்குறதுனு கேளுங்க."}
+  - {id: TU26, words: [UMIS, தமிழ் புதல்வன்],
+     situation: "தமிழ் புதல்வன் பணம் வரணும்னா UMIS ல profile complete ஆ இருக்கணுமாம். எப்படி check பண்றதுனு கேளுங்க."}
+  - {id: TU27, words: [UMIS, digilocker],
+     situation: "UMIS ல mark sheet upload பண்ண சொல்றாங்க. digilocker ல இருந்து நேரா எடுக்கலாமானு கேளுங்க."}
+  - {id: TU28, words: [UMIS, LLR],
+     situation: "college ல UMIS number கேக்குறாங்க, RTO ல LLR க்கு ID proof கேக்குறாங்க. எதை எங்க குடுக்கணும்னு friend கிட்ட கேளுங்க."}
+  - {id: TU29, words: [UMIS, தமிழ் புதல்வன்],
+     situation: "உங்க UMIS number தப்பா இருக்குறதால தமிழ் புதல்வன் பணம் நின்னு போச்சு. யார்கிட்ட சொல்லணும்னு கேளுங்க."}
+  - {id: TU30, words: [தமிழ் புதல்வன், LLR],
+     situation: "தமிழ் புதல்வன் பணத்துல driving class fee கட்டி LLR எடுக்கலாம்னு plan. LLR க்கு online ல எப்படி apply பண்றதுனு கேளுங்க."}

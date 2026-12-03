@@ -1,0 +1,125 @@
+# Data collection guide (P3) — for the owner and the friend
+
+Read this once fully before your first session. Keep it open during sessions.
+Goal: **60 speakers** (target), **48 speakers minimum** (core). Each speaker = one session of 25–30 minutes, 20 clips.
+
+---
+
+## 1. Why we do it this way (2-minute read)
+
+- We are building a test that must be **honest**. If a person's voice is in training and also in testing, the model just remembers that voice, and the test score is fake. So **every speaker is fixed to one split** (train, dev or test) in `data/speaker_sheet.csv` **before** we record them. Never change a speaker's split.
+- Speakers get **situation cards**, not sentences to read. Reading aloud gives robotic speech. A situation + some English words gives natural Tanglish ("`portal ல` upload பண்ணணும்").
+- Each speaker gets only cards of their own split (`data/cards/assignment.csv`). Test cards contain 12 special **unseen words** that the model never sees in training; this measures whether it can handle new civic words.
+- Both of us record speakers in **every** split, men and women, with the same recorder and the same cards. Then differences in results cannot be blamed on "who recorded".
+
+## 2. Numbers
+
+| | Core (must) | Stretch (if possible) | Total |
+|---|---|---|---|
+| Train speakers | 32 (16 M, 16 F) | 8 | 40 |
+| Dev speakers | 8 (4 M, 4 F) | 2 | 10 |
+| Test speakers | 8 (4 M, 4 F) | 2 | 10 |
+| **All** | **48** | 12 | **60** |
+| Owner records | 24 | 6 | 30 |
+| Friend records | 24 | 6 | 30 |
+
+- Per speaker: 2 practice clips (thrown away) + **20 real clips**, about 10 s each → **about 3.5 min of speech**, session **25–30 min**.
+- Clips 1–13 in a **quiet room**, clips 14–20 in a **noisy place** (corridor, canteen, fan, bus stop). This is printed on each card list.
+
+## 3. Who is who
+
+- Open `data/speaker_sheet.csv`. Your rows have `collector = owner` or `friend`.
+- Each row is a **slot**: e.g. `SPK_003, core, test, owner, F` = "the owner records one female test speaker here".
+- When you book a real person for a slot, write their real name and phone **only** in `data/private/speakers.csv` (this file is never put in git). Never write names anywhere else.
+- **Recording order** (`record_order` column): pilot (5 dev speakers) → test → rest of dev → train → stretch. Test comes early because test cannot be cut if time runs out; train can.
+
+**Who can be a speaker:** college students, 18 or older, who speak Tamil and use English words naturally. Each person only once (one person = one ID forever). Do not record yourself or your friend (you both know the cards and the unseen words).
+
+## 4. Before the session
+
+1. Pick the next free slot in your rows (lowest `record_order`). Match the gender.
+2. Book the person; book 20 % extra people, because some will not come.
+3. Open the speaker's card list: `data/cards/speakers/SPK_xxx.md` (or the recorder app, P5).
+4. Check: phone/laptop charged, recorder working, quiet room found, noisy place chosen.
+
+## 5. The session, step by step (25–30 min)
+
+| Step | Time | What you do |
+|---|---|---|
+| 1. Consent | 3 min | Read the consent text (section 6) aloud. The speaker ticks the boxes in the recorder. **No consent = no recording.** |
+| 2. Explain | 2 min | Say the instruction in section 7. Do **not** show example answers. |
+| 3. Practice | 3 min | 2 practice cards. Listen once; check volume (not too quiet, not distorted). Practice clips are not data. |
+| 4. Quiet clips 1–13 | 12 min | One card at a time: speaker reads silently, thinks 5–10 s, then speaks. Next card. |
+| 5. Move | 2 min | Walk to the noisy place. |
+| 6. Noisy clips 14–20 | 6 min | Same as above. |
+| 7. Finish | 2 min | Thank them. Fill the speaker sheet (section 9). |
+
+### Rules during recording
+
+- **Do not read the card aloud.** Do not tell them what to say. Do not correct their Tamil or English.
+- Say only: "உங்க சொந்த வார்த்தைகள்ல, friend கிட்ட பேசுற மாதிரி சொல்லுங்க. card ல இருக்குற English words எல்லாம் use பண்ணுங்க."
+- On detail cards they must say the code / number / fee shown in **Must say**, exactly as written.
+- Hesitations, "ம்ம்", small mistakes are **fine** (real people talk like this).
+- **Re-record only if:** loud noise over the speech, long silence, they read the card word by word, they used the wrong card, or the audio is cut off.
+- Clip length: aim for 5–15 s. Under 2 s or over 30 s → re-record.
+
+## 6. Consent text (read aloud; the speaker ticks)
+
+> **Tamil:** இது ஒரு college project. Tamil உம் English உம் கலந்து பேசுறத (Tanglish) புரிஞ்சுக்குற ஒரு speech recognition system உருவாக்குறோம். நீங்க 20 சின்ன situation களுக்கு உங்க சொந்த வார்த்தைகள்ல பேசுவீங்க, அது record ஆகும். உங்க பேரு, phone number எதுவும் data ல இருக்காது; ஒரு number (SPK_xxx) மட்டும் தான். உங்க real Aadhaar, phone number, பேரு எதுவும் சொல்லாதீங்க; card ல இருக்குற dummy number மட்டும் சொல்லுங்க. எப்போ வேணாலும் நிறுத்தலாம், உங்க recording ஐ delete பண்ண சொல்லலாம்.
+>
+> **English:** This is a college research project on recognising Tamil-English (Tanglish) speech. You will answer 20 short situations in your own words, and your voice will be recorded. Your name and phone number are never stored with the audio; only an ID (SPK_xxx). Do not say any real Aadhaar, phone number or name; use only the dummy numbers on the cards. You can stop at any time and ask us to delete your recordings.
+>
+> ☐ **(required)** I agree that my recordings are used for this research project and its paper.
+> ☐ **(optional)** I agree that my recordings may be shared publicly as part of a research dataset (anonymous).
+
+Write `consent_research = yes` and `consent_release = yes/no` in the speaker sheet.
+
+## 7. What to say to the speaker (explanation)
+
+> "ஒவ்வொரு card லயும் ஒரு situation இருக்கும். அதை மனசுக்குள்ள படிச்சுட்டு, நீங்க உங்க friend கிட்ட பேசுற மாதிரி சொல்லுங்க. card ல இருக்குற English words எல்லாம் use பண்ணுங்க. 'Must say' ல இருக்குற number, code ஐ அப்படியே சொல்லுங்க. தப்பா பேசுனாலும் பரவால்ல, natural ஆ இருந்தா போதும்."
+
+## 8. Privacy (never break these)
+
+- No real names, Aadhaar, CAN, phone numbers in audio. If a speaker says one by mistake, **re-record that clip** and delete the bad one.
+- Real names only in `data/private/` (git-ignored). Audio files are git-ignored too (`*.wav`, `*.m4a`, ...).
+- Never share audio on WhatsApp groups / social media. Transfer by cable or a private drive folder shared only between us.
+
+## 9. After the session
+
+Fill these columns of the speaker's row in `data/speaker_sheet.csv`:
+
+| Column | Example |
+|---|---|
+| status | `recorded` (later `checked` after the audio check) |
+| consent_research / consent_release | `yes` / `no` |
+| session_date | `2026-12-06` |
+| age_band | `18-20`, `21-23`, `24+` |
+| home_district | `Madurai` (district only) |
+| phone_model | device used for recording, e.g. `laptop mic`, `Redmi Note 12` |
+| quiet_room / noisy_place | `hostel room` / `canteen` |
+| notes | anything unusual |
+
+Then run the check (it prints counts per split and any problem):
+
+```
+.venv/bin/python src/make_speaker_sheet.py --check
+```
+
+**If a booked person never comes:** keep the slot `planned` and book someone else for the **same slot** (same split, same gender). **If a person drops out after recording**, set `status = dropped`; their audio is not used.
+
+## 10. Daily 10-minute check (owner)
+
+- How many speakers done per split (the `--check` output)?
+- Listen to 2 random clips of each new speaker: clear? natural? English words used?
+- Any card that confused people → note the template ID; fix it in `data/cards/card_spec.yaml` **only for speakers not yet recorded**, and log it in `docs/decision_log.md`.
+
+## 11. Files you will use
+
+| File | What |
+|---|---|
+| `data/speaker_sheet.csv` | 60 slots: split, collector, gender, status (in git, no names) |
+| `data/private/speakers.csv` | real names and phones (never in git) |
+| `data/cards/speakers/SPK_xxx.md` | the 20 cards of one speaker, in order, with room (quiet/noisy) |
+| `data/cards/assignment.csv` | same information for all speakers (used by the recorder) |
+| `data/cards/review/*.md` | all cards per pool, for the owner's review |
+| `data/cards/card_spec.yaml` | the templates; edit here, then run `src/make_cards.py` |

@@ -124,14 +124,14 @@ Legend: [ ] not started, [~] in progress, [x] done
 - [x] **P0 Setup** (Step 1): context files, git + GitHub, folders, Python env, Whisper-Small runs on 5 SPRING clips (done 2026-12-01)
 - [x] **P1 Writing rules** (Step 2): `docs/transcription_guide.md` with 20 solved examples; agreement test with friend; freeze
 - [x] **P2 Glossary** (Step 3): 150 to 300 civic words with source + date; pick 12 `test_unseen` + 5 `dev_unseen`; freeze
-- [ ] **P3 Dataset design** (Step 4): size = 48 speakers (D-023); speaker sheet with split + collector + gender
-- [ ] **P4 Cards** (Step 5): templates, generator, review; separate pools train / dev / test_main / test_unseen; grep leak check
+- [x] **P3 Dataset design** (Step 4): 60 slots (48 core minimum) in `data/speaker_sheet.csv`; `docs/data_collection_guide.md` (D-027)
+- [~] **P4 Cards** (Step 5): 600 cards generated, leak checks pass (`results/card_checks.md`, D-028); **waiting: owner review of templates + friend tries 10 cards aloud**
 - [ ] **P5 Recorder + pilot + collection** (Step 6): Gradio recorder with consent + audio check; pilot 5 dev speakers; then record
 - [ ] **P6 Transcription** (Step 11): test by hand (both), dev/train via Whisper draft; progress sheet; human-agreement WER
 - [ ] **P7 Freeze data** (Step 12): manifests, leak checks, statistics, hashes
 
 **Lane B: models (runs in parallel with Lane A)**
-- [~] **P8 SPRING-INX prep** (Step 7): cut clips from `segments`, 16 kHz mono; light cleaning; subset 10 h first; held-out test list; boundary check; ending list
+- [x] **P8 SPRING-INX prep** (Step 7): cut clips from `segments`, 16 kHz mono; light cleaning; subset 10 h first; held-out test list; boundary check; ending list
 - [ ] **P9 Tools** (Step 10): normalizer, scorer (WER/CER), civic-word metrics, speaker resampling
 - [ ] **P10 Zero-shot baselines** (Step 8): Whisper-Small / Medium / Large-v3-Turbo on SPRING test
 - [ ] **P11 Stage 1 training** (Step 9): LoRA on SPRING subset, checkpoints to Drive, model B
@@ -146,7 +146,7 @@ Legend: [ ] not started, [~] in progress, [x] done
 
 **P0, P1, P2 done** (guide v1.0, glossary v1 + unseen words frozen, commit `9c81d49`). **P8 done: SPRING on Kaggle (`adityasuresh1010/spring-inx-tamil-flac`).** `ROADMAP.md` = step-by-step guide for the whole project.
 
-- Size decided: **48 speakers** (D-023). Owner has a Kaggle account.
+- Size: **target 60 speakers, minimum 48** (D-027). Speaker sheet: 60 slots, first 48 = complete core 32/8/8. Cards: 600 (train 400, dev 100, test_main 70, test_unseen 30), all leak checks pass.
 - **SPRING finding:** official splits are by utterance, not recording (all 985 recordings in train+dev, 804 in eval) → our own recording-disjoint held-out sets (D-025).
 - P8 outputs (`data/spring/`, git-ignored): 985 FLAC files (11 GB, verified identical to WAV); manifests: train_pool 208.1 h, dev_heldout 3.7 h (dev_300 for quick checks), **test_heldout 5.5 h = main SPRING test**, eval_official 5.0 h, nested train_10h/25h/50h/100h/full. Stats: `results/spring_prep_stats.md`.
 - Whisper tokens: median 87 per clip, 11.8 tokens/s (95th pct 18.1) → packing to 30 s must also cap at 440 tokens.
@@ -155,14 +155,16 @@ Legend: [ ] not started, [~] in progress, [x] done
 ## 11. Next actions (in order)
 
 1. ✅ SPRING uploaded (2026-12-03): private Kaggle dataset `adityasuresh1010/spring-inx-tamil-flac` (985 FLAC + 10 manifests + loader + README, status ready). Last P8 check: a Kaggle notebook reads one clip by offset (done inside the P11 notebook).
-2. P3: speaker sheet (48 speakers) + `docs/data_collection_guide.md`; P4: card templates + generator + leak check.
+2. P4 finish: owner reviews `data/cards/review/*.md` (fix templates in `card_spec.yaml`, re-run `src/make_cards.py`); friend tries 10 cards aloud; then cards frozen. Owner + friend read `docs/data_collection_guide.md` and start booking speakers (pilot first).
+2b. P5: recorder (Gradio: consent, card display from `assignment.csv`, record/re-record, audio check, 16 kHz wav).
 3. P9: scorer (WER/CER + civic metrics). P10: zero-shot Whisper-Small on test_heldout (log in `logs/test_access_log.md`).
 4. P11: Kaggle training notebook (LoRA, checkpoint/resume), speed test on train_10h packed vs unpacked.
 
 ## 12. Open questions for the owner
 
 - Weekly Kaggle GPU quota (Settings page) and which GPU is offered (T4 x2 or P100).
-- Friend agrees to type the 160 test clips independently (≈ 5 h)?
+- Friend agrees to type the test clips independently (200 clips ≈ 6 h at 60 speakers; 160 ≈ 5 h at 48)?
+- Owner review of card templates: any Tamil that sounds unnatural? (`data/cards/review/*.md`)
 
 ## 12b. One-month schedule (minimum-to-recommended size, core scope)
 
@@ -176,6 +178,12 @@ Legend: [ ] not started, [~] in progress, [x] done
 Scope cuts for 1 month: no DoRA, 1 seed (3 seeds only for model C if time), no LLM corrector; Path 1 only as a cheap inference-time glossary prompt if time is left.
 
 ## 13. Session log (newest first)
+
+### Session 6: 2026-12-03 (Claude Code)
+- SPRING uploaded to Kaggle (`adityasuresh1010/spring-inx-tamil-flac`, 997 files verified). Fallback 6-part resumable upload + live progress script added. P8 done.
+- Re-checked all six SPRING Kaldi files: consistent; utt2spk has no speaker info (each utterance = own speaker).
+- P3: owner targets 60 speakers, minimum 48 (D-027). `src/make_speaker_sheet.py` → `data/speaker_sheet.csv` (60 slots) + `data/private/speakers.csv`. `docs/data_collection_guide.md`.
+- P4: `data/cards/card_spec.yaml` (40 train / 10 dev / 14 test templates + 30 hand-written test_unseen cards), `src/make_cards.py` → 600 cards, assignment of 20 cards per speaker, per-speaker sheets, review files, checks (D-028).
 
 ### Session 5: 2026-12-02 (Claude Code)
 - Decided 48 speakers (D-023). Wrote `ROADMAP.md`.
