@@ -3,7 +3,7 @@
 > **Rule for every session (human or Claude):**
 > 1. Read this file top to bottom before doing anything.
 > 2. Work only on the "Next actions" list unless the owner says otherwise.
-> 3. At the end of the session, update: **Current status**, **Phase checklist**, **Next actions**, **Open questions**, and add one entry to **Session log** (newest at the top).
+> 3. At the end of the session, update: **Current status**, **Phase checklist**, **Next actions**, **Open questions**, and add one entry to **Session log** (newest at the top). Also update the phase status marks in `ROADMAP.md` (the step-by-step guide anyone can follow).
 > 4. Any decision (what, why, date) also goes into `docs/decision_log.md`.
 > 5. Git: commits are made by the owner only. **Never add Claude/AI as author or co-author** (no `Co-Authored-By` lines).
 
@@ -124,14 +124,14 @@ Legend: [ ] not started, [~] in progress, [x] done
 - [x] **P0 Setup** (Step 1): context files, git + GitHub, folders, Python env, Whisper-Small runs on 5 SPRING clips (done 2026-12-01)
 - [x] **P1 Writing rules** (Step 2): `docs/transcription_guide.md` with 20 solved examples; agreement test with friend; freeze
 - [x] **P2 Glossary** (Step 3): 150 to 300 civic words with source + date; pick 12 `test_unseen` + 5 `dev_unseen`; freeze
-- [ ] **P3 Dataset design** (Step 4): choose size (min / recommended / ideal); speaker sheet with split + collector + gender
+- [ ] **P3 Dataset design** (Step 4): size = 48 speakers (D-023); speaker sheet with split + collector + gender
 - [ ] **P4 Cards** (Step 5): templates, generator, review; separate pools train / dev / test_main / test_unseen; grep leak check
 - [ ] **P5 Recorder + pilot + collection** (Step 6): Gradio recorder with consent + audio check; pilot 5 dev speakers; then record
 - [ ] **P6 Transcription** (Step 11): test by hand (both), dev/train via Whisper draft; progress sheet; human-agreement WER
 - [ ] **P7 Freeze data** (Step 12): manifests, leak checks, statistics, hashes
 
 **Lane B: models (runs in parallel with Lane A)**
-- [ ] **P8 SPRING-INX prep** (Step 7): cut clips from `segments`, 16 kHz mono; light cleaning; subset 10 h first; held-out test list; boundary check; ending list
+- [~] **P8 SPRING-INX prep** (Step 7): cut clips from `segments`, 16 kHz mono; light cleaning; subset 10 h first; held-out test list; boundary check; ending list
 - [ ] **P9 Tools** (Step 10): normalizer, scorer (WER/CER), civic-word metrics, speaker resampling
 - [ ] **P10 Zero-shot baselines** (Step 8): Whisper-Small / Medium / Large-v3-Turbo on SPRING test
 - [ ] **P11 Stage 1 training** (Step 9): LoRA on SPRING subset, checkpoints to Drive, model B
@@ -144,23 +144,25 @@ Legend: [ ] not started, [~] in progress, [x] done
 
 ## 10. Current status
 
-**P0, P1, P2 done.** Guide frozen v1.0 (D-021); glossary v1 + 17 unseen words frozen (D-022).
+**P0, P1, P2 done** (guide v1.0, glossary v1 + unseen words frozen, commit `9c81d49`). **P8 done: SPRING on Kaggle (`adityasuresh1010/spring-inx-tamil-flac`).** `ROADMAP.md` = step-by-step guide for the whole project.
 
-- **P1:** guide v0.2 (`docs/transcription_guide.md`). Agreement round 1 done by owner + friend (`data/agreement_test/owner.txt`, `friend.txt`, audio local only): 13/20 identical, **WER 3.9 %**. Every difference is now covered by a rule (table in guide section 5). `text_norm.py` updated (-um ending, `னு`, spelling map licence/aadhaar, digit groups joined, Tamil-letter English check). `compare_transcripts.py` accepts `id: text` lines.
-- **P2:** `data/glossary/glossary_v1.csv` = 241 rows, each with status + evidence + URL (see `data/glossary/README.md`): 146 verified, 38 verified_variant, 33 generic, 11 spoken_only, 9 old_list_only, 4 site_down. Codes from the **current** e-Sevai portal list. All 17 unseen words verified (D-019), waiting for owner OK.
-- Sites that could not be read on 2026-12-02 (expired certificates / refused): kmut.tn.gov.in, ssp.tn.gov.in, dte.tn.gov.in, penkalvi, tnscholarships, eservices.tnpolice.gov.in.
-- Useful for P4 cards: https://tnesevai.tn.gov.in/Pages/ServiceList.aspx lists the **required documents and timeline** for every service (e.g. income certificate 15 days).
+- Size decided: **48 speakers** (D-023). Owner has a Kaggle account.
+- **SPRING finding:** official splits are by utterance, not recording (all 985 recordings in train+dev, 804 in eval) → our own recording-disjoint held-out sets (D-025).
+- P8 outputs (`data/spring/`, git-ignored): 985 FLAC files (11 GB, verified identical to WAV); manifests: train_pool 208.1 h, dev_heldout 3.7 h (dev_300 for quick checks), **test_heldout 5.5 h = main SPRING test**, eval_official 5.0 h, nested train_10h/25h/50h/100h/full. Stats: `results/spring_prep_stats.md`.
+- Whisper tokens: median 87 per clip, 11.8 tokens/s (95th pct 18.1) → packing to 30 s must also cap at 440 tokens.
+- Stage 1 plan: as much SPRING as possible, target all 208 h (D-024); speed test on 10 h first.
 
 ## 11. Next actions (in order)
 
-1. P8 (Claude): cut 10 h SPRING train subset + 300-utt dev list + 500-utt eval list with chars/sec filter + drop empty-after-normalize; package for Kaggle.
-2. P3 + P4: speaker sheet; card templates + generator using the ServiceList document lists; grep leak check for unseen words and their linked partners.
+1. ✅ SPRING uploaded (2026-12-03): private Kaggle dataset `adityasuresh1010/spring-inx-tamil-flac` (985 FLAC + 10 manifests + loader + README, status ready). Last P8 check: a Kaggle notebook reads one clip by offset (done inside the P11 notebook).
+2. P3: speaker sheet (48 speakers) + `docs/data_collection_guide.md`; P4: card templates + generator + leak check.
+3. P9: scorer (WER/CER + civic metrics). P10: zero-shot Whisper-Small on test_heldout (log in `logs/test_access_log.md`).
+4. P11: Kaggle training notebook (LoRA, checkpoint/resume), speed test on train_10h packed vs unpacked.
 
 ## 12. Open questions for the owner
 
-- Is the friend available to also double-transcribe the 160 test clips (about 3 hours)?
-- Final dataset size: aim recommended (48 speakers), accept minimum (30). Decide at end of week 1.
-- Kaggle account ready, with phone verification (needed for GPU)?
+- Weekly Kaggle GPU quota (Settings page) and which GPU is offered (T4 x2 or P100).
+- Friend agrees to type the 160 test clips independently (≈ 5 h)?
 
 ## 12b. One-month schedule (minimum-to-recommended size, core scope)
 
@@ -174,6 +176,10 @@ Legend: [ ] not started, [~] in progress, [x] done
 Scope cuts for 1 month: no DoRA, 1 seed (3 seeds only for model C if time), no LLM corrector; Path 1 only as a cheap inference-time glossary prompt if time is left.
 
 ## 13. Session log (newest first)
+
+### Session 5: 2026-12-02 (Claude Code)
+- Decided 48 speakers (D-023). Wrote `ROADMAP.md`.
+- P8: found SPRING splits share recordings; built recording-disjoint held-out dev/test, cleaning filters, nested subsets (`src/spring_prepare.py`), FLAC packaging (`src/spring_to_flac.py`, verified), loader (`src/spring_dataset.py`), Kaggle packager. D-024 to D-026.
 
 ### Session 4b: 2026-12-02 (Claude Code)
 - EMIS full form confirmed (emis.tnschools.gov.in). Owner approved: unseen words + glossary v1 frozen (D-022). Committed and pushed.

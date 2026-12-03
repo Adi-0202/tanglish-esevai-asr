@@ -42,3 +42,6 @@ venv/
 .env
 .vscode/
 .idea/
+
+# --- SPRING derived data (manifests, flac): local + Kaggle only ---
+data/spring/
