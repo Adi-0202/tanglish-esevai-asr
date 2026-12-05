@@ -44,7 +44,7 @@ Main result table (the whole project exists to fill this):
 ## P3 Dataset design ✅ (D-027)
 - **What:** decide exactly who records what, before recording (no voice in two splits).
 - **Size: target 60 speakers (40 train / 10 dev / 10 test, 30 M / 30 F), guaranteed minimum 48 (32/8/8).** The first 48 slots (`core`) are complete on their own; 12 `stretch` slots only if people are available.
-- **Who records whom:** owner and friend each hold 30 slots (24 core + 6 stretch), men and women in every split. Same recorder, same cards.
+- **Who records whom:** 4 collectors (Aditya, Ashwin, Divya, Vivethasri) pick any open slot in the recorder dashboard; the app records who collected each speaker (D-032). Same recorder, same cards.
 - **Per speaker:** 2 practice + 20 clips × ~10 s ≈ 3.5 min of speech; session 25–30 min. Clips 1–13 quiet room, 14–20 noisy place.
 - **Test speakers:** 14 `test_main` + 6 `test_unseen` cards.
 - **Order:** pilot (5 dev) → test → rest of dev → train → stretch.
@@ -60,10 +60,13 @@ Main result table (the whole project exists to fill this):
 - **Output:** `data/cards/cards.tsv`, `assignment.csv`, `review/<pool>.md`, `speakers/SPK_xxx.md`.
 - **Done when:** owner skimmed `review/TEMPLATES_REVIEW.md` (only: can the words fit? is it possible?), friend tried 10 cards aloud, cards frozen.
 
-## P5 Recorder + pilot + collection ⬜
-- **What:** Gradio recorder: consent screen, card display, record, playback, audio check (too quiet / clipped / too short), saves 16 kHz mono wav + metadata.
-- **Pilot:** 5 dev speakers; fix cards/recorder; then collect test → dev → train.
-- **Done when:** all speakers recorded, audio checks passed.
+## P5 Recorder + pilot + collection 🔄 (D-031, D-032)
+- **What:** web recorder for phones and laptops (FastAPI + custom UI): 4 logins (Aditya = owner, Ashwin, Divya, Vivethasri) → dashboard of all 60 slots in recording order → open a slot → speaker details + consent (blocks recording without it) → mic check + practice (not saved) → the speaker's 20 cards (quiet 1–13, noisy 14–20) → record → automatic audio check → save. Resume at the first unsaved clip; re-record replaces a clip. Recordings page: play every speaker's clips, delete a clip (collector/owner) or a whole speaker (owner). Owner downloads: speakers CSV, clips CSV, all audio (.zip of WAV).
+- **Audio check** (`app/recorder/audio_check.py`): converts to **16 kHz mono 16-bit WAV**; rejects < 1.5 s, > 30 s, no speech; warns on quiet, distorted, much silence ("Save anyway" possible).
+- **Where it runs:** Hugging Face **Docker** Space (free, HTTPS so phone mics work); clips pushed every 2 min to a **private** HF dataset; local laptop mode as fallback.
+- **How:** `src/build_recorder.py` (copies cards/assignment/speaker slots, no names) → owner deploys with `docs/recorder_deploy.md`.
+- **Pilot:** 5 dev speakers; check audio, card naturalness; then test → dev → train.
+- **Done when:** Space running, pilot passed, all speakers recorded and checked.
 
 ## P6 Transcription ⬜
 - **Owner:** all clips (1,200 at 60 speakers; 960 at 48). Test (200 / 160) typed **by hand**, no model draft (≈ 1.5–2 min per clip ≈ 6 / 5 h). Train + dev (1,000 / 800) by **correcting a draft from model B** (≈ 0.8 min per clip ≈ 13 / 11 h).

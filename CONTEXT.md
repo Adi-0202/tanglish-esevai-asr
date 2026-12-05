@@ -24,6 +24,7 @@ Fine-tune pretrained **Whisper-Small** in two stages: **Stage 1** on public SPRI
 |---|---|
 | Owner (Aditya) | does the whole project: code, training, glossary, cards, transcription, paper |
 | Friend (female) | co-records speakers, double-transcribes the test set, checks writing rules |
+| Collectors | Aditya (owner/admin), Ashwin, Divya, Vivethasri: each has a recorder login and records speakers (D-032) |
 
 ## 3. Files and folders (local root: `D drive/Sem-6 project/Speech processing/`)
 
@@ -69,7 +70,7 @@ Planned folders (created in Phase 0): `docs/`, `data/` (glossary, cards, manifes
 3. No MUCS, no other datasets.
 4. Writing rule: Tamil in Tamil script, English in lowercase Latin, acronyms in capitals, **one space at every Tamil/English boundary** (`portal ல`), numbers as digits, no punctuation, `<unk>` for unclear.
 5. Owner transcribes everything; friend independently transcribes the **test** clips (human agreement number). Test clips are typed by hand (no Whisper draft). Train/dev: correct a Whisper draft (3 to 4 times faster).
-6. Both owner and friend record speakers in **every** split (train, dev, test) with the same recorder and cards, so recorder and gender are not mixed up.
+6. All collectors (4 logins, D-032) record speakers in **every** split (train, dev, test) with the same recorder and cards, so recorder and gender are not mixed up.
 7. Git: owner's own GitHub account; Claude is never a contributor.
 
 ## 6. Evaluation plan (the main results table)
@@ -126,7 +127,7 @@ Legend: [ ] not started, [~] in progress, [x] done
 - [x] **P2 Glossary** (Step 3): 150 to 300 civic words with source + date; pick 12 `test_unseen` + 5 `dev_unseen`; freeze
 - [x] **P3 Dataset design** (Step 4): 60 slots (48 core minimum) in `data/speaker_sheet.csv`; `docs/data_collection_guide.md` (D-027)
 - [~] **P4 Cards** (Step 5): 600 cards generated, leak checks pass (`results/card_checks.md`, D-028); **waiting: owner review of templates + friend tries 10 cards aloud**
-- [ ] **P5 Recorder + pilot + collection** (Step 6): Gradio recorder with consent + audio check; pilot 5 dev speakers; then record
+- [~] **P5 Recorder + pilot + collection** (Step 6): recorder v2 built + tested locally (`app/recorder/`, FastAPI + custom UI, 4 logins, 60-slot dashboard, details form, CSV/zip exports; D-031, D-032); waiting: owner deploys to HF Docker Space, pilot 5 dev speakers
 - [ ] **P6 Transcription** (Step 11): test by hand (both), dev/train via Whisper draft; progress sheet; human-agreement WER
 - [ ] **P7 Freeze data** (Step 12): manifests, leak checks, statistics, hashes
 
@@ -156,7 +157,7 @@ Legend: [ ] not started, [~] in progress, [x] done
 
 1. ✅ SPRING uploaded (2026-12-03): private Kaggle dataset `adityasuresh1010/spring-inx-tamil-flac` (985 FLAC + 10 manifests + loader + README, status ready). Last P8 check: a Kaggle notebook reads one clip by offset (done inside the P11 notebook).
 2. P4 finish: owner reviews `data/cards/review/TEMPLATES_REVIEW.md` (one entry per template) (fix templates in `card_spec.yaml`, re-run `src/make_cards.py`); friend tries 10 cards aloud; then cards frozen. Owner + friend read `docs/data_collection_guide.md` and start booking speakers (pilot first).
-2b. P5: recorder (Gradio: consent, card display from `assignment.csv`, record/re-record, audio check, 16 kHz wav).
+2b. P5: recorder v2 built and tested locally (phone + laptop view, fake-mic pipeline test). The HF Space was paused (free CPU quota), so the app runs on **Render** (D-033); storage stays the private HF dataset. **Owner: deploy it** with `docs/recorder_deploy.md` (commit + push `app/recorder`, Render web service: Docker, root `app/recorder`, Singapore, Free, 4 env vars incl. `RECORDER_USERS` and `SESSION_SECRET`), then a real mic check on each person's phone/laptop, then pilot (5 dev speakers). First Docker build happens on Render (no Docker on the Mac): if it fails, send the build log.
 3. P9: scorer (WER/CER + civic metrics). P10: zero-shot Whisper-Small on test_heldout (log in `logs/test_access_log.md`).
 4. P11: Kaggle training notebook (LoRA, checkpoint/resume), speed test on train_10h packed vs unpacked.
 
@@ -179,12 +180,20 @@ Scope cuts for 1 month: no DoRA, 1 seed (3 seeds only for model C if time), no L
 
 ## 13. Session log (newest first)
 
+### Session 7: 2026-12-05 (Claude Code)
+- Owner rejected the Gradio recorder UI. Rebuilt `app/recorder/` as FastAPI + custom HTML/CSS/JS (`static/`), Docker Space (`Dockerfile`, README `sdk: docker`) (D-032).
+- Features: 4 logins (aditya admin, ashwin, divya, vivethasri); dashboard of 60 slots in record order with progress, filters, sections (pilot/test/dev/train/stretch); details form (name, phone, college, district, age, device, rooms, notes, gender confirm, consent); mic check + practice (not saved); recorder with level meter, timer, playback, check & save, save-anyway, clip strip; owner exports speakers CSV, clips CSV, audio zip.
+- Added 🎵 Recordings page: every speaker + clips with players; delete clip (collector/owner), delete speaker (owner only, type ID to confirm); deletes also remove files from the private dataset; `meta/deletions.jsonl` log.
+- Tested: server API in Python (logins, permissions, validation, audio check, WAV 16 kHz, exports, play/delete) and the full flow in the browser at phone and laptop size with a generated-tone mic. Not tested: a real microphone, the Docker build, HF sync (needs the owner's Space).
+
 ### Session 6: 2026-12-03 (Claude Code)
 - SPRING uploaded to Kaggle (`adityasuresh1010/spring-inx-tamil-flac`, 997 files verified). Fallback 6-part resumable upload + live progress script added. P8 done.
 - Re-checked all six SPRING Kaldi files: consistent; utt2spk has no speaker info (each utterance = own speaker).
 - P3: owner targets 60 speakers, minimum 48 (D-027). `src/make_speaker_sheet.py` → `data/speaker_sheet.csv` (60 slots) + `data/private/speakers.csv`. `docs/data_collection_guide.md`.
 - P4: `data/cards/card_spec.yaml` (38 train / 10 dev / 14 test templates + 30 hand-written test_unseen cards), `src/make_cards.py` → 600 cards, assignment of 20 cards per speaker, per-speaker sheets, review files, checks (D-028).
 - Cards checked by two agents (template realism; facts on official TN sites) and fixed: topic tags, current codes only, word groups split, 8 unseen cards corrected (D-029). Owner's point accepted: speakers rephrase, so review only checks 'words fit / situation possible'.
+
+- P5: web recorder `app/recorder/` (Gradio 6; login per collector, consent gate, practice + mic test, 20 cards, audio check → 16 kHz mono WAV, resume, re-record); storage local + private HF dataset via CommitScheduler; tested in Python (save/resume/reject) and in the browser at phone and laptop size. Deploy guide `docs/recorder_deploy.md` (D-031). Fixed: Tamil-script topic உழவர் பாதுகாப்பு திட்டம்; glossary `பட்டா transfer` / `பட்டா appeal` (D-030).
 
 ### Session 5: 2026-12-02 (Claude Code)
 - Decided 48 speakers (D-023). Wrote `ROADMAP.md`.

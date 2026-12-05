@@ -45,3 +45,9 @@ venv/
 
 # --- SPRING derived data (manifests, flac): local + Kaggle only ---
 data/spring/
+
+# --- Recorder local test recordings (audio + speaker metadata) ---
+app/recorder/recordings/
+
+# --- Local Claude/dev config (contains local test settings) ---
+.claude/

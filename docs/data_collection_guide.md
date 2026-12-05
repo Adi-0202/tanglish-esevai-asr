@@ -28,12 +28,11 @@ Goal: **60 speakers** (target), **48 speakers minimum** (core). Each speaker = o
 
 ## 3. Who is who
 
-- Open `data/speaker_sheet.csv`. Your rows have `collector = owner` or `friend`.
-- Each row is a **slot**: e.g. `SPK_003, core, test, owner, F` = "the owner records one female test speaker here".
-- When you book a real person for a slot, write their real name and phone **only** in `data/private/speakers.csv` (this file is never put in git). Never write names anywhere else.
+- **Use the recorder app (D-032).** Four collectors log in (Aditya = owner, Ashwin, Divya, Vivethasri). The dashboard shows all 60 **slots** in recording order; any collector may take any open slot. A slot fixes split + gender: e.g. `SPK_003 · test · F` = "one female test speaker here". Once you save a speaker's details, the slot is yours (others see it locked).
+- The speaker's name and phone are typed **only** into the app's details form (stored in the private dataset, never in git). Never write names anywhere else. (`data/speaker_sheet.csv` keeps the fixed slot plan; its old owner/friend `collector` column is no longer used.)
 - **Recording order** (`record_order` column): pilot (5 dev speakers) → test → rest of dev → train → stretch. Test comes early because test cannot be cut if time runs out; train can.
 
-**Who can be a speaker:** college students, 18 or older, who speak Tamil and use English words naturally. Each person only once (one person = one ID forever). Do not record yourself or your friend (you both know the cards and the unseen words).
+**Who can be a speaker:** college students, 18 or older, who speak Tamil and use English words naturally. Each person only once (one person = one ID forever). Do not record any of the four collectors (we all know the cards and the unseen words).
 
 ## 4. Before the session
 
@@ -86,7 +85,7 @@ Write `consent_research = yes` and `consent_release = yes/no` in the speaker she
 
 ## 9. After the session
 
-Fill these columns of the speaker's row in `data/speaker_sheet.csv`:
+The recorder app saves all of this automatically (details form + clips). The owner downloads it any time from the dashboard (Speakers CSV / Clips CSV / All audio) and saves it under `data/private/`. The table below is what those fields mean (the same columns as the old manual sheet):
 
 | Column | Example |
 |---|---|

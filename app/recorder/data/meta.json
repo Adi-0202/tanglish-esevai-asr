@@ -1,0 +1,10 @@
+{
+ "practice": [
+  "நேத்து college canteen ல என்ன சாப்பிட்டீங்கனு friend கிட்ட சொல்லுங்க. Words to use: canteen, lunch, rate",
+  "உங்க phone ல அதிகமா use பண்ற app எது, ஏன்னு சொல்லுங்க. Words to use: app, phone, update"
+ ],
+ "instruction": {
+  "keyword": "உங்க சொந்த வார்த்தைகள்ல, friend கிட்ட பேசுற மாதிரி சொல்லுங்க. மேல இருக்குற English words எல்லாம் use பண்ணுங்க.",
+  "detail": "உங்க சொந்த வார்த்தைகள்ல சொல்லுங்க. 'Must say' ல இருக்குற code, number எல்லாம் கண்டிப்பா சொல்லுங்க."
+ }
+}
