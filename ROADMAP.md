@@ -89,10 +89,16 @@ Main result table (the whole project exists to fill this):
 - **Then:** upload as a **private** Kaggle dataset (owner runs it): `kaggle datasets create -p data/spring/kaggle_upload_full -t` → `adityasuresh1010/spring-inx-tamil-flac` (done 2026-12-03; ~12 GB at ~1 GB/h). If a slow connection keeps breaking it: `src/kaggle_upload_parts.py` uploads 6 parts of 2 GB, resumable. Progress: `src/kaggle_upload_progress.py`.
 - **Done when:** dataset visible on Kaggle and a notebook can read one clip by offset.
 
-## P9 Tools ⬜
-- Scorer: WER, CER (both sides through `normalize`), civic-word error, acronym-in-Latin rate, number/ID exact match, speaker-resampling 95 % ranges.
+Full list of analyses for the paper: `docs/analysis_plan.md`.
 
-## P10 Zero-shot baselines ⬜
+## P9 Tools ✅ (D-034, D-035)
+- `src/score.py` (+ `src/asr_metrics.py`): WER/CER strict + relaxed, civic-word error (seen/unseen), false insertions, acronym-in-Latin, English-in-Tamil-letters, number/code exact, switch-word and ending errors, loop/hallucination flags. Writes `results/scores/<name>.summary.json` + per-utterance rows.
+- `src/bootstrap.py`: paired speaker-resampling 95 % ranges + Holm. `src/tanglish_tags.py`: Tamil/English/number tags, switch points, endings, CMI.
+- `src/transcribe.py`: same decoding for every model (`ta`, beam 5, 225 tokens), resumable, works on Mac (mps) and Kaggle.
+- Tests: `src/test_p9.py` (hand-checked examples). A1 SPRING corpus description: `results/spring_corpus_stats.md`.
+
+## P10 Zero-shot baselines 🔄
+- Notebook: `notebooks/p10_zero_shot_baselines.ipynb` (Small on full dev/test_heldout; Medium + Large-v3-Turbo on dev_300 / fixed test_300 from `src/make_subset.py`). Dev first; test only after logging.
 - Whisper-Small / Medium / Large-v3-Turbo, language `ta`, beam 5, repetition guard. Small on full test_heldout; Medium/Turbo on 500 utterances. Log every test run in `logs/test_access_log.md`.
 
 ## P11 Stage 1 training (model B) ⬜

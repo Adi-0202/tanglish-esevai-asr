@@ -1,0 +1,117 @@
+# Result metrics log
+
+**Every result and metric score of the project is recorded here**, newest first, each with: what we did, on what
+data, the numbers, what they mean, and where the raw files are. Only numbers written here (copied from a saved
+file in `results/`) go into the paper.
+
+Status tags:
+- **REPORTABLE**: a final number that can go into the paper.
+- **DEV**: dev-set number, used to choose settings; may appear in the paper as a dev result.
+- **CHECK**: a quick sanity check on a small sample; never quoted in the paper.
+- **DATA**: a description of a dataset (counts, statistics).
+
+---
+
+## How to read the metrics
+
+| Metric | Meaning | Good is |
+|---|---|---|
+| **WER** (word error rate) | (substituted + deleted + inserted words) / words in the reference. Can exceed 100 % when the model adds many words | lower |
+| **CER** (character error rate) | same, on characters (Unicode code points, spaces included). Fairer for long Tamil words | lower |
+| **strict** | our writing rules exactly (Tamil in Tamil script, English in lowercase Latin, acronyms in capitals) | |
+| **relaxed** | also accepts English written in Tamil letters (`டிஎன்பிடிஎஸ்` = TNPDS) and ignores upper/lower case | lower |
+| sub / del / ins % | which kind of mistakes: wrong word / missing word / extra word | lower |
+| English word accuracy | share of English words in the reference that the model got exactly right | higher |
+| English in Tamil letters % | English words the model heard right but wrote in Tamil letters | lower |
+| acronym in Latin accuracy | acronyms (OTP, CAN, TNPDS) right and in capital Latin letters | higher |
+| number / code exact | numbers and codes (60, REV-103) exactly right | higher |
+| civic-word error (seen / unseen) | e-Sevai glossary terms not fully right; *unseen* = words never in training | lower |
+| false insertions /100 utts | glossary words written that were never said | lower |
+| switch-word error | error on words right where Tamil ↔ English changes | lower |
+| ending error | Tamil endings after English (`OTP க்கு`) wrong or missing | lower |
+| loop % / runaway % | output repeating itself / far longer than the speech (hallucination) | lower |
+| CMI (Code-Mixing Index) | how mixed a sentence is: 0 = one language, 50 = even mix | description |
+| 95 % range (bootstrap) | range of the difference between two systems when speakers are re-drawn 10,000 times; if it excludes 0 the difference is real | |
+
+Exact definitions: `src/asr_metrics.py` (frozen as D-035).
+
+---
+
+## Index
+
+| ID | Date | Experiment | Data | Key number | Tag |
+|---|---|---|---|---|---|
+| R-004 | 2026-12-06 | Zero-shot Whisper-Small, first 40 dev clips (Mac) | SPRING dev_300 (first 40) | WER 109.5 % | CHECK |
+| R-003 | 2026-12-06 | Domain gap: e-Sevai glossary in SPRING | SPRING train_pool 208 h | 84 / 241 terms ever occur | DATA |
+| R-002 | 2026-12-06 | SPRING code-mixing description (A1) | SPRING train_pool, dev_heldout | 14.6 % English words, CMI 12.0 | DATA |
+| R-001 | 2026-12-03 | Card coverage and leak checks (P4) | 600 cards, 60 speakers | 220/224 seen words used ≥ 5× | DATA |
+| R-000 | 2026-12-02 | SPRING cleaning and splits (P8) | SPRING-INX Tamil R1 | 222.1 h kept of 225.7 h | DATA |
+
+---
+
+## R-004 · Zero-shot Whisper-Small on 40 SPRING dev clips · CHECK
+- **Date:** 2026-12-06 · **Where:** MacBook (mps) · **Model:** `openai/whisper-small`, no training (model A)
+- **Data:** first 40 utterances of `dev_300` (306 reference words). Dev only; test untouched.
+- **Settings:** language `ta`, transcribe, beam 5, max 225 new tokens (`src/transcribe.py`); scored with `src/score.py --partial`.
+
+| WER | CER | WER relaxed | sub % | del % | ins % | English word acc | switch-word err | non-switch err | loop % |
+|---|---|---|---|---|---|---|---|---|---|
+| 109.5 | 79.8 | 109.5 | 75.2 | 16.0 | 18.3 | 0.0 | 95.7 | 89.9 | 5.0 |
+
+**What it means:** the pipeline (decode → score) works end to end. Untrained Whisper-Small almost completely fails on
+conversational Tamil: it writes **formal written Tamil** (`இருக்கிறது`, `நாம்`) where people speak colloquially
+(`இருக்கு`, `நம்ம`), and got **none** of the 27 English words right. Errors are high everywhere, slightly higher at
+switch points (95.7 vs 89.9 %). Only 40 clips: a sanity check, not a result; the full dev/test numbers come from P10 (R-005+).
+- **Files:** `results/scores/dev_check__A_whisper_small_first40.summary.json` (+ `.utts.tsv`, not in git), `results/hyp/A_whisper_small__spring_dev300_first40.tsv` (not in git).
+
+## R-003 · Domain gap: e-Sevai glossary terms in SPRING · DATA
+- **Date:** 2026-12-06 · **Script:** `src/spring_corpus_stats.py` · **Data:** SPRING `train_pool` (95,860 utterances, 208 h), exact spelling after normalization.
+
+| Glossary terms ever occurring | Acronyms ever occurring | Total term occurrences in 208 h | Unseen (test/dev) terms occurring |
+|---|---|---|---|
+| **84 of 241 (35 %)** | **10 of 35** | 2,300 (mostly college, photo, website, payment, aadhaar) | **0** |
+
+**What it means:** 65 % of the e-Sevai words never appear even once in 208 hours of public Tanglish, including all
+certificate names (EWS, legal heir, nativity), pensions, and every REV service code. A model trained only on SPRING
+cannot be expected to know them. This is the main motivation for our dataset. Also confirms the unseen-word test is
+clean: no unseen word is in SPRING training data.
+- **Files:** `results/spring_corpus_stats.md` (section "Domain gap").
+
+## R-002 · SPRING code-mixing description (A1) · DATA
+- **Date:** 2026-12-06 · **Script:** `src/spring_corpus_stats.py` · **Data:** cleaned transcripts, normalized.
+
+| Measure | train_pool | dev_heldout |
+|---|---|---|
+| utterances / hours | 95,860 / 208.1 | 2,029 / 3.7 |
+| words per second | 1.92 | 2.00 |
+| English words (% of Tamil+English words) | 14.6 | 25.4 |
+| utterances with any English | 56.2 % | 64.5 % |
+| CMI (all utterances / mixed only) | 12.0 / 22.9 | 16.1 / 27.8 |
+| language switches per utterance (all / mixed) | 2.7 / 5.2 | 3.5 / 6.0 |
+| numbers written as digits (% of words) | 0.01 | 0.00 |
+| Tamil endings right after English | 36,350 | 905 |
+
+**What it means:** SPRING really is Tanglish (more than half of the sentences mix languages; ~5 switches in a mixed
+sentence), so it is a good Stage 1 base. The most common endings after English are ஆ (10,265) and ல (9,888), then
+க்கு. Numbers are almost never written as digits in SPRING, while our e-Sevai data is full of numbers and codes:
+another gap our data must fill. dev_heldout is more mixed than train (25 % vs 15 % English words), so dev scores are
+on a slightly harder mix.
+- **Files:** `results/spring_corpus_stats.md`.
+
+## R-001 · Card coverage and leak checks (P4) · DATA
+- **Date:** 2026-12-03 · **Script:** `src/make_cards.py` · 600 cards (train 400, dev 100, test_main 70, test_unseen 30), each used by 2 speakers.
+- Seen glossary words used ≥ 5 times in train clips: **214/224** (48 core speakers), **220/224** (all 60).
+- Leak checks **PASS**: templates disjoint by pool, no shared situations, each unseen word only in its own pool, no unseen word in SPRING train_pool.
+
+**What it means:** almost every civic word is practised often enough in training, and the test is clean.
+- **Files:** `results/card_checks.md`.
+
+## R-000 · SPRING-INX cleaning and splits (P8) · DATA
+- **Date:** 2026-12-02 · **Script:** `src/spring_prepare.py` (seed 20261202).
+- 106,143 utterances, 225.7 h → **kept 102,462 utterances, 222.1 h** (dropped: empty text 0.56 h, text too short for audio 2.94 h, too short 0.04 h, text too long 0.12 h).
+- Recording-disjoint splits: **train_pool 208.1 h**, **dev_heldout 3.7 h** (15 groups), **test_heldout 5.5 h** (24 groups, main SPRING test), eval_official 5.0 h (comparison only).
+- Whisper label length: median 87 tokens, 95th percentile 197, max 342.
+
+**What it means:** official SPRING splits share recordings between train and test, so we made our own splits with no
+recording in two sets; otherwise test scores would be inflated by voices the model has heard.
+- **Files:** `results/spring_prep_stats.md`.

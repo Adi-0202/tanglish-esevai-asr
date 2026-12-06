@@ -51,3 +51,7 @@ app/recorder/recordings/
 
 # --- Local Claude/dev config (contains local test settings) ---
 .claude/
+
+# model outputs and per-utterance scores (large; regenerate with src/transcribe.py + src/score.py)
+results/hyp/
+results/scores/*.utts.tsv

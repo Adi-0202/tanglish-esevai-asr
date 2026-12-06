@@ -55,8 +55,12 @@ def _is_acronym(tok):
     return len(letters) >= 2 and letters.isupper()
 
 
+ZERO_WIDTH = dict.fromkeys(map(ord, "​‌‍⁠﻿­"), None)
+TAMIL_DIGITS = {ord(c): str(i) for i, c in enumerate("௦௧௨௩௪௫௬௭௮௯")}
+
+
 def normalize(text):
-    t = unicodedata.normalize("NFC", text)
+    t = unicodedata.normalize("NFC", text).translate(ZERO_WIDTH).translate(TAMIL_DIGITS)
     t = t.replace("<unk>", " \x00 ")
     # keep - and / only between two Latin/digit characters (inside codes); everything else -> space
     t = re.sub(r"(?<=[A-Za-z0-9])([-/])(?=[A-Za-z0-9])", lambda m: "\x01" if m.group(1) == "-" else "\x02", t)
@@ -162,6 +166,7 @@ if __name__ == "__main__":
         "payment failed நு learners license aadhar": "payment failed னு learners licence aadhaar",
         "98765 43210 க்கு 15 days": "9876543210 க்கு 15 days",
         "ம்ம் சரி": "சரி",
+        "சர்‌டிபிகேட் ௬௦ ரூபா": "சர்டிபிகேட் 60 ரூபா",   # zero-width joiner removed, Tamil digits -> 60
     }
     for src, want in bad.items():
         got = normalize(src)

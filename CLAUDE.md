@@ -8,3 +8,4 @@
 6. Owner's machine: MacBook Air M5 (use `mps` for local Whisper inference). Training runs on Kaggle GPUs; write training code as Kaggle notebooks/scripts that checkpoint often and can resume.
 7. Never touch the test split for tuning. Log every test run in `logs/test_access_log.md`.
 8. Explain steps simply; the owner is a student finishing fast.
+9. Record **every** result or metric score in `results/result_metrics.md` (new entry R-xxx, newest first, plus a line in its index): what was run, on which data, the numbers, what they mean in plain words, where the raw files are, and a tag (REPORTABLE / DEV / CHECK / DATA). Copy numbers from saved files only.

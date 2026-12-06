@@ -32,6 +32,8 @@ Fine-tune pretrained **Whisper-Small** in two stages: **Stage 1** on public SPRI
 |---|---|
 | `CONTEXT.md` | this file: status, plan, next steps |
 | `docs/decision_log.md` | every decision with date and reason |
+| `results/result_metrics.md` | **every result and metric score**, with plain explanation (R-xxx entries, CLAUDE.md rule 9) |
+| `docs/analysis_plan.md` | **every analysis for the paper** (SPRING: corpus stats, zero-shot, Stage 1, error analysis; our data: audio/transcript stats, human floor, comparisons, civic metrics, error analysis; statistics) |
 | `project end to end plan/tn_e_sevai_tanglish_asr_solo_start_guide.md` | **main step-by-step guide (Steps 1 to 18)**. Our working plan |
 | `project end to end plan/tn_e_sevai_tanglish_asr_master_blueprint.md.pdf` | long 14-week team blueprint (40 pages). Reference only; the solo guide replaces it |
 | `speech processing ref and base paper/custom dataset/2*monolingual+mucs2021+custom everyday convo.pdf` | **BASE PAPER** (to be confirmed by owner): S. and B., "Parameter-efficient ASR for Tamil-English code-mixed speech using LoRA and QLoRA", EURASIP J. Audio, Speech, Music Proc. 2026:37 |
@@ -86,6 +88,7 @@ Planned folders (created in Phase 0): `docs/`, `data/` (glossary, cards, manifes
 - A to B (SPRING test): Stage 1 worked. A to B (custom): how far general Tanglish gets on e-Sevai. **B to C (custom): value of our dataset = main claim.** B to C (SPRING): did Stage 2 hurt general Tamil?
 - SPRING-INX column + models A, B can be done **now**, during collection. Custom column after collection. Pilot clips belong to dev (early peek only).
 - Metrics: WER, CER, civic-word error, acronym-in-Latin rate, number/ID exact match. Same normalizer for reference and output. Speaker-resampling 95 % ranges.
+- Full list of analyses (both datasets, in order of work): `docs/analysis_plan.md`.
 
 ## 7. Dataset size (honest answer)
 
@@ -133,8 +136,8 @@ Legend: [ ] not started, [~] in progress, [x] done
 
 **Lane B: models (runs in parallel with Lane A)**
 - [x] **P8 SPRING-INX prep** (Step 7): cut clips from `segments`, 16 kHz mono; light cleaning; subset 10 h first; held-out test list; boundary check; ending list
-- [ ] **P9 Tools** (Step 10): normalizer, scorer (WER/CER), civic-word metrics, speaker resampling
-- [ ] **P10 Zero-shot baselines** (Step 8): Whisper-Small / Medium / Large-v3-Turbo on SPRING test
+- [x] **P9 Tools** (Step 10): `src/score.py` + `asr_metrics.py` (WER/CER strict+relaxed, civic, acronym, number, switch, ending, hallucination), `bootstrap.py`, `tanglish_tags.py`, `transcribe.py`; tests `src/test_p9.py` pass (D-034, D-035). A1 SPRING corpus stats done (`results/spring_corpus_stats.md`)
+- [~] **P10 Zero-shot baselines** (Step 8): notebook `notebooks/p10_zero_shot_baselines.ipynb` ready + tested locally; waiting: owner runs it on Kaggle (dev first, then test)
 - [ ] **P11 Stage 1 training** (Step 9): LoRA on SPRING subset, checkpoints to Drive, model B
 
 **After collection**
@@ -158,7 +161,7 @@ Legend: [ ] not started, [~] in progress, [x] done
 1. ✅ SPRING uploaded (2026-12-03): private Kaggle dataset `adityasuresh1010/spring-inx-tamil-flac` (985 FLAC + 10 manifests + loader + README, status ready). Last P8 check: a Kaggle notebook reads one clip by offset (done inside the P11 notebook).
 2. P4 finish: owner reviews `data/cards/review/TEMPLATES_REVIEW.md` (one entry per template) (fix templates in `card_spec.yaml`, re-run `src/make_cards.py`); friend tries 10 cards aloud; then cards frozen. Owner + friend read `docs/data_collection_guide.md` and start booking speakers (pilot first).
 2b. P5: recorder v2 built and tested locally (phone + laptop view, fake-mic pipeline test). The HF Space was paused (free CPU quota), so the app runs on **Render** (D-033); storage stays the private HF dataset. **Owner: deploy it** with `docs/recorder_deploy.md` (commit + push `app/recorder`, Render web service: Docker, root `app/recorder`, Singapore, Free, 4 env vars incl. `RECORDER_USERS` and `SESSION_SECRET`), then a real mic check on each person's phone/laptop, then pilot (5 dev speakers). First Docker build happens on Render (no Docker on the Mac): if it fails, send the build log.
-3. P9: scorer (WER/CER + civic metrics). P10: zero-shot Whisper-Small on test_heldout (log in `logs/test_access_log.md`).
+3. ✅ P9 tools + A1 SPRING stats (2026-12-06). **P10 notebook ready:** `notebooks/p10_zero_shot_baselines.ipynb` (clones the public GitHub repo; tested locally on 4 dev clips). Owner: commit + push, upload notebook to Kaggle (GPU, Internet on, add SPRING dataset), run with `RUN_TEST = False` (dev), send `p10_results.zip`. Then log test runs in `logs/test_access_log.md` and run with `RUN_TEST = True`. Record every number in `results/result_metrics.md` (CLAUDE.md rule 9).
 4. P11: Kaggle training notebook (LoRA, checkpoint/resume), speed test on train_10h packed vs unpacked.
 
 ## 12. Open questions for the owner
@@ -179,6 +182,14 @@ Legend: [ ] not started, [~] in progress, [x] done
 Scope cuts for 1 month: no DoRA, 1 seed (3 seeds only for model C if time), no LLM corrector; Path 1 only as a cheap inference-time glossary prompt if time is left.
 
 ## 13. Session log (newest first)
+
+### Session 8: 2026-12-06 (Claude Code)
+- Recorder deployed path: HF Space paused (free CPU quota) → moved to Render (D-033); code pushed (`c5a3f60`). Recordings page + delete added before that.
+- `docs/analysis_plan.md`: every analysis for both datasets (corpus stats, baselines, comparisons, civic metrics, error analysis, statistics, scope).
+- P9 done: normalizer fixes (zero-width chars, Tamil digits), `asr_metrics.py`, `score.py`, `bootstrap.py`, `tanglish_tags.py`, `transcribe.py`, tests pass; metric definitions frozen (D-035), ENDINGS list (D-034).
+- A1 SPRING stats (train_pool): 14.6 % English words, 56 % of utterances contain English, CMI 12.0 (22.9 on mixed), 2.7 switches/utt; numbers almost never written as digits. **Domain gap: only 84 of 241 glossary terms (35 %) and 10 of 35 acronyms ever occur in 208 h; no unseen term occurs.**
+- `results/result_metrics.md` created (R-000…R-004); rule 9 in CLAUDE.md: every result recorded there. P10 Kaggle notebook built and tested locally.
+- Dev peek (40 dev_300 clips, Mac, not a reported number): zero-shot Whisper-Small WER ~109 %, writes formal written Tamil (இருக்கிறது for இருக்கு), 0 English words right.
 
 ### Session 7: 2026-12-05 (Claude Code)
 - Owner rejected the Gradio recorder UI. Rebuilt `app/recorder/` as FastAPI + custom HTML/CSS/JS (`static/`), Docker Space (`Dockerfile`, README `sdk: docker`) (D-032).

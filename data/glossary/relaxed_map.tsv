@@ -1,0 +1,13 @@
+# English words that Whisper writes in Tamil letters -> our Latin spelling. Used ONLY by relaxed scoring
+# (src/asr_metrics.py). Acronyms are handled automatically (letter by letter); list whole words here.
+# Grow this list only from DEV outputs (never look at test outputs to add words). Format: tamil<TAB>latin
+ஆதார்	aadhaar
+ரேஷன்	ration
+கார்டு	card
+கார்ட்	card
+சர்டிஃபிகேட்	certificate
+சர்ட்டிபிகேட்	certificate
+அப்ளிகேஷன்	application
+வெப்சைட்	website
+ஸ்கீம்	scheme
+பேமெண்ட்	payment
