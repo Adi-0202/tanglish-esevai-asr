@@ -24,6 +24,7 @@ Definitions (logged as D-035 in docs/decision_log.md; do not change after the fi
                  "stem ok, ending wrong" = the English word before it is a hit.
   hallucination      other_script = share of letters in the RAW hypothesis that are neither Tamil nor Latin;
                  loop = a 1-4 word sequence repeated >= 4 times in a row; runaway = hyp words > 2 * ref words + 5.
+  WER_no_loop    DIAGNOSTIC (D-036): WER over utterances with neither loop nor runaway; never replaces WER.
 """
 import csv
 import itertools
@@ -261,9 +262,13 @@ def summarize(rows):
     """Corpus-level numbers (percentages) from per-utterance rows."""
     s = lambda k: sum(r[k] for r in rows)   # noqa: E731
     pct = lambda a, b: round(100.0 * a / b, 2) if b else None   # noqa: E731
+    clean = [r for r in rows if not r["loop"] and not r["runaway"]]
     out = {
         "n_utts": len(rows), "n_words": s("n_words"),
         "WER": pct(s("word_err"), s("n_words")), "CER": pct(s("char_err"), s("n_chars")),
+        # diagnostic only (D-036): WER on utterances without loop/runaway output; main WER stays above
+        "WER_no_loop": pct(sum(r["word_err"] for r in clean), sum(r["n_words"] for r in clean)),
+        "no_loop_utts": len(clean),
         "WER_relaxed": pct(s("r_word_err"), s("r_n_words")), "CER_relaxed": pct(s("r_char_err"), s("r_n_chars")),
         "sub_%": pct(s("S"), s("n_words")), "del_%": pct(s("D"), s("n_words")), "ins_%": pct(s("I"), s("n_words")),
         "english_word_acc": pct(s("en_hit"), s("n_en")),

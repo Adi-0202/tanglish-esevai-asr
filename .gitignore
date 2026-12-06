@@ -55,3 +55,6 @@ app/recorder/recordings/
 # model outputs and per-utterance scores (large; regenerate with src/transcribe.py + src/score.py)
 results/hyp/
 results/scores/*.utts.tsv
+
+# Kaggle output downloads (raw; copy summaries into results/)
+Kaggle_results/

@@ -41,6 +41,7 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 
 | ID | Date | Experiment | Data | Key number | Tag |
 |---|---|---|---|---|---|
+| R-005 | 2026-12-06 | P10 zero-shot Whisper Small / Medium / Turbo (Kaggle T4) | SPRING dev_heldout, dev_300 | WER 109.6 / 102.6 / 110.0 on dev_300 | DEV |
 | R-004 | 2026-12-06 | Zero-shot Whisper-Small, first 40 dev clips (Mac) | SPRING dev_300 (first 40) | WER 109.5 % | CHECK |
 | R-003 | 2026-12-06 | Domain gap: e-Sevai glossary in SPRING | SPRING train_pool 208 h | 84 / 241 terms ever occur | DATA |
 | R-002 | 2026-12-06 | SPRING code-mixing description (A1) | SPRING train_pool, dev_heldout | 14.6 % English words, CMI 12.0 | DATA |
@@ -48,6 +49,37 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 | R-000 | 2026-12-02 | SPRING cleaning and splits (P8) | SPRING-INX Tamil R1 | 222.1 h kept of 225.7 h | DATA |
 
 ---
+
+## R-005 · P10 zero-shot baselines on SPRING dev (Small, Medium, Large-v3-Turbo) · DEV
+- **Date:** 2026-12-06 · **Where:** Kaggle, Tesla T4, code commit `09b950a` · **Notebook:** `notebooks/p10_zero_shot_baselines.ipynb`
+- **Models:** `openai/whisper-small` (model A), `whisper-medium`, `whisper-large-v3-turbo`; no training.
+- **Data:** Small on all of `dev_heldout` (2,029 utts); all three on `dev_300` (fixed 300-utt subset of dev_heldout, seed 20261206). Test untouched.
+- **Settings:** frozen decoding (D-035): `ta`, transcribe, beam 5, max 225 new tokens.
+
+Same 300 utterances (fair comparison):
+
+| Model | WER | WER relaxed | CER | sub / del / ins % | English word acc | Eng. in Tamil letters % | switch-word err | non-switch err | ending err | loop % | runaway % | other script % | WER without loop/runaway (diag.) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Small | 109.60 | 109.60 | 76.91 | 63.88 / 20.22 / 25.50 | 1.08 | 0.0 | 92.01 | 79.27 | 99.22 | 15.0 | 8.0 | 0.0 | 84.96 (255 utts) |
+| **Medium** | **102.58** | **102.55** | **74.05** | 58.61 / 19.67 / 24.30 | 0.69 | 0.1 | 90.25 | 70.96 | 100.0 | 16.67 | 7.0 | 0.0 | 78.12 (249 utts) |
+| Turbo | 110.03 | 108.55 | 87.80 | 62.64 / 20.94 / 26.45 | **10.93** | 2.56 | 91.32 | 78.85 | 100.0 | 19.67 | 6.0 | 3.33 | 80.99 (241 utts) |
+
+Small on the full dev_heldout (2,029 utts): **WER 111.92, CER 86.74**, relaxed 111.92, sub/del/ins 64.5 / 21.37 / 26.06,
+English acc 0.46, switch err 93.35 vs non-switch 80.55, ending err 99.67, loop 16.17 %, runaway 7.2 %, WER without
+loop/runaway 86.37 (1,701 utts).
+
+Speed on T4: Small 60.2 min for 2,029 utts (real-time factor 0.27), Medium 19.6 min for 300 (0.557), Turbo 5.8 min for 300 (0.165).
+
+**What it means:**
+- **No off-the-shelf Whisper can do Tanglish.** All WERs are above 100 %: the models get most words wrong *and* add extra ones. Even the best (Medium) has CER 74 %: about 3 of every 4 characters wrong.
+- **Bigger is only a little better.** Medium beats Small by ~7 WER points but is 2× slower; Turbo is fastest but not better overall. This is why we fine-tune the small model instead of using a big one.
+- **English is the core failure.** Small and Medium get ~1 % of English words right (they turn them into Tamil-sounding words). Turbo gets 11 %, but often writes them in Tamil letters (`கண்டிஷன்`).
+- **Errors are worst at language switches** (90–92 % vs 71–79 % elsewhere), and the Tamil ending after an English word is almost never right (99–100 %). This is exactly what the paper's Tanglish metrics are meant to show.
+- **Hallucination is big:** 15–20 % of outputs loop (repeat a phrase), 6–8 % run far longer than the speech. These utterances cause ~40 % of all errors; without them WER would be ~78–86 %. The main WER still counts them (D-036: the no-loop WER is a diagnostic only).
+- Short clips (1–2 words) give extreme WER because one hallucinated phrase is many inserted words.
+- These are the "before" numbers. Stage 1 (SPRING fine-tuning, P11) must beat them.
+
+- **Files:** `results/scores/spring_dev_heldout__A_whisper_small.summary.json`, `spring_dev_300__A_whisper_small.summary.json`, `spring_dev_300__whisper_medium.summary.json`, `spring_dev_300__whisper_large_v3_turbo.summary.json` (re-scored on Mac from the Kaggle outputs; WER identical to Kaggle). Raw Kaggle zip: `Kaggle_results/p10_v1/` (not in git); hypotheses `results/hyp/` and per-utterance `.utts.tsv` (not in git).
 
 ## R-004 · Zero-shot Whisper-Small on 40 SPRING dev clips · CHECK
 - **Date:** 2026-12-06 · **Where:** MacBook (mps) · **Model:** `openai/whisper-small`, no training (model A)

@@ -137,7 +137,7 @@ Legend: [ ] not started, [~] in progress, [x] done
 **Lane B: models (runs in parallel with Lane A)**
 - [x] **P8 SPRING-INX prep** (Step 7): cut clips from `segments`, 16 kHz mono; light cleaning; subset 10 h first; held-out test list; boundary check; ending list
 - [x] **P9 Tools** (Step 10): `src/score.py` + `asr_metrics.py` (WER/CER strict+relaxed, civic, acronym, number, switch, ending, hallucination), `bootstrap.py`, `tanglish_tags.py`, `transcribe.py`; tests `src/test_p9.py` pass (D-034, D-035). A1 SPRING corpus stats done (`results/spring_corpus_stats.md`)
-- [~] **P10 Zero-shot baselines** (Step 8): notebook `notebooks/p10_zero_shot_baselines.ipynb` ready + tested locally; waiting: owner runs it on Kaggle (dev first, then test)
+- [~] **P10 Zero-shot baselines** (Step 8): dev done on Kaggle T4 (R-005: WER Small 109.6 / Medium 102.6 / Turbo 110.0 on dev_300; loops 15–20 %). Waiting: test run (`RUN_DEV=False`, `RUN_TEST=True`)
 - [ ] **P11 Stage 1 training** (Step 9): LoRA on SPRING subset, checkpoints to Drive, model B
 
 **After collection**
@@ -162,6 +162,7 @@ Legend: [ ] not started, [~] in progress, [x] done
 2. P4 finish: owner reviews `data/cards/review/TEMPLATES_REVIEW.md` (one entry per template) (fix templates in `card_spec.yaml`, re-run `src/make_cards.py`); friend tries 10 cards aloud; then cards frozen. Owner + friend read `docs/data_collection_guide.md` and start booking speakers (pilot first).
 2b. P5: recorder v2 built and tested locally (phone + laptop view, fake-mic pipeline test). The HF Space was paused (free CPU quota), so the app runs on **Render** (D-033); storage stays the private HF dataset. **Owner: deploy it** with `docs/recorder_deploy.md` (commit + push `app/recorder`, Render web service: Docker, root `app/recorder`, Singapore, Free, 4 env vars incl. `RECORDER_USERS` and `SESSION_SECRET`), then a real mic check on each person's phone/laptop, then pilot (5 dev speakers). First Docker build happens on Render (no Docker on the Mac): if it fails, send the build log.
 3. ✅ P9 tools + A1 SPRING stats (2026-12-06). **P10 notebook ready:** `notebooks/p10_zero_shot_baselines.ipynb` (clones the public GitHub repo; tested locally on 4 dev clips). Owner: commit + push, upload notebook to Kaggle (GPU, Internet on, add SPRING dataset), run with `RUN_TEST = False` (dev), send `p10_results.zip`. Then log test runs in `logs/test_access_log.md` and run with `RUN_TEST = True`. Record every number in `results/result_metrics.md` (CLAUDE.md rule 9).
+   - **2026-12-06 dev run done** (R-005, D-036 WER_no_loop diagnostic). Test runs logged in `logs/test_access_log.md`. Next: owner commits + pushes, on Kaggle sets `RUN_DEV = False`, `RUN_TEST = True`, runs (≈1.5–2 h), puts zip in `Kaggle_results/` → record as REPORTABLE, then P11 (Stage 1 training notebook).
 4. P11: Kaggle training notebook (LoRA, checkpoint/resume), speed test on train_10h packed vs unpacked.
 
 ## 12. Open questions for the owner
@@ -182,6 +183,8 @@ Legend: [ ] not started, [~] in progress, [x] done
 Scope cuts for 1 month: no DoRA, 1 seed (3 seeds only for model C if time), no LLM corrector; Path 1 only as a cheap inference-time glossary prompt if time is left.
 
 ## 13. Session log (newest first)
+
+- **2026-12-06 (P10 dev):** Kaggle dev run (1.5 h, T4) unzipped to `Kaggle_results/p10_v1/` (git-ignored), re-scored locally (identical WER). R-005 recorded. Added `WER_no_loop` diagnostic (D-036), `RUN_DEV` flag in the notebook, test-run lines in the test access log.
 
 ### Session 8: 2026-12-06 (Claude Code)
 - Recorder deployed path: HF Space paused (free CPU quota) → moved to Render (D-033); code pushed (`c5a3f60`). Recordings page + delete added before that.
