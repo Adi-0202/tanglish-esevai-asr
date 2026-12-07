@@ -269,6 +269,8 @@ def main():
                 loss = model(input_features=feats, labels=labels).loss / a.accum
             (scaler.scale(loss) if scaler else loss).backward()
             run_loss += loss.item() * a.accum; run_n += 1; run_sec += b["sec"]
+            if speed_t0:
+                speed_sec += b["sec"]                     # every micro-batch counts (correct with --accum > 1)
             state["pos"] += len(labels)
             micro += 1
             if micro % a.accum == 0:
@@ -281,8 +283,6 @@ def main():
                 s = state["step"]
                 if a.speedtest and s == min(5, total):            # skip warm-up steps in the timing
                     speed_t0, speed_sec, speed_wait = time.time(), 0.0, 0.0
-                if a.speedtest and speed_t0:
-                    speed_sec += b["sec"]
                 if s % 25 == 0 or s == total:
                     el = time.time() - t_last
                     rec = {"step": s, "epoch": state["epoch"], "loss": round(run_loss / max(1, run_n), 4),
@@ -328,11 +328,11 @@ def main():
         n = total - min(5, total)
         sps = el / max(1, n)
         rate = speed_sec / el                               # audio seconds per GPU second
-        print(f"\nSPEEDTEST {'packed' if a.pack else 'single'} batch {a.batch}: {sps:.2f} s/step, "
+        print(f"\nSPEEDTEST {'packed' if a.pack else 'single'} batch {a.batch} x {a.accum}: {sps:.2f} s/step, "
               f"{rate * 1:.1f} h audio per GPU hour, data wait {100 * speed_wait / el:.0f} %")
         for h in (10, 25, 50, 100, 208):
             print(f"  one epoch of {h:>3} h  ~ {h / rate:.1f} GPU hours")
-        json.dump({"pack": a.pack, "batch": a.batch, "sec_per_step": round(sps, 3),
+        json.dump({"pack": a.pack, "batch": a.batch, "accum": a.accum, "sec_per_step": round(sps, 3),
                    "audio_h_per_gpu_h": round(rate, 2), "data_wait_%": round(100 * speed_wait / el, 1)},
                   open(out / f"speedtest_{'packed' if a.pack else 'single'}.json", "w"), indent=1)
         return
