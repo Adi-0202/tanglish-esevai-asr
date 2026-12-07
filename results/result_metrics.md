@@ -41,6 +41,7 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 
 | ID | Date | Experiment | Data | Key number | Tag |
 |---|---|---|---|---|---|
+| R-009 | 2026-12-07 | P11 safety check: 10 h LoRA training, packed vs single, 5 epochs (Kaggle T4) | train SPRING train_10h; dev_300 greedy | best dev WER 52.04 packed vs **50.20 single** (zero-shot ~110) | DEV |
 | R-008 | 2026-12-07 | P11 training speed test, packed vs single clips (Kaggle T4) | SPRING train_10h, 60 steps each | packed 129.5 vs single 49.6 h audio per GPU hour | CHECK |
 | R-007 | 2026-12-07 | **P10 zero-shot baselines on SPRING test** (Small / Medium / Turbo, Kaggle T4) | SPRING test_heldout, test_300 | WER 101.3 (Small, full test); 95.0 Medium, 101.2 Turbo on test_300 | REPORTABLE |
 | R-005 | 2026-12-06 | P10 zero-shot Whisper Small / Medium / Turbo (Kaggle T4) | SPRING dev_heldout, dev_300 | WER 109.6 / 102.6 / 110.0 on dev_300 | DEV |
@@ -51,6 +52,34 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 | R-000 | 2026-12-02 | SPRING cleaning and splits (P8) | SPRING-INX Tamil R1 | 222.1 h kept of 225.7 h | DATA |
 
 ---
+
+## R-009 · P11 safety check: 10 h training, packed vs single clips, 5 epochs · DEV
+- **Date:** 2026-12-07 · **Where:** Kaggle Tesla T4 (two accounts in parallel), code `3a07ad6` · **Script:** `src/train_stage1.py` via `notebooks/p11_stage1_training.ipynb` (`MODE="train"`)
+- **Setup:** Whisper-Small + LoRA r=32 / alpha 64, lr 5e-4, batch 8 x 2 (effective 16), 5 epochs, seed 20261207. Packed: 1,763 samples, 555 steps. Single: 4,656 clips, 1,455 steps.
+- **Data:** train on SPRING `train_10h`; model checks on `dev_300` with **greedy** decoding (not the frozen beam-5; that comes in `MODE="evaluate"`). Test untouched.
+
+Dev_300 greedy WER / CER at each check:
+
+| Packed step (epoch) | WER | CER | | Single step (epoch) | WER | CER |
+|---|---|---|---|---|---|---|
+| 69 (0.6) | 65.96 | 31.88 | | 181 (0.6) | 58.22 | 27.15 |
+| 138 (1.2) | 56.60 | 27.90 | | 362 (1.2) | 53.78 | 24.18 |
+| 207 (1.9) | 53.16 | 23.81 | | 543 (1.9) | 53.76 | 24.60 |
+| 276 (2.5) | 60.18 | 29.14 | | 724 (2.5) | 53.43 | 24.03 |
+| 345 (3.1) | 53.31 | 23.66 | | 905 (3.1) | 50.27 | 22.75 |
+| **414 (3.7)** | **52.04** | 22.96 | | **1086 (3.7)** | **50.20** | 23.36 |
+| 483 (4.4) | 52.88 | 23.45 | | 1267 (4.4) | 50.68 | 22.62 |
+| 555 (5.0, end) | 53.47 | 24.25 | | 1455 (5.0, end) | 50.39 | 22.65 |
+
+Training loss (last logged): packed 0.158, single 0.134. Total run time incl. 9 dev checks: packed 0.68 h, single 1.17 h.
+
+**What it means:**
+- **Fine-tuning works, and fast:** only 10 h of SPRING takes dev WER from ~110 % (zero-shot Small, beam-5, R-005) to ~50 % (greedy). The decoding differs, so the exact gain is measured later with beam-5, but the size of the drop is clear.
+- **Single clips beat packed by ~1.8 WER** (best 50.20 vs 52.04), and the single curve is smoother (packed jumped to 60.18 at epoch 2.5). Not tested for significance (300 utts, one seed); part of the gap may be that packed made 2.6x fewer updates.
+- **Both peak at ~3.7 epochs, then flatten** (loss keeps falling, dev WER doesn't): on 10 h the model starts to memorise after ~4 passes. With all 208 h, each epoch is 20x more data, so 2–3 epochs is enough.
+- Decision: full Stage 1 run uses **single clips** (D-040).
+
+- **Files:** `Kaggle_results/p11_10h_packed/`, `Kaggle_results/p11_10h_single/` (`history.jsonl`, `best_state.json`, `last_state.json`, `info.json`; not in git). Adapters in private HF repos `Adi-0202/tanglish-s1-train-10h-{packed,single}`.
 
 ## R-008 · P11 training speed test: packed vs single clips · CHECK
 - **Date:** 2026-12-07 · **Where:** Kaggle Tesla T4, code `3a07ad6` · **Script:** `src/train_stage1.py --speedtest 60`
