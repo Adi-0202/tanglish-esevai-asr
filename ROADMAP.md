@@ -97,7 +97,7 @@ Full list of analyses for the paper: `docs/analysis_plan.md`.
 - `src/transcribe.py`: same decoding for every model (`ta`, beam 5, 225 tokens), resumable, works on Mac (mps) and Kaggle.
 - Tests: `src/test_p9.py` (hand-checked examples). A1 SPRING corpus description: `results/spring_corpus_stats.md`.
 
-## P10 Zero-shot baselines 🔄
+## P10 Zero-shot baselines ✅ (2026-12-07, R-005 dev, R-007 test)
 - Notebook: `notebooks/p10_zero_shot_baselines.ipynb` (Small on full dev/test_heldout; Medium + Large-v3-Turbo on dev_300 / fixed test_300 from `src/make_subset.py`). Dev first; test only after logging.
 - Whisper-Small / Medium / Large-v3-Turbo, language `ta`, beam 5, repetition guard. Small on full test_heldout; Medium/Turbo on 500 utterances. Log every test run in `logs/test_access_log.md`.
 
