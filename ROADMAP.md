@@ -101,7 +101,7 @@ Full list of analyses for the paper: `docs/analysis_plan.md`.
 - Notebook: `notebooks/p10_zero_shot_baselines.ipynb` (Small on full dev/test_heldout; Medium + Large-v3-Turbo on dev_300 / fixed test_300 from `src/make_subset.py`). Dev first; test only after logging.
 - Whisper-Small / Medium / Large-v3-Turbo, language `ta`, beam 5, repetition guard. Small on full test_heldout; Medium/Turbo on 500 utterances. Log every test run in `logs/test_access_log.md`.
 
-## P11 Stage 1 training (model B) ⬜
+## P11 Stage 1 training (model B) 🔄
 - Whisper-Small + LoRA (r 32, q/k/v/out_proj), fp16, SpecAugment, checkpoint every 500 steps, resume script.
 - **Speed test first on train_10h** (also packed vs unpacked: packing several clips into one 30 s window makes each step use the full 30 s Whisper input, about 3× faster per hour of audio).
 - **Plan (D-024): use as much SPRING as the GPU budget allows, ideally train_full (208 h).** Train on 25 h too if time allows → "how much Stage 1 data" curve.

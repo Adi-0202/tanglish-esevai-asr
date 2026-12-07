@@ -138,7 +138,7 @@ Legend: [ ] not started, [~] in progress, [x] done
 - [x] **P8 SPRING-INX prep** (Step 7): cut clips from `segments`, 16 kHz mono; light cleaning; subset 10 h first; held-out test list; boundary check; ending list
 - [x] **P9 Tools** (Step 10): `src/score.py` + `asr_metrics.py` (WER/CER strict+relaxed, civic, acronym, number, switch, ending, hallucination), `bootstrap.py`, `tanglish_tags.py`, `transcribe.py`; tests `src/test_p9.py` pass (D-034, D-035). A1 SPRING corpus stats done (`results/spring_corpus_stats.md`)
 - [x] **P10 Zero-shot baselines** (Step 8): ✅ 2026-12-07. Dev R-005, **test R-007 (REPORTABLE)**: Small on test_heldout WER 101.32 / CER 73.04; test_300 Medium 94.96 / 61.34, Turbo 101.15 / 70.37 (only Medium's CER gain is significant)
-- [ ] **P11 Stage 1 training** (Step 9): LoRA on SPRING subset, checkpoints to Drive, model B
+- [~] **P11 Stage 1 training** (Step 9): `src/train_stage1.py` + `src/export_merged.py` + `notebooks/p11_stage1_training.ipynb` ready, tested on Mac (train, resume, export, transcribe). Waiting: owner runs `MODE="speedtest"` on Kaggle (D-038)
 
 **After collection**
 - [ ] **P12 Baselines on custom dev/test** (Step 13)
@@ -164,9 +164,10 @@ Legend: [ ] not started, [~] in progress, [x] done
 3. ✅ P9 tools + A1 SPRING stats (2026-12-06). **P10 notebook ready:** `notebooks/p10_zero_shot_baselines.ipynb` (clones the public GitHub repo; tested locally on 4 dev clips). Owner: commit + push, upload notebook to Kaggle (GPU, Internet on, add SPRING dataset), run with `RUN_TEST = False` (dev), send `p10_results.zip`. Then log test runs in `logs/test_access_log.md` and run with `RUN_TEST = True`. Record every number in `results/result_metrics.md` (CLAUDE.md rule 9).
    - **2026-12-06 dev run done** (R-005, D-036 WER_no_loop diagnostic). Test runs logged in `logs/test_access_log.md`. Next: owner commits + pushes, on Kaggle sets `RUN_DEV = False`, `RUN_TEST = True`, runs (≈1.5–2 h), puts zip in `Kaggle_results/` → record as REPORTABLE, then P11 (Stage 1 training notebook).
    - **2026-12-07 P10 test done** (R-007 REPORTABLE). **Next: P11 Stage 1 training notebook** (Whisper-Small + LoRA on SPRING train, Kaggle, checkpoint + resume; speed test on train_10h first per D-024).
-4. P11: Kaggle training notebook (LoRA, checkpoint/resume), speed test on train_10h packed vs unpacked.
+4. P11: owner commits + pushes; on Kaggle: add secret `HF_TOKEN` (HF write token), attach SPRING datasets, GPU T4, Internet on; run notebook with `MODE = "speedtest"` (~15 min), send `p11_results.zip`. Then choose train size + packing, run `MODE = "train"` (re-run to resume), then `MODE = "evaluate"` (dev only).
 
 ## 12. Open questions for the owner
+- **Parked (do last, only if time):** Stage 2 ablation with weighted loss on English / switch points / Tamil endings (D-037, `docs/literature_check_novelty.md`). Cite as extension of arXiv 2510.18724 + 2606.06985.
 
 - Weekly Kaggle GPU quota (Settings page) and which GPU is offered (T4 x2 or P100).
 - Friend agrees to type the test clips independently (200 clips ≈ 6 h at 60 speakers; 160 ≈ 5 h at 48)?
@@ -184,6 +185,8 @@ Legend: [ ] not started, [~] in progress, [x] done
 Scope cuts for 1 month: no DoRA, 1 seed (3 seeds only for model C if time), no LLM corrector; Path 1 only as a cheap inference-time glossary prompt if time is left.
 
 ## 13. Session log (newest first)
+
+- **2026-12-07 (P11 build):** literature check on weighted-loss novelty (`docs/literature_check_novelty.md`, D-037: plain LoRA, idea parked). Stage 1 trainer with packing, HF-checkpoint resume, time limit, speed test (D-038); notebook `p11_stage1_training.ipynb`. Mac tests passed.
 
 - **2026-12-07 (P10 test):** Kaggle test run (commit 177296a) unzipped to `Kaggle_results/p10_test/`, re-scored locally (identical WER), test_300 IDs match. R-007 recorded with bootstrap + Holm. P10 complete.
 
