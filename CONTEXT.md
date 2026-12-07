@@ -186,6 +186,8 @@ Scope cuts for 1 month: no DoRA, 1 seed (3 seeds only for model C if time), no L
 
 ## 13. Session log (newest first)
 
+- **2026-12-07 (card examples):** every card now has an example sentence in the recorder ("Need an idea?", hidden while recording; D-042, leakage risk noted). `src/make_examples.py` + `data/cards/examples.yaml` -> `data/cards/examples.tsv`; recorder tested locally (desktop + mobile). Needs commit + push for Render.
+
 - **2026-12-07 (P11 safety check):** 10 h runs, 5 epochs, packed vs single (R-009 DEV): dev_300 greedy WER ~110 -> **50.20 single** / 52.04 packed, both peak at ~3.7 epochs. Decision D-040: full run on train_full, single clips; epochs 3 (D-041). Zips moved from `results/` to `Kaggle_results/` (not in git).
 
 - **2026-12-07 (card word fit):** owner recording SPK_011 found card words that don't fit the situation. `make_cards.py` now re-picks only the extra words (`refit`, `word_fit` rules + per-template `fit_words`, D-039); card IDs, situations, numbers and assignment unchanged, all checks pass; recorder data rebuilt (needs commit + push so Render redeploys). Example sentences for SPK_011: `data/cards/examples/SPK_011_examples.md`. Safety-check training (10 h packed vs single) running on Kaggle.

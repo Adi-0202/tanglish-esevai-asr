@@ -454,6 +454,7 @@ function recWidget(el, { onDone }) {
     if (!Rec.on) return;
     take = Rec.stop();
     btn.classList.remove("on");
+    document.body.classList.remove("recording");
     btn.innerHTML = ICON_MIC;
     meter.classList.remove("live");
     hint.textContent = take.sec >= MAX_SEC ? "Stopped at 30 s (maximum)." : "Listen back, then check & save.";
@@ -466,6 +467,7 @@ function recWidget(el, { onDone }) {
       await Rec.start();
       S.dirty = true; S.dirtyHash = location.hash;
       btn.classList.add("on");
+      document.body.classList.add("recording");
       btn.innerHTML = ICON_STOP;
       meter.classList.add("live");
       hint.textContent = "Recording… tap to stop";
@@ -629,6 +631,7 @@ async function viewRec(spk, n) {
 }
 
 function drawRec(spk, n) {
+  document.body.classList.remove("recording");
   const d = S.cur;
   const c = d.cards[n - 1];
   const saved = d.cards.filter(x => x.saved).length;
@@ -649,6 +652,8 @@ function drawRec(spk, n) {
           <p class="lbl">Situation</p>
           <p class="situation">${esc(c.situation)}</p>
           <div class="howto">${esc(c.instruction)}</div>
+          ${c.example ? `<details class="idea" id="idea"><summary>💡 Need an idea? (example)</summary>
+            <p>${esc(c.example)}</p><small>Just an idea. Say it your own way, don't read it out. It hides while you record.</small></details>` : ""}
         </div>
       </div>
       <div class="rec-side">

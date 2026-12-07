@@ -357,3 +357,10 @@ audio { width: 100%; margin: 10px 0 6px; height: 44px; }
 .icon-btn { width: 40px; height: 40px; border-radius: 10px; border: 1.5px solid #fecaca; background: #fff; cursor: pointer; font-size: 16px; }
 .icon-btn:hover { background: var(--bad-soft); }
 .spk-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; }
+
+/* "Need an idea?" example (D-042): collapsed by default, hidden while recording so it is not read aloud */
+.idea { margin-top: 12px; border: 1px dashed var(--line, #ccc); border-radius: 10px; padding: 8px 12px; }
+.idea summary { cursor: pointer; font-weight: 600; }
+.idea p { margin: 8px 0 4px; line-height: 1.6; }
+.idea small { opacity: .7; }
+body.recording .idea { display: none; }

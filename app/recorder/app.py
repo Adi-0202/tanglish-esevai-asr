@@ -63,6 +63,8 @@ IST = ZoneInfo("Asia/Kolkata")
 LOCAL_LOCK = threading.Lock()
 
 CARDS = {r["card_id"]: r for r in csv.DictReader(open(DATA / "cards.tsv", encoding="utf-8"), delimiter="\t")}
+EXAMPLES = ({r["card_id"]: r["example"] for r in csv.DictReader(open(DATA / "examples.tsv", encoding="utf-8"), delimiter="\t")}
+            if (DATA / "examples.tsv").exists() else {})
 SLOTS = {r["speaker_id"]: r for r in csv.DictReader(open(DATA / "speakers.csv", encoding="utf-8"))}
 PLAN = {}
 for r in csv.DictReader(open(DATA / "assignment.csv", encoding="utf-8")):
@@ -260,7 +262,7 @@ def slot(spk: str, req: Request):
         cards.append({"clip_no": n, "room": a["room"], "card_id": c["card_id"], "type": c["type"],
                       "topic": c["topic"], "words": [w for w in c["words"].split(" | ") if w],
                       "must_say": [w for w in c["must_say"].split(" | ") if w], "situation": c["situation"],
-                      "instruction": META["instruction"][c["type"]],
+                      "instruction": META["instruction"][c["type"]], "example": EXAMPLES.get(c["card_id"], ""),
                       "saved": bool(t), "dur": t["dur"] if t else None, "warnings": t["warnings"] if t else [],
                       "take": t["take"] if t else 0})
     d = det.get(spk)

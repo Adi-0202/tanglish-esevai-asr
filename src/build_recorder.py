@@ -1,4 +1,4 @@
-"""P5: copy the card data the recorder needs into app/recorder/data/ (run after every make_cards.py).
+"""P5: copy the card data the recorder needs into app/recorder/data/ (run after every make_cards.py + make_examples.py).
 
 The recorder folder must be self-contained, because it is uploaded as a Hugging Face Space.
 Only non-private data is copied: cards, assignment, and the speaker SLOTS (IDs, split, collector,
@@ -22,6 +22,7 @@ def main():
     DST.mkdir(parents=True, exist_ok=True)
     shutil.copy(ROOT / "data" / "cards" / "cards.tsv", DST / "cards.tsv")
     shutil.copy(ROOT / "data" / "cards" / "assignment.csv", DST / "assignment.csv")
+    shutil.copy(ROOT / "data" / "cards" / "examples.tsv", DST / "examples.tsv")   # "Need an idea?" (D-042)
     rows = list(csv.DictReader(open(ROOT / "data" / "speaker_sheet.csv", encoding="utf-8")))
     with open(DST / "speakers.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=SLOT_COLS)

@@ -85,6 +85,7 @@ Training loss (last logged): packed 0.158, single 0.134. Total run time incl. 9 
 - **Date:** 2026-12-07 · **Where:** Kaggle Tesla T4, code `3a07ad6` · **Script:** `src/train_stage1.py --speedtest 60`
 - **Setup:** Whisper-Small + LoRA r=32 (7.08 M trainable params, 2.8 %), fp16, batch 8 x 2 accumulation (effective 16; batch 16 x 1 ran out of memory on the 15 GB T4). First 5 steps not timed.
 - **Data:** SPRING `train_10h` (packed: 1,763 samples of <= 30 s; single: 4,656 clips). Dev/test not used.
+- **Repeat (2026-12-07, code `595b8d4`, run by mistake with MODE still "speedtest"):** packed 2.43 s/step, 138.98 h audio per GPU hour; single 2.23 s/step, 55.17 h (data wait 0 %). Same picture as the first run. Source: notebook output `spring-speech-processing.ipynb` (owner's Downloads, not in git).
 
 | Mode | s / step | Audio hours per GPU hour | Data waiting | 1 epoch of 10 h | 25 h | 50 h | 100 h | 208 h (full) |
 |---|---|---|---|---|---|---|---|---|

@@ -1,0 +1,601 @@
+card_id	example
+TR01-01	அம்மா, உங்களுக்கு unmarried women pension apply பண்ணணும்னா e-sevai centre போகணும். service code REV-204 தான். எல்லாத்தையும் scan பண்ணி வச்சுக்கோ. operator கிட்ட கேட்டா சொல்லுவாங்க. அவ்வளவு தான், அப்புறம் SMS வரும்.
+TR01-02	அம்மா, உங்களுக்கு small farmer certificate apply பண்ணணும்னா e-sevai centre போகணும். service code REV-117 தான். mark sheet copy உம் கேப்பாங்க. taluk office ல தான் verify பண்ணுவாங்க. அவ்வளவு தான், அப்புறம் SMS வரும்.
+TR01-03	அம்மா, உங்களுக்கு income certificate apply பண்ணணும்னா e-sevai centre போகணும். service code REV-103 தான். bank passbook copy உம் எடுத்துக்கோ. அப்புறம் RI enquiry க்கு வருவாரு. அவ்வளவு தான், அப்புறம் SMS வரும்.
+TR01-04	அம்மா, உங்களுக்கு marriage assistance apply பண்ணணும்னா e-sevai centre போகணும். file size KB ல கம்மியா இருக்கணும். token வாங்கிட்டு wait பண்ணு. அவ்வளவு தான், அப்புறம் SMS வரும்.
+TR01-05	அம்மா, உங்களுக்கு community certificate apply பண்ணணும்னா e-sevai centre போகணும். service code REV-101 தான். copy ல self attested sign போடு. தாசில்தார் sign பண்ணணும். அவ்வளவு தான், அப்புறம் SMS வரும்.
+TR01-06	அம்மா, உங்களுக்கு deserted woman certificate apply பண்ணணும்னா e-sevai centre போகணும். service code REV-105 தான். voter ID உம் குடுக்கலாம். பக்கத்துல இருக்குற e-sevai centre ல கேளு. அவ்வளவு தான், அப்புறம் SMS வரும்.
+TR01-07	அம்மா, உங்களுக்கு residence certificate apply பண்ணணும்னா e-sevai centre போகணும். service code REV-116 தான். DOB சரியா போடு. இல்லனா collector office க்கு போகணும். அவ்வளவு தான், அப்புறம் SMS வரும்.
+TR01-08	அம்மா, உங்களுக்கு deserted woman pension apply பண்ணணும்னா e-sevai centre போகணும். service code REV-203 தான். date of birth உம் தப்பா இருக்கு. queue ரொம்ப பெருசா இருக்கு. அவ்வளவு தான், அப்புறம் SMS வரும்.
+TR01-09	அம்மா, உங்களுக்கு inter caste marriage certificate apply பண்ணணும்னா e-sevai centre போகணும். service code REV-113 தான். PAN card copy உம் வச்சுக்கோ. பக்கத்துல இருக்குற CSC ல கேளு. அவ்வளவு தான், அப்புறம் SMS வரும்.
+TR01-10	அம்மா, உங்களுக்கு OBC certificate apply பண்ணணும்னா e-sevai centre போகணும். service code REV-115 தான். photo JPEG ல தான் இருக்கணும். VAO sign வாங்கணும். அவ்வளவு தான், அப்புறம் SMS வரும்.
+TR02-01	அப்பா, employment renewal க்கு online லயே apply பண்ணலாம். முதல்ல site open பண்ணுங்க. website open ஆகவே மாட்டேங்குது. fee receipt உம் கேப்பாங்க. கடைசியா submit குடுங்க.
+TR02-02	அப்பா, பட்டா appeal க்கு online லயே apply பண்ணலாம். முதல்ல site open பண்ணுங்க. email ID உம் குடுக்கணும். file size ரொம்ப அதிகமா இருக்கு. கடைசியா submit குடுங்க.
+TR02-03	அப்பா, joint பட்டாக்கு online லயே apply பண்ணலாம். முதல்ல site open பண்ணுங்க. logout பண்ணிட்டு திரும்ப உள்ள போ. document எல்லாம் PDF ஆ மாத்தணும். கடைசியா submit குடுங்க.
+TR02-04	அப்பா, petition க்கு online லயே apply பண்ணலாம். முதல்ல site open பண்ணுங்க. profile update ல போய் மாத்திக்கலாம். என்ன ID proof கொண்டு போகணும்? கடைசியா submit குடுங்க.
+TR02-05	அப்பா, marriage registration க்கு online லயே apply பண்ணலாம். முதல்ல site open பண்ணுங்க. CAN number கேப்பாங்க, அத எடுத்துட்டு போ. documents upload பண்ணணும். கடைசியா submit குடுங்க.
+TR02-06	அப்பா, certified copy க்கு online லயே apply பண்ணலாம். முதல்ல site open பண்ணுங்க. முதல்ல register பண்ணணும். எல்லாத்துக்கும் xerox எடுத்துக்கோ. கடைசியா submit குடுங்க.
+TR02-07	அப்பா, EC க்கு online லயே apply பண்ணலாம். முதல்ல site open பண்ணுங்க. forgot password குடுத்து புது password போடு. photo உம் upload பண்ணணும். கடைசியா submit குடுங்க.
+TR02-08	அப்பா, subdivision க்கு online லயே apply பண்ணலாம். முதல்ல site open பண்ணுங்க. login ID மறந்துட்டேன். address proof ஆ என்ன குடுக்கலாம்? கடைசியா submit குடுங்க.
+TR02-09	அப்பா, பட்டா transfer க்கு online லயே apply பண்ணலாம். முதல்ல site open பண்ணுங்க. e-sevai ல பண்ணலாம். form ல signature போடணும். கடைசியா submit குடுங்க.
+TR02-10	அப்பா, document registration க்கு online லயே apply பண்ணலாம். முதல்ல site open பண்ணுங்க. முதல்ல sign up பண்ணணும். mark sheet copy உம் கேப்பாங்க. கடைசியா submit குடுங்க.
+TR03-01	டேய், போன வாரம் no male child certificate க்கு apply பண்ணேன், இன்னும் ஒண்ணும் வரல. service code REV-119 தான். acknowledgement slip பத்திரமா வச்சுக்கோ. aadhaar number போடணும். status எப்படி பாக்குறது?
+TR03-02	டேய், போன வாரம் புதுமை பெணுக்கு apply பண்ணேன், இன்னும் ஒண்ணும் வரல. application number note பண்ணி வச்சுக்கோ. server down னு வருது. status எப்படி பாக்குறது?
+TR03-03	டேய், போன வாரம் aadhaar enrollment க்கு apply பண்ணேன், இன்னும் ஒண்ணும் வரல. service code CSC-024 தான். check status ல போய் பாரு. toll free number க்கு call பண்ணலாம். status எப்படி பாக்குறது?
+TR03-04	டேய், போன வாரம் certificate for loss of educational records க்கு apply பண்ணேன், இன்னும் ஒண்ணும் வரல. service code REV-111 தான். reference number note பண்ணிக்கோ. mobile number மாத்தணும். status எப்படி பாக்குறது?
+TR03-05	டேய், போன வாரம் EWS certificate க்கு apply பண்ணேன், இன்னும் ஒண்ணும் வரல. service code REV-121 தான். approved னு வந்தா முடிஞ்சுது. helpline க்கு call பண்ணி கேளு. status எப்படி பாக்குறது?
+TR03-06	டேய், போன வாரம் widow certificate க்கு apply பண்ணேன், இன்னும் ஒண்ணும் வரல. service code REV-109 தான். verification முடிஞ்சா தான் வரும். OTP வந்தா தான் அடுத்த step போகும். status எப்படி பாக்குறது?
+TR03-07	டேய், போன வாரம் first graduate certificate க்கு apply பண்ணேன், இன்னும் ஒண்ணும் வரல. service code REV-104 தான். application status ல பாத்தா தெரியும். SMS எதுவும் வரல. status எப்படி பாக்குறது?
+TR03-08	டேய், போன வாரம் ration card க்கு apply பண்ணேன், இன்னும் ஒண்ணும் வரல. rejected னு வந்தா காரணம் போட்டிருப்பாங்க. server down னு வருது. status எப்படி பாக்குறது?
+TR03-09	டேய், போன வாரம் family migration certificate க்கு apply பண்ணேன், இன்னும் ஒண்ணும் வரல. returned application னு வந்தா திருத்தி அனுப்பணும். OTP வந்தா தான் அடுத்த step போகும். status எப்படி பாக்குறது?
+TR03-10	டேய், போன வாரம் scholarship க்கு apply பண்ணேன், இன்னும் ஒண்ணும் வரல. acknowledgement எடுத்து வச்சுக்கோ. toll free number க்கு call பண்ணலாம். status எப்படி பாக்குறது?
+TR04-01	என் REV-108 approved ஆயிடுச்சுனு SMS வந்துச்சு. அதுல QR code இருக்கும். portal ல பாக்கலாம். அதை எப்படி எடுக்குறது?
+TR04-02	என் birth certificate print (village) approved ஆயிடுச்சுனு SMS வந்துச்சு. e-district site ல இருக்கும். captcha போட்டாலும் page load ஆகல. அதை எப்படி எடுக்குறது?
+TR04-03	என் birth certificate approved ஆயிடுச்சுனு SMS வந்துச்சு. print எடுத்து வச்சுக்கோ. username மறந்துட்டேன். அதை எப்படி எடுக்குறது?
+TR04-04	என் unmarried certificate approved ஆயிடுச்சுனு SMS வந்துச்சு. digital signature இருக்குறதால அதுவே valid. password போட்டு உள்ள போ. அதை எப்படி எடுக்குறது?
+TR04-05	என் card mutation approved ஆயிடுச்சுனு SMS வந்துச்சு. TNEGA site ல தான் இருக்கு. login பண்ணி பாரு. அதை எப்படி எடுக்குறது?
+TR04-06	என் destitute widow certificate approved ஆயிடுச்சுனு SMS வந்துச்சு. download பண்ணி print எடுத்துக்கலாம். login ID மறந்துட்டேன். அதை எப்படி எடுக்குறது?
+TR04-07	என் EC download approved ஆயிடுச்சுனு SMS வந்துச்சு. digital signature இருக்குறதால அதுவே valid. forgot password குடுத்து புது password போடு. அதை எப்படி எடுக்குறது?
+TR04-08	என் death certificate approved ஆயிடுச்சுனு SMS வந்துச்சு. document எல்லாம் PDF ஆ மாத்தணும். password போட்டு உள்ள போ. அதை எப்படி எடுக்குறது?
+TR04-09	என் agricultural income certificate approved ஆயிடுச்சுனு SMS வந்துச்சு. TNEGA site ல தான் இருக்கு. profile update ல போய் மாத்திக்கலாம். அதை எப்படி எடுக்குறது?
+TR04-10	என் birth certificate print approved ஆயிடுச்சுனு SMS வந்துச்சு. e-district site ல இருக்கும். login பண்ணி பாரு. அதை எப்படி எடுக்குறது?
+TR05-01	டேய், pre matric scholarship க்கு apply பண்ணும்போது OTP ஏ வரல. aadhaar number போடணும். registration ID மறக்காத. இப்ப என்ன பண்றது?
+TR05-02	டேய், நான் முதல்வனுக்கு apply பண்ணும்போது OTP ஏ வரல. helpline க்கு call பண்ணி கேளு. email ID உம் குடுக்கணும். இப்ப என்ன பண்றது?
+TR05-03	டேய், free bus pass க்கு apply பண்ணும்போது OTP ஏ வரல. SMS எதுவும் வரல. captcha போட்டாலும் page load ஆகல. இப்ப என்ன பண்றது?
+TR05-04	டேய், transfer certificate க்கு apply பண்ணும்போது OTP ஏ வரல. mobile number மாத்தணும். logout பண்ணிட்டு திரும்ப உள்ள போ. இப்ப என்ன பண்றது?
+TR05-05	டேய், nativity certificate க்கு apply பண்ணும்போது OTP ஏ வரல. mobile number மாத்தணும். CAN number கேப்பாங்க, அத எடுத்துட்டு போ. இப்ப என்ன பண்றது?
+TR05-06	டேய், girl child protection scheme க்கு apply பண்ணும்போது OTP ஏ வரல. helpline க்கு call பண்ணி கேளு. website open ஆகவே மாட்டேங்குது. இப்ப என்ன பண்றது?
+TR05-07	டேய், உழவர் பாதுகாப்பு திட்டத்துக்கு apply பண்ணும்போது OTP ஏ வரல. SMS எதுவும் வரல. முதல்ல register பண்ணணும். இப்ப என்ன பண்றது?
+TR05-08	டேய், widow pension க்கு apply பண்ணும்போது OTP ஏ வரல. OTP வந்தா தான் அடுத்த step போகும். username மறந்துட்டேன். இப்ப என்ன பண்றது?
+TR05-09	டேய், legal heir certificate க்கு apply பண்ணும்போது OTP ஏ வரல. server down னு வருது. portal ல பாக்கலாம். இப்ப என்ன பண்றது?
+TR05-10	டேய், passport க்கு apply பண்ணும்போது OTP ஏ வரல. aadhaar number போடணும். e-sevai ல பண்ணலாம். இப்ப என்ன பண்றது?
+TR06-01	duplicate driving licence application பாக்க portal ல login பண்ணா password தப்புனு வருது. முதல்ல sign up பண்ணணும். vehicle search ல போட்டா details வரல. என்ன பண்ணலாம்?
+TR06-02	பட்டா application பாக்க portal ல login பண்ணா password தப்புனு வருது. CAN number கேப்பாங்க, அத எடுத்துட்டு போ. error னு தான் வருது. என்ன பண்ணலாம்?
+TR06-03	driving licence application பாக்க portal ல login பண்ணா password தப்புனு வருது. captcha போட்டாலும் page load ஆகல. vehicle search ல போட்டா details வரல. என்ன பண்ணலாம்?
+TR06-04	learners licence application பாக்க portal ல login பண்ணா password தப்புனு வருது. forgot password குடுத்து புது password போடு. error னு தான் வருது. என்ன பண்ணலாம்?
+TR06-05	driving licence renewal application பாக்க portal ல login பண்ணா password தப்புனு வருது. முதல்ல sign up பண்ணணும். website open ஆகவே மாட்டேங்குது. என்ன பண்ணலாம்?
+TR06-06	சிட்டா application பாக்க portal ல login பண்ணா password தப்புனு வருது. முதல்ல register பண்ணணும். error னு தான் வருது. என்ன பண்ணலாம்?
+TR06-07	petition application பாக்க portal ல login பண்ணா password தப்புனு வருது. portal ல பாக்கலாம். captcha போட்டாலும் page load ஆகல. என்ன பண்ணலாம்?
+TR06-08	legal heir certificate application பாக்க portal ல login பண்ணா password தப்புனு வருது. login பண்ணி பாரு. e-district site ல இருக்கும். என்ன பண்ணலாம்?
+TR06-09	widow certificate application பாக்க portal ல login பண்ணா password தப்புனு வருது. email ID உம் குடுக்கணும். e-district site ல இருக்கும். என்ன பண்ணலாம்?
+TR06-10	no male child certificate application பாக்க portal ல login பண்ணா password தப்புனு வருது. profile update ல போய் மாத்திக்கலாம். portal ல பாக்கலாம். என்ன பண்ணலாம்?
+TR07-01	post matric scholarship க்கு documents upload பண்ணா ஏறவே மாட்டேங்குது. documents upload பண்ணணும். photo JPEG ல தான் இருக்கணும். என்ன problem ஆ இருக்கும்?
+TR07-02	widow pension க்கு documents upload பண்ணா ஏறவே மாட்டேங்குது. service code REV-202 தான். DOB சரியா போடு. file size ரொம்ப அதிகமா இருக்கு. என்ன problem ஆ இருக்கும்?
+TR07-03	legal heir certificate க்கு documents upload பண்ணா ஏறவே மாட்டேங்குது. service code REV-114 தான். வாடகை வீடுனா rental agreement குடுக்கலாம். photo உம் upload பண்ணணும். என்ன problem ஆ இருக்கும்?
+TR07-04	disability pension க்கு documents upload பண்ணா ஏறவே மாட்டேங்குது. service code REV-206 தான். voter ID உம் குடுக்கலாம். address proof ஆ என்ன குடுக்கலாம்? என்ன problem ஆ இருக்கும்?
+TR07-05	agricultural income certificate க்கு documents upload பண்ணா ஏறவே மாட்டேங்குது. service code REV-106 தான். fee receipt உம் கேப்பாங்க. PAN card copy உம் வச்சுக்கோ. என்ன problem ஆ இருக்கும்?
+TR07-06	destitute widow certificate க்கு documents upload பண்ணா ஏறவே மாட்டேங்குது. service code REV-123 தான். வாடகை வீடுனா rental agreement குடுக்கலாம். copy ல self attested sign போடு. என்ன problem ஆ இருக்கும்?
+TR07-07	nativity certificate க்கு documents upload பண்ணா ஏறவே மாட்டேங்குது. service code REV-102 தான். என்ன ID proof கொண்டு போகணும்? date of birth உம் தப்பா இருக்கு. என்ன problem ஆ இருக்கும்?
+TR07-08	unmarried certificate க்கு documents upload பண்ணா ஏறவே மாட்டேங்குது. service code REV-120 தான். எல்லாத்தையும் scan பண்ணி வச்சுக்கோ. எல்லாத்துக்கும் xerox எடுத்துக்கோ. என்ன problem ஆ இருக்கும்?
+TR07-09	உழவர் பாதுகாப்பு திட்டத்துக்கு documents upload பண்ணா ஏறவே மாட்டேங்குது. service code REV-205 தான். bank passbook copy உம் எடுத்துக்கோ. file size KB ல கம்மியா இருக்கணும். என்ன problem ஆ இருக்கும்?
+TR07-10	old age pension க்கு documents upload பண்ணா ஏறவே மாட்டேங்குது. service code REV-201 தான். form ல signature போடணும். DOB சரியா போடு. என்ன problem ஆ இருக்கும்?
+TR08-01	Sir, EB bill க்கு பணம் கட்டுனேன், account ல இருந்து காசு போயிருச்சு, ஆனா receipt வரல. debit card ல தான் கட்டுனேன். challan download பண்ணி வச்சுக்கோ. இப்ப என்ன பண்றது?
+TR08-02	Sir, metro water க்கு பணம் கட்டுனேன், account ல இருந்து காசு போயிருச்சு, ஆனா receipt வரல. payment failed னு காட்டுது. service charge தனியா கேப்பாங்க. இப்ப என்ன பண்றது?
+TR08-03	Sir, challan க்கு பணம் கட்டுனேன், account ல இருந்து காசு போயிருச்சு, ஆனா receipt வரல. payment ஆயிருச்சானு தெரியல. fee எவ்வளவுனு கேளு. இப்ப என்ன பண்றது?
+TR08-04	Sir, professional tax க்கு பணம் கட்டுனேன், account ல இருந்து காசு போயிருச்சு, ஆனா receipt வரல. நான் UPI ல தான் கட்டுனேன். transaction ID note பண்ணி வச்சுக்கோ. இப்ப என்ன பண்றது?
+TR08-05	Sir, trade licence renewal க்கு பணம் கட்டுனேன், account ல இருந்து காசு போயிருச்சு, ஆனா receipt வரல. net banking ல கட்டுனேன். receipt பத்திரமா வச்சுக்கோ. இப்ப என்ன பண்றது?
+TR08-06	Sir, property tax க்கு பணம் கட்டுனேன், account ல இருந்து காசு போயிருச்சு, ஆனா receipt வரல. service charge தனியா கேப்பாங்க. payment failed னு காட்டுது. இப்ப என்ன பண்றது?
+TR08-07	Sir, water tax க்கு பணம் கட்டுனேன், account ல இருந்து காசு போயிருச்சு, ஆனா receipt வரல. challan download பண்ணி வச்சுக்கோ. net banking ல கட்டுனேன். இப்ப என்ன பண்றது?
+TR08-08	Sir, trade licence renewal க்கு பணம் கட்டுனேன், account ல இருந்து காசு போயிருச்சு, ஆனா receipt வரல. நான் UPI ல தான் கட்டுனேன். debit card ல தான் கட்டுனேன். இப்ப என்ன பண்றது?
+TR08-09	Sir, பட்டாக்கு பணம் கட்டுனேன், account ல இருந்து காசு போயிருச்சு, ஆனா receipt வரல. receipt பத்திரமா வச்சுக்கோ. transaction ID note பண்ணி வச்சுக்கோ. இப்ப என்ன பண்றது?
+TR08-10	Sir, property tax க்கு பணம் கட்டுனேன், account ல இருந்து காசு போயிருச்சு, ஆனா receipt வரல. fee எவ்வளவுனு கேளு. payment ஆயிருச்சானு தெரியல. இப்ப என்ன பண்றது?
+TR09-01	நேத்து நைட் employment registration apply பண்ணும்போது website ல error வந்துருச்சு. website open ஆகவே மாட்டேங்குது. registration ID மறக்காத. அதான் முடிக்க முடியல.
+TR09-02	நேத்து நைட் duplicate driving licence apply பண்ணும்போது website ல error வந்துருச்சு. vehicle search ல போட்டா details வரல. login ID மறந்துட்டேன். அதான் முடிக்க முடியல.
+TR09-03	நேத்து நைட் income certificate apply பண்ணும்போது website ல error வந்துருச்சு. server down னு வருது. password போட்டு உள்ள போ. அதான் முடிக்க முடியல.
+TR09-04	நேத்து நைட் employment registration apply பண்ணும்போது website ல error வந்துருச்சு. error னு தான் வருது. e-sevai ல பண்ணலாம். அதான் முடிக்க முடியல.
+TR09-05	நேத்து நைட் EWS certificate apply பண்ணும்போது website ல error வந்துருச்சு. error னு தான் வருது. logout பண்ணிட்டு திரும்ப உள்ள போ. அதான் முடிக்க முடியல.
+TR09-06	நேத்து நைட் birth certificate apply பண்ணும்போது website ல error வந்துருச்சு. website open ஆகவே மாட்டேங்குது. username மறந்துட்டேன். அதான் முடிக்க முடியல.
+TR09-07	நேத்து நைட் small farmer certificate apply பண்ணும்போது website ல error வந்துருச்சு. server down னு வருது. logout பண்ணிட்டு திரும்ப உள்ள போ. அதான் முடிக்க முடியல.
+TR09-08	நேத்து நைட் birth certificate print (village) apply பண்ணும்போது website ல error வந்துருச்சு. portal ல பாக்கலாம். முதல்ல sign up பண்ணணும். அதான் முடிக்க முடியல.
+TR09-09	நேத்து நைட் REV-108 apply பண்ணும்போது website ல error வந்துருச்சு. e-district site ல இருக்கும். CAN number கேப்பாங்க, அத எடுத்துட்டு போ. அதான் முடிக்க முடியல.
+TR09-10	நேத்து நைட் residence certificate apply பண்ணும்போது website ல error வந்துருச்சு. captcha போட்டாலும் page load ஆகல. e-sevai ல பண்ணலாம். அதான் முடிக்க முடியல.
+TR10-01	என் new card ல பேரு தப்பா வந்துருக்கு. name correction க்கு தனியா apply பண்ணணும். எல்லாத்துக்கும் xerox எடுத்துக்கோ. இத எப்படி சரி பண்றது?
+TR10-02	என் death certificate ல பேரு தப்பா வந்துருக்கு. name correction க்கு தனியா apply பண்ணணும். photo JPEG ல தான் இருக்கணும். இத எப்படி சரி பண்றது?
+TR10-03	என் deserted woman certificate ல பேரு தப்பா வந்துருக்கு. name correction க்கு தனியா apply பண்ணணும். voter ID உம் குடுக்கலாம். இத எப்படி சரி பண்றது?
+TR10-04	என் first graduate certificate ல பேரு தப்பா வந்துருக்கு. date of birth உம் தப்பா இருக்கு. address proof ஆ என்ன குடுக்கலாம்? இத எப்படி சரி பண்றது?
+TR10-05	என் birth certificate print ல பேரு தப்பா வந்துருக்கு. என்ன ID proof கொண்டு போகணும்? bank passbook copy உம் எடுத்துக்கோ. இத எப்படி சரி பண்றது?
+TR10-06	என் certificate for loss of educational records ல பேரு தப்பா வந்துருக்கு. address proof ஆ என்ன குடுக்கலாம்? copy ல self attested sign போடு. இத எப்படி சரி பண்றது?
+TR10-07	என் aadhaar enrollment ல பேரு தப்பா வந்துருக்கு. date of birth உம் தப்பா இருக்கு. document எல்லாம் PDF ஆ மாத்தணும். இத எப்படி சரி பண்றது?
+TR10-08	என் inter caste marriage certificate ல பேரு தப்பா வந்துருக்கு. profile update ல போய் மாத்திக்கலாம். documents upload பண்ணணும். இத எப்படி சரி பண்றது?
+TR10-09	என் smart card ல பேரு தப்பா வந்துருக்கு. name correction க்கு தனியா apply பண்ணணும். fee receipt உம் கேப்பாங்க. இத எப்படி சரி பண்றது?
+TR10-10	என் family migration certificate ல பேரு தப்பா வந்துருக்கு. என்ன ID proof கொண்டு போகணும்? mark sheet copy உம் கேப்பாங்க. இத எப்படி சரி பண்றது?
+TR11-01	டேய் தம்பி, employment registration க்கு போகும்போது இதெல்லாம் எடுத்துட்டு போ. service code EMP-503 தான். photo உம் upload பண்ணணும். file size KB ல கம்மியா இருக்கணும். எதையும் மறந்துராத.
+TR11-02	டேய் தம்பி, employment renewal க்கு போகும்போது இதெல்லாம் எடுத்துட்டு போ. service code EMP-504 தான். form ல signature போடணும். எல்லாத்தையும் scan பண்ணி வச்சுக்கோ. எதையும் மறந்துராத.
+TR11-03	டேய் தம்பி, certified copy க்கு போகும்போது இதெல்லாம் எடுத்துட்டு போ. service code IGR-402 தான். file size ரொம்ப அதிகமா இருக்கு. PAN card copy உம் வச்சுக்கோ. எதையும் மறந்துராத.
+TR11-04	டேய் தம்பி, old age pension க்கு போகும்போது இதெல்லாம் எடுத்துட்டு போ. service code REV-201 தான். file size ரொம்ப அதிகமா இருக்கு. எல்லாத்தையும் scan பண்ணி வச்சுக்கோ. எதையும் மறந்துராத.
+TR11-05	டேய் தம்பி, first graduate certificate க்கு போகும்போது இதெல்லாம் எடுத்துட்டு போ. service code REV-104 தான். வாடகை வீடுனா rental agreement குடுக்கலாம். copy ல self attested sign போடு. எதையும் மறந்துராத.
+TR11-06	டேய் தம்பி, certificate for loss of educational records க்கு போகும்போது இதெல்லாம் எடுத்துட்டு போ. service code REV-111 தான். photo JPEG ல தான் இருக்கணும். வாடகை வீடுனா rental agreement குடுக்கலாம். எதையும் மறந்துராத.
+TR11-07	டேய் தம்பி, உழவர் பாதுகாப்பு திட்டத்துக்கு போகும்போது இதெல்லாம் எடுத்துட்டு போ. service code REV-205 தான். photo உம் upload பண்ணணும். எல்லாத்துக்கும் xerox எடுத்துக்கோ. எதையும் மறந்துராத.
+TR11-08	டேய் தம்பி, destitute widow certificate க்கு போகும்போது இதெல்லாம் எடுத்துட்டு போ. service code REV-123 தான். fee receipt உம் கேப்பாங்க. bank passbook copy உம் எடுத்துக்கோ. எதையும் மறந்துராத.
+TR11-09	டேய் தம்பி, agricultural income certificate க்கு போகும்போது இதெல்லாம் எடுத்துட்டு போ. service code REV-106 தான். PAN card copy உம் வச்சுக்கோ. form ல signature போடணும். எதையும் மறந்துராத.
+TR11-10	டேய் தம்பி, marriage registration க்கு போகும்போது இதெல்லாம் எடுத்துட்டு போ. documents upload பண்ணணும். voter ID உம் குடுக்கலாம். எதையும் மறந்துராத.
+TR12-01	Sir, பட்டா appeal க்கு apply பண்ணி ஒரு வாரம் ஆச்சு. service code CSS-701 தான். யாராவது objection குடுத்தா late ஆகும். sub registrar office ல கேக்கணும். இன்னும் எத்தனை நாள் ஆகும்?
+TR12-02	Sir, EC க்கு apply பண்ணி ஒரு வாரம் ஆச்சு. service code IGR-401 தான். இன்னும் pending னு தான் காட்டுது. taluk office ல தான் verify பண்ணுவாங்க. இன்னும் எத்தனை நாள் ஆகும்?
+TR12-03	Sir, learners licence க்கு apply பண்ணி ஒரு வாரம் ஆச்சு. service code COT-602 தான். renewal பண்ணலனா problem ஆயிரும். RTO office க்கு போகணுமா? இன்னும் எத்தனை நாள் ஆகும்?
+TR12-04	Sir, marriage assistance க்கு apply பண்ணி ஒரு வாரம் ஆச்சு. approved னு வந்தா முடிஞ்சுது. queue ரொம்ப பெருசா இருக்கு. இன்னும் எத்தனை நாள் ஆகும்?
+TR12-05	Sir, OBC certificate க்கு apply பண்ணி ஒரு வாரம் ஆச்சு. service code REV-115 தான். reference number note பண்ணிக்கோ. பக்கத்துல இருக்குற e-sevai centre ல கேளு. இன்னும் எத்தனை நாள் ஆகும்?
+TR12-06	Sir, small farmer certificate க்கு apply பண்ணி ஒரு வாரம் ஆச்சு. service code REV-117 தான். verification முடிஞ்சா தான் வரும். operator கிட்ட கேட்டா சொல்லுவாங்க. இன்னும் எத்தனை நாள் ஆகும்?
+TR12-07	Sir, learners licence க்கு apply பண்ணி ஒரு வாரம் ஆச்சு. service code COT-602 தான். application status ல பாத்தா தெரியும். token வாங்கிட்டு wait பண்ணு. இன்னும் எத்தனை நாள் ஆகும்?
+TR12-08	Sir, no male child certificate க்கு apply பண்ணி ஒரு வாரம் ஆச்சு. service code REV-119 தான். returned application னு வந்தா திருத்தி அனுப்பணும். இல்லனா collector office க்கு போகணும். இன்னும் எத்தனை நாள் ஆகும்?
+TR12-09	Sir, பட்டா appeal க்கு apply பண்ணி ஒரு வாரம் ஆச்சு. service code CSS-701 தான். application number note பண்ணி வச்சுக்கோ. அப்புறம் RI enquiry க்கு வருவாரு. இன்னும் எத்தனை நாள் ஆகும்?
+TR12-10	Sir, widow pension க்கு apply பண்ணி ஒரு வாரம் ஆச்சு. service code REV-202 தான். இன்னும் pending னு தான் காட்டுது. VAO sign வாங்கணும். இன்னும் எத்தனை நாள் ஆகும்?
+TR13-01	அண்ணே, subdivision விஷயமா யாரை பாக்கணும்? தாசில்தார் sign பண்ணணும். sub registrar office ல கேக்கணும். எந்த office க்கு போகணும்னு சொல்லுங்க.
+TR13-02	அண்ணே, EC download விஷயமா யாரை பாக்கணும்? பக்கத்துல இருக்குற CSC ல கேளு. பக்கத்துல இருக்குற e-sevai centre ல கேளு. எந்த office க்கு போகணும்னு சொல்லுங்க.
+TR13-03	அண்ணே, joint பட்டா விஷயமா யாரை பாக்கணும்? இல்லனா collector office க்கு போகணும். தாசில்தார் sign பண்ணணும். எந்த office க்கு போகணும்னு சொல்லுங்க.
+TR13-04	அண்ணே, driving licence விஷயமா யாரை பாக்கணும்? RTO office க்கு போகணுமா? queue ரொம்ப பெருசா இருக்கு. எந்த office க்கு போகணும்னு சொல்லுங்க.
+TR13-05	அண்ணே, சிட்டா விஷயமா யாரை பாக்கணும்? taluk office ல தான் verify பண்ணுவாங்க. operator கிட்ட கேட்டா சொல்லுவாங்க. எந்த office க்கு போகணும்னு சொல்லுங்க.
+TR13-06	அண்ணே, பட்டா transfer விஷயமா யாரை பாக்கணும்? VAO sign வாங்கணும். பக்கத்துல இருக்குற CSC ல கேளு. எந்த office க்கு போகணும்னு சொல்லுங்க.
+TR13-07	அண்ணே, community certificate விஷயமா யாரை பாக்கணும்? token வாங்கிட்டு wait பண்ணு. அப்புறம் RI enquiry க்கு வருவாரு. எந்த office க்கு போகணும்னு சொல்லுங்க.
+TR13-08	அண்ணே, driving licence renewal விஷயமா யாரை பாக்கணும்? RTO office க்கு போகணுமா? token வாங்கிட்டு wait பண்ணு. எந்த office க்கு போகணும்னு சொல்லுங்க.
+TR13-09	அண்ணே, certified copy விஷயமா யாரை பாக்கணும்? sub registrar office ல கேக்கணும். பக்கத்துல இருக்குற e-sevai centre ல கேளு. எந்த office க்கு போகணும்னு சொல்லுங்க.
+TR13-10	அண்ணே, பட்டா transfer விஷயமா யாரை பாக்கணும்? அப்புறம் RI enquiry க்கு வருவாரு. taluk office ல தான் verify பண்ணுவாங்க. எந்த office க்கு போகணும்னு சொல்லுங்க.
+TR14-01	online complaint problem பத்தி ஒரு மாசமா யாரும் பதில் சொல்லல. முதல்வரின் முகவரி ல complaint போடலாம். acknowledgement slip பத்திரமா வச்சுக்கோ. எங்க complaint குடுக்கலாம்?
+TR14-02	consumer complaint problem பத்தி ஒரு மாசமா யாரும் பதில் சொல்லல. online complaint போட்டுறலாம். rejected னு வந்தா காரணம் போட்டிருப்பாங்க. எங்க complaint குடுக்கலாம்?
+TR14-03	ration card problem பத்தி ஒரு மாசமா யாரும் பதில் சொல்லல. யாரும் கேக்கலனா CM cell ல complaint குடுக்கலாம். check status ல போய் பாரு. எங்க complaint குடுக்கலாம்?
+TR14-04	professional tax problem பத்தி ஒரு மாசமா யாரும் பதில் சொல்லல. grievance portal ல போடலாம். acknowledgement எடுத்து வச்சுக்கோ. எங்க complaint குடுக்கலாம்?
+TR14-05	new card problem பத்தி ஒரு மாசமா யாரும் பதில் சொல்லல. ஒரு petition எழுதி குடு. acknowledgement slip பத்திரமா வச்சுக்கோ. எங்க complaint குடுக்கலாம்?
+TR14-06	EB bill problem பத்தி ஒரு மாசமா யாரும் பதில் சொல்லல. online complaint போட்டுறலாம். இன்னும் pending னு தான் காட்டுது. எங்க complaint குடுக்கலாம்?
+TR14-07	online complaint problem பத்தி ஒரு மாசமா யாரும் பதில் சொல்லல. police station ல CSR copy வாங்கிக்கோ. application number note பண்ணி வச்சுக்கோ. எங்க complaint குடுக்கலாம்?
+TR14-08	water tax problem பத்தி ஒரு மாசமா யாரும் பதில் சொல்லல. முதல்வரின் முகவரி ல complaint போடலாம். approved னு வந்தா முடிஞ்சுது. எங்க complaint குடுக்கலாம்?
+TR14-09	metro water problem பத்தி ஒரு மாசமா யாரும் பதில் சொல்லல. ஒரு petition எழுதி குடு. application status ல பாத்தா தெரியும். எங்க complaint குடுக்கலாம்?
+TR14-10	card mutation problem பத்தி ஒரு மாசமா யாரும் பதில் சொல்லல. grievance portal ல போடலாம். verification முடிஞ்சா தான் வரும். எங்க complaint குடுக்கலாம்?
+TR15-01	மகளிர் உரிமைத் தொகை பணம் bank ல வரணும்னா aadhaar link ஆகியிருக்கணும். aadhaar seeding ஆகியிருக்கானு bank ல கேளு. DBT ல தான் காசு போடுவாங்க. இத எப்படி check பண்றது?
+TR15-02	புதுமை பெண் பணம் bank ல வரணும்னா aadhaar link ஆகியிருக்கணும். bank account number சரியா குடுத்தியா? bank account NPCI ல link ஆகியிருக்கணும். இத எப்படி check பண்றது?
+TR15-03	மகளிர் உரிமைத் தொகை பணம் bank ல வரணும்னா aadhaar link ஆகியிருக்கணும். IFSC code சரியா இருக்கானு பாரு. zero balance account இருந்தா போதும். இத எப்படி check பண்றது?
+TR15-04	disability pension பணம் bank ல வரணும்னா aadhaar link ஆகியிருக்கணும். zero balance account இருந்தா போதும். IFSC code சரியா இருக்கானு பாரு. இத எப்படி check பண்றது?
+TR15-05	post matric scholarship பணம் bank ல வரணும்னா aadhaar link ஆகியிருக்கணும். bank account number சரியா குடுத்தியா? DBT ல தான் காசு போடுவாங்க. இத எப்படி check பண்றது?
+TR15-06	unmarried women pension பணம் bank ல வரணும்னா aadhaar link ஆகியிருக்கணும். bank account NPCI ல link ஆகியிருக்கணும். aadhaar seeding ஆகியிருக்கானு bank ல கேளு. இத எப்படி check பண்றது?
+TR15-07	girl child protection scheme பணம் bank ல வரணும்னா aadhaar link ஆகியிருக்கணும். DBT ல தான் காசு போடுவாங்க. bank account NPCI ல link ஆகியிருக்கணும். இத எப்படி check பண்றது?
+TR15-08	pre matric scholarship பணம் bank ல வரணும்னா aadhaar link ஆகியிருக்கணும். aadhaar seeding ஆகியிருக்கானு bank ல கேளு. bank account number சரியா குடுத்தியா? இத எப்படி check பண்றது?
+TR15-09	deserted woman pension பணம் bank ல வரணும்னா aadhaar link ஆகியிருக்கணும். IFSC code சரியா இருக்கானு பாரு. zero balance account இருந்தா போதும். இத எப்படி check பண்றது?
+TR15-10	scholarship பணம் bank ல வரணும்னா aadhaar link ஆகியிருக்கணும். bank account number சரியா குடுத்தியா? aadhaar seeding ஆகியிருக்கானு bank ல கேளு. இத எப்படி check பண்றது?
+TR16-01	என் nativity certificate application rejected ஆயிடுச்சு. service code REV-102 தான். rejected னு வந்தா காரணம் போட்டிருப்பாங்க. mark sheet copy உம் கேப்பாங்க. ஏன் ஆகியிருக்கும், மறுபடி எப்படி apply பண்றது?
+TR16-02	என் widow certificate application rejected ஆயிடுச்சு. service code REV-109 தான். reference number note பண்ணிக்கோ. document எல்லாம் PDF ஆ மாத்தணும். ஏன் ஆகியிருக்கும், மறுபடி எப்படி apply பண்றது?
+TR16-03	என் inter caste marriage certificate application rejected ஆயிடுச்சு. service code REV-113 தான். check status ல போய் பாரு. DOB சரியா போடு. ஏன் ஆகியிருக்கும், மறுபடி எப்படி apply பண்றது?
+TR16-04	என் unmarried certificate application rejected ஆயிடுச்சு. service code REV-120 தான். acknowledgement எடுத்து வச்சுக்கோ. file size KB ல கம்மியா இருக்கணும். ஏன் ஆகியிருக்கும், மறுபடி எப்படி apply பண்றது?
+TR16-05	என் income certificate application rejected ஆயிடுச்சு. service code REV-103 தான். returned application னு வந்தா திருத்தி அனுப்பணும். எல்லாத்துக்கும் xerox எடுத்துக்கோ. ஏன் ஆகியிருக்கும், மறுபடி எப்படி apply பண்றது?
+TR16-06	என் residence certificate application rejected ஆயிடுச்சு. service code REV-116 தான். application number note பண்ணி வச்சுக்கோ. file size ரொம்ப அதிகமா இருக்கு. ஏன் ஆகியிருக்கும், மறுபடி எப்படி apply பண்றது?
+TR16-07	என் legal heir certificate application rejected ஆயிடுச்சு. service code REV-114 தான். reference number note பண்ணிக்கோ. photo JPEG ல தான் இருக்கணும். ஏன் ஆகியிருக்கும், மறுபடி எப்படி apply பண்றது?
+TR16-08	என் disability pension application rejected ஆயிடுச்சு. service code REV-206 தான். verification முடிஞ்சா தான் வரும். address proof ஆ என்ன குடுக்கலாம்? ஏன் ஆகியிருக்கும், மறுபடி எப்படி apply பண்றது?
+TR16-09	என் community certificate application rejected ஆயிடுச்சு. service code REV-101 தான். rejected னு வந்தா காரணம் போட்டிருப்பாங்க. form ல signature போடணும். ஏன் ஆகியிருக்கும், மறுபடி எப்படி apply பண்றது?
+TR16-10	என் EWS certificate application rejected ஆயிடுச்சு. service code REV-121 தான். returned application னு வந்தா திருத்தி அனுப்பணும். வாடகை வீடுனா rental agreement குடுக்கலாம். ஏன் ஆகியிருக்கும், மறுபடி எப்படி apply பண்றது?
+TR17-01	நீ college first year தானே, நான் முதல்வனுக்கு apply பண்ணலாம். SSP website ல பாக்கலாம். college ல கேட்டா சொல்லுவாங்க. last date க்குள்ள முடிச்சிரு.
+TR17-02	நீ college first year தானே, post matric scholarship க்கு apply பண்ணலாம். நீ first graduate ன்னா அதுக்கும் சலுகை இருக்கு. scholarship உம் இதே மாதிரி தான். last date க்குள்ள முடிச்சிரு.
+TR17-03	நீ college first year தானே, scholarship க்கு apply பண்ணலாம். பெண்கல்வி scheme உம் இருக்கு. school ல காலை உணவு திட்டம் உம் இருக்கு. last date க்குள்ள முடிச்சிரு.
+TR17-04	நீ college first year தானே, நான் முதல்வனுக்கு apply பண்ணலாம். hostel ல இருக்கியானு கேப்பாங்க. bonafide certificate உம் வாங்கிக்கோ. last date க்குள்ள முடிச்சிரு.
+TR17-05	நீ college first year தானே, புதுமை பெணுக்கு apply பண்ணலாம். SSP website ல பாக்கலாம். college ல கேட்டா சொல்லுவாங்க. last date க்குள்ள முடிச்சிரு.
+TR17-06	நீ college first year தானே, scholarship க்கு apply பண்ணலாம். TC copy உம் கேப்பாங்க. bonafide certificate உம் வாங்கிக்கோ. last date க்குள்ள முடிச்சிரு.
+TR17-07	நீ college first year தானே, first graduate certificate க்கு apply பண்ணலாம். hostel ல இருக்கியானு கேப்பாங்க. scholarship உம் இதே மாதிரி தான். last date க்குள்ள முடிச்சிரு.
+TR17-08	நீ college first year தானே, post matric scholarship க்கு apply பண்ணலாம். நீ first graduate ன்னா அதுக்கும் சலுகை இருக்கு. பெண்கல்வி scheme உம் இருக்கு. last date க்குள்ள முடிச்சிரு.
+TR17-09	நீ college first year தானே, நான் முதல்வனுக்கு apply பண்ணலாம். பெண்கல்வி scheme உம் இருக்கு. bonafide certificate உம் வாங்கிக்கோ. last date க்குள்ள முடிச்சிரு.
+TR17-10	நீ college first year தானே, புதுமை பெணுக்கு apply பண்ணலாம். hostel ல இருக்கியானு கேப்பாங்க. scholarship உம் இதே மாதிரி தான். last date க்குள்ள முடிச்சிரு.
+TR18-01	card mutation க்கு ration shop போகணுமா, இல்ல e-sevai centre போகணுமா? ration shop ல கேட்டா சொல்லுவாங்க. aadhaar copy குடுத்தா போதுமா?
+TR18-02	ration card க்கு ration shop போகணுமா, இல்ல e-sevai centre போகணுமா? ration shop ல கேட்டா சொல்லுவாங்க. எங்களுது AAY card.
+TR18-03	smart card க்கு ration shop போகணுமா, இல்ல e-sevai centre போகணுமா? ration shop ல கேட்டா சொல்லுவாங்க. PDS ல பேரு இருக்கானு பாரு.
+TR18-04	new card க்கு ration shop போகணுமா, இல்ல e-sevai centre போகணுமா? ration shop ல கேட்டா சொல்லுவாங்க. TNPDS app ல பாக்கலாம்.
+TR18-05	aadhaar enrollment க்கு ration shop போகணுமா, இல்ல e-sevai centre போகணுமா? operator கிட்ட கேட்டா சொல்லுவாங்க. எங்களுது PHH card.
+TR18-06	ration card க்கு ration shop போகணுமா, இல்ல e-sevai centre போகணுமா? பக்கத்துல இருக்குற CSC ல கேளு. KYC update பண்ணணுமா?
+TR18-07	smart card க்கு ration shop போகணுமா, இல்ல e-sevai centre போகணுமா? queue ரொம்ப பெருசா இருக்கு. PDS ல பேரு இருக்கானு பாரு.
+TR18-08	new card க்கு ration shop போகணுமா, இல்ல e-sevai centre போகணுமா? operator கிட்ட கேட்டா சொல்லுவாங்க. KYC update பண்ணணுமா?
+TR18-09	aadhaar enrollment க்கு ration shop போகணுமா, இல்ல e-sevai centre போகணுமா? பக்கத்துல இருக்குற e-sevai centre ல கேளு. aadhaar copy குடுத்தா போதுமா?
+TR18-10	card mutation க்கு ration shop போகணுமா, இல்ல e-sevai centre போகணுமா? token வாங்கிட்டு wait பண்ணு. TNPDS app ல பாக்கலாம்.
+TR37-01	தாத்தாவுக்கு hospital ல free treatment வேணும்னா ration card இருந்தா போதுமா? PMJAY card இருந்தா இன்னும் நல்லது. insurance card எடுத்துட்டு போ.
+TR37-02	தாத்தாவுக்கு hospital ல free treatment வேணும்னா smart card இருந்தா போதுமா? income certificate உம் கேப்பாங்க. PMJAY card இருந்தா இன்னும் நல்லது.
+TR37-03	தாத்தாவுக்கு hospital ல free treatment வேணும்னா aadhaar enrollment இருந்தா போதுமா? insurance card எடுத்துட்டு போ. income certificate உம் கேப்பாங்க.
+TR37-04	தாத்தாவுக்கு hospital ல free treatment வேணும்னா voter ID இருந்தா போதுமா? PMJAY card இருந்தா இன்னும் நல்லது. insurance card எடுத்துட்டு போ.
+TR37-05	தாத்தாவுக்கு hospital ல free treatment வேணும்னா aadhaar enrollment இருந்தா போதுமா? income certificate உம் கேப்பாங்க. aadhaar copy குடுத்தா போதுமா?
+TR37-06	தாத்தாவுக்கு hospital ல free treatment வேணும்னா voter ID இருந்தா போதுமா? PMJAY card இருந்தா இன்னும் நல்லது. insurance card எடுத்துட்டு போ.
+TR37-07	தாத்தாவுக்கு hospital ல free treatment வேணும்னா smart card இருந்தா போதுமா? income certificate உம் கேப்பாங்க. aadhaar copy குடுத்தா போதுமா?
+TR37-08	தாத்தாவுக்கு hospital ல free treatment வேணும்னா ration card இருந்தா போதுமா? income certificate உம் கேப்பாங்க. insurance card எடுத்துட்டு போ.
+TR37-09	தாத்தாவுக்கு hospital ல free treatment வேணும்னா smart card இருந்தா போதுமா? PMJAY card இருந்தா இன்னும் நல்லது. aadhaar copy குடுத்தா போதுமா?
+TR37-10	தாத்தாவுக்கு hospital ல free treatment வேணும்னா aadhaar enrollment இருந்தா போதுமா? income certificate உம் கேப்பாங்க. PMJAY card இருந்தா இன்னும் நல்லது.
+TR38-01	பாட்டி பேர்ல இருக்குற நிலத்துக்கு subdivision online லயே பாக்கலாம். தமிழ் நிலம் site ல பாக்கலாம். forgot password குடுத்து புது password போடு.
+TR38-02	பாட்டி பேர்ல இருக்குற நிலத்துக்கு joint பட்டா online லயே பாக்கலாம். இது நத்தம் நிலம். முதல்ல register பண்ணணும்.
+TR38-03	பாட்டி பேர்ல இருக்குற நிலத்துக்கு petition online லயே பாக்கலாம். EC copy உம் கேப்பாங்க. login ID மறந்துட்டேன்.
+TR38-04	பாட்டி பேர்ல இருக்குற நிலத்துக்கு EC online லயே பாக்கலாம். survey number சரியா போடு. password போட்டு உள்ள போ.
+TR38-05	பாட்டி பேர்ல இருக்குற நிலத்துக்கு பட்டா online லயே பாக்கலாம். அது புறம்போக்கு நிலமானு பாப்பாங்க. email ID உம் குடுக்கணும்.
+TR38-06	பாட்டி பேர்ல இருக்குற நிலத்துக்கு small farmer certificate online லயே பாக்கலாம். சிட்டா copy உம் வேணும். username மறந்துட்டேன்.
+TR38-07	பாட்டி பேர்ல இருக்குற நிலத்துக்கு பட்டா online லயே பாக்கலாம். அது புறம்போக்கு நிலமானு பாப்பாங்க. login பண்ணி பாரு.
+TR38-08	பாட்டி பேர்ல இருக்குற நிலத்துக்கு certified copy online லயே பாக்கலாம். பட்டா copy கொண்டு போ. registration ID மறக்காத.
+TR38-09	பாட்டி பேர்ல இருக்குற நிலத்துக்கு joint பட்டா online லயே பாக்கலாம். survey number சரியா போடு. username மறந்துட்டேன்.
+TR38-10	பாட்டி பேர்ல இருக்குற நிலத்துக்கு petition online லயே பாக்கலாம். சிட்டா copy உம் வேணும். login பண்ணி பாரு.
+TR19-01	Hello, helpline ஆ? என் deserted woman certificate status தெரிஞ்சுக்கணும். service code REV-105, application number TN-54473-11650. இன்னும் pending னு தான் காட்டுது.
+TR19-02	Hello, helpline ஆ? என் deserted woman pension status தெரிஞ்சுக்கணும். service code REV-203, application number TN-35542-24848. approved னு வந்தா முடிஞ்சுது.
+TR19-03	Hello, helpline ஆ? என் unmarried women pension status தெரிஞ்சுக்கணும். service code REV-204, application number TN-89244-24036. acknowledgement எடுத்து வச்சுக்கோ.
+TR19-04	Hello, helpline ஆ? என் community certificate status தெரிஞ்சுக்கணும். service code REV-101, application number TN-61507-95110. acknowledgement slip பத்திரமா வச்சுக்கோ.
+TR19-05	Hello, helpline ஆ? என் nativity certificate status தெரிஞ்சுக்கணும். service code REV-102, application number TN-89845-88449. application status ல பாத்தா தெரியும்.
+TR19-06	Hello, helpline ஆ? என் deserted woman certificate status தெரிஞ்சுக்கணும். service code REV-105, application number TN-76012-58467. check status ல போய் பாரு.
+TR19-07	Hello, helpline ஆ? என் OBC certificate status தெரிஞ்சுக்கணும். service code REV-115, application number TN-93842-23847. returned application னு வந்தா திருத்தி அனுப்பணும்.
+TR19-08	Hello, helpline ஆ? என் widow certificate status தெரிஞ்சுக்கணும். service code REV-109, application number TN-70763-60790. rejected னு வந்தா காரணம் போட்டிருப்பாங்க.
+TR19-09	Hello, helpline ஆ? என் inter caste marriage certificate status தெரிஞ்சுக்கணும். service code REV-113, application number TN-24750-91804. reference number note பண்ணிக்கோ.
+TR19-10	Hello, helpline ஆ? என் first graduate certificate status தெரிஞ்சுக்கணும். service code REV-104, application number TN-31634-34084. verification முடிஞ்சா தான் வரும்.
+TR19-11	Hello, helpline ஆ? என் widow pension status தெரிஞ்சுக்கணும். service code REV-202, application number TN-63029-22466. application number note பண்ணி வச்சுக்கோ.
+TR19-12	Hello, helpline ஆ? என் disability pension status தெரிஞ்சுக்கணும். service code REV-206, application number TN-43933-64653. check status ல போய் பாரு.
+TR20-01	Sir, birth certificate print (village) க்கு fee எவ்வளவு? service code DPH-102. fee 60 ரூபா னு சொன்னாங்க, சரியா? fee எவ்வளவுனு கேளு.
+TR20-02	Sir, birth certificate print க்கு fee எவ்வளவு? service code COC-101. fee 100 ரூபா னு சொன்னாங்க, சரியா? debit card ல தான் கட்டுனேன்.
+TR20-03	Sir, employment registration க்கு fee எவ்வளவு? service code EMP-503. fee 150 ரூபா னு சொன்னாங்க, சரியா? service charge தனியா கேப்பாங்க.
+TR20-04	Sir, birth certificate print க்கு fee எவ்வளவு? service code COC-101. fee 150 ரூபா னு சொன்னாங்க, சரியா? net banking ல கட்டுனேன்.
+TR20-05	Sir, certified copy க்கு fee எவ்வளவு? service code IGR-402. fee 250 ரூபா னு சொன்னாங்க, சரியா? நான் UPI ல தான் கட்டுனேன்.
+TR20-06	Sir, birth certificate print (village) க்கு fee எவ்வளவு? service code DPH-102. fee 500 ரூபா னு சொன்னாங்க, சரியா? payment ஆயிருச்சானு தெரியல.
+TR20-07	Sir, employment renewal க்கு fee எவ்வளவு? service code EMP-504. fee 200 ரூபா னு சொன்னாங்க, சரியா? challan download பண்ணி வச்சுக்கோ.
+TR20-08	Sir, unmarried certificate க்கு fee எவ்வளவு? service code REV-120. fee 120 ரூபா னு சொன்னாங்க, சரியா? payment failed னு காட்டுது.
+TR20-09	Sir, employment registration க்கு fee எவ்வளவு? service code EMP-503. fee 500 ரூபா னு சொன்னாங்க, சரியா? receipt பத்திரமா வச்சுக்கோ.
+TR20-10	Sir, agricultural income certificate க்கு fee எவ்வளவு? service code REV-106. fee 60 ரூபா னு சொன்னாங்க, சரியா? transaction ID note பண்ணி வச்சுக்கோ.
+TR20-11	Sir, certified copy க்கு fee எவ்வளவு? service code IGR-402. fee 120 ரூபா னு சொன்னாங்க, சரியா? நான் UPI ல தான் கட்டுனேன்.
+TR20-12	Sir, no male child certificate க்கு fee எவ்வளவு? service code REV-119. fee 30 ரூபா னு சொன்னாங்க, சரியா? challan download பண்ணி வச்சுக்கோ.
+TR21-01	EC 10 நாள் ல வரும்னு சொன்னாங்க, இன்னும் வரல. service code IGR-401 ல apply பண்ணேன். யாராவது objection குடுத்தா late ஆகும். ஏன் இவ்வளவு late?
+TR21-02	small farmer certificate 15 நாள் ல வரும்னு சொன்னாங்க, இன்னும் வரல. service code REV-117 ல apply பண்ணேன். யாராவது objection குடுத்தா late ஆகும். ஏன் இவ்வளவு late?
+TR21-03	residence certificate 15 நாள் ல வரும்னு சொன்னாங்க, இன்னும் வரல. service code REV-116 ல apply பண்ணேன். approved னு வந்தா முடிஞ்சுது. ஏன் இவ்வளவு late?
+TR21-04	EC 3 நாள் ல வரும்னு சொன்னாங்க, இன்னும் வரல. service code IGR-401 ல apply பண்ணேன். யாராவது objection குடுத்தா late ஆகும். ஏன் இவ்வளவு late?
+TR21-05	income certificate 5 நாள் ல வரும்னு சொன்னாங்க, இன்னும் வரல. service code REV-103 ல apply பண்ணேன். application status ல பாத்தா தெரியும். ஏன் இவ்வளவு late?
+TR21-06	பட்டா appeal 15 நாள் ல வரும்னு சொன்னாங்க, இன்னும் வரல. service code CSS-701 ல apply பண்ணேன். acknowledgement slip பத்திரமா வச்சுக்கோ. ஏன் இவ்வளவு late?
+TR21-07	destitute widow certificate 7 நாள் ல வரும்னு சொன்னாங்க, இன்னும் வரல. service code REV-123 ல apply பண்ணேன். acknowledgement எடுத்து வச்சுக்கோ. ஏன் இவ்வளவு late?
+TR21-08	EWS certificate 30 நாள் ல வரும்னு சொன்னாங்க, இன்னும் வரல. service code REV-121 ல apply பண்ணேன். இன்னும் pending னு தான் காட்டுது. ஏன் இவ்வளவு late?
+TR21-09	certificate for loss of educational records 7 நாள் ல வரும்னு சொன்னாங்க, இன்னும் வரல. service code REV-111 ல apply பண்ணேன். verification முடிஞ்சா தான் வரும். ஏன் இவ்வளவு late?
+TR21-10	legal heir certificate 21 நாள் ல வரும்னு சொன்னாங்க, இன்னும் வரல. service code REV-114 ல apply பண்ணேன். reference number note பண்ணிக்கோ. ஏன் இவ்வளவு late?
+TR21-11	inter caste marriage certificate 5 நாள் ல வரும்னு சொன்னாங்க, இன்னும் வரல. service code REV-113 ல apply பண்ணேன். check status ல போய் பாரு. ஏன் இவ்வளவு late?
+TR22-01	transfer certificate apply பண்ணும்போது 8446 ல முடியுற mobile number க்கு OTP வரல. toll free number க்கு call பண்ணலாம். என்ன பண்ணலாம்?
+TR22-02	free bus pass apply பண்ணும்போது 5083 ல முடியுற mobile number க்கு OTP வரல. mobile number மாத்தணும். என்ன பண்ணலாம்?
+TR22-03	passport apply பண்ணும்போது 9450 ல முடியுற mobile number க்கு OTP வரல. OTP வந்தா தான் அடுத்த step போகும். என்ன பண்ணலாம்?
+TR22-04	bonafide certificate apply பண்ணும்போது 9643 ல முடியுற mobile number க்கு OTP வரல. toll free number க்கு call பண்ணலாம். என்ன பண்ணலாம்?
+TR22-05	family migration certificate apply பண்ணும்போது 1379 ல முடியுற mobile number க்கு OTP வரல. SMS எதுவும் வரல. என்ன பண்ணலாம்?
+TR22-06	driving licence renewal apply பண்ணும்போது 2453 ல முடியுற mobile number க்கு OTP வரல. helpline க்கு call பண்ணி கேளு. என்ன பண்ணலாம்?
+TR22-07	free bus pass apply பண்ணும்போது 8076 ல முடியுற mobile number க்கு OTP வரல. aadhaar number போடணும். என்ன பண்ணலாம்?
+TR22-08	duplicate driving licence apply பண்ணும்போது 6125 ல முடியுற mobile number க்கு OTP வரல. helpline க்கு call பண்ணி கேளு. என்ன பண்ணலாம்?
+TR22-09	birth certificate apply பண்ணும்போது 1581 ல முடியுற mobile number க்கு OTP வரல. aadhaar number போடணும். என்ன பண்ணலாம்?
+TR22-10	passport apply பண்ணும்போது 8534 ல முடியுற mobile number க்கு OTP வரல. mobile number மாத்தணும். என்ன பண்ணலாம்?
+TR22-11	REV-108 apply பண்ணும்போது 6135 ல முடியுற mobile number க்கு OTP வரல. OTP வந்தா தான் அடுத்த step போகும். என்ன பண்ணலாம்?
+TR23-01	டேய், professional tax க்கு 3400 ரூபா கட்டிட்டேன், service code COC-602. ஆனா இன்னும் pending னு தான் காட்டுது. receipt பத்திரமா வச்சுக்கோ. payment ஆயிருச்சானு தெரியல.
+TR23-02	டேய், water tax க்கு 500 ரூபா கட்டிட்டேன், service code CMW-601. ஆனா இன்னும் pending னு தான் காட்டுது. meter reading தப்பா இருக்கு. service charge தனியா கேப்பாங்க.
+TR23-03	டேய், EB bill க்கு 2150 ரூபா கட்டிட்டேன், service code TEB-601. ஆனா இன்னும் pending னு தான் காட்டுது. service number சொல்லணும். fee எவ்வளவுனு கேளு.
+TR23-04	டேய், property tax க்கு 900 ரூபா கட்டிட்டேன், service code COC-603. ஆனா இன்னும் pending னு தான் காட்டுது. receipt பத்திரமா வச்சுக்கோ. payment failed னு காட்டுது.
+TR23-05	டேய், challan க்கு 4400 ரூபா கட்டிட்டேன், service code CTP-601. ஆனா இன்னும் pending னு தான் காட்டுது. receipt பத்திரமா வச்சுக்கோ. transaction ID note பண்ணி வச்சுக்கோ.
+TR23-06	டேய், trade licence renewal க்கு 550 ரூபா கட்டிட்டேன், service code COC-401. ஆனா இன்னும் pending னு தான் காட்டுது. receipt பத்திரமா வச்சுக்கோ. net banking ல கட்டுனேன்.
+TR23-07	டேய், metro water க்கு 3100 ரூபா கட்டிட்டேன், service code CMW-601. ஆனா இன்னும் pending னு தான் காட்டுது. meter reading தப்பா இருக்கு. debit card ல தான் கட்டுனேன்.
+TR23-08	டேய், professional tax க்கு 800 ரூபா கட்டிட்டேன், service code COC-602. ஆனா இன்னும் pending னு தான் காட்டுது. receipt பத்திரமா வச்சுக்கோ. payment failed னு காட்டுது.
+TR23-09	டேய், EB bill க்கு 2000 ரூபா கட்டிட்டேன், service code TEB-601. ஆனா இன்னும் pending னு தான் காட்டுது. மின்னகம் number க்கு call பண்ணலாம். நான் UPI ல தான் கட்டுனேன்.
+TR23-10	டேய், trade licence renewal க்கு 4550 ரூபா கட்டிட்டேன், service code COC-401. ஆனா இன்னும் pending னு தான் காட்டுது. receipt பத்திரமா வச்சுக்கோ. transaction ID note பண்ணி வச்சுக்கோ.
+TR23-11	டேய், challan க்கு 3500 ரூபா கட்டிட்டேன், service code CTP-601. ஆனா இன்னும் pending னு தான் காட்டுது. receipt பத்திரமா வச்சுக்கோ. payment ஆயிருச்சானு தெரியல.
+TR24-01	VAO sir, EC download க்கு survey number 71/2D போட்டா details வரல. service code IGR-403. தமிழ் நிலம் site ல பாக்கலாம். என்ன பண்றது?
+TR24-02	VAO sir, EC download க்கு survey number 471/3B போட்டா details வரல. service code IGR-403. பட்டா copy கொண்டு போ. என்ன பண்றது?
+TR24-03	VAO sir, EC download க்கு survey number 490/6A போட்டா details வரல. service code IGR-403. EC copy உம் கேப்பாங்க. என்ன பண்றது?
+TR24-04	VAO sir, EC க்கு survey number 14/6D போட்டா details வரல. service code IGR-401. இது நத்தம் நிலம். என்ன பண்றது?
+TR24-05	VAO sir, certified copy க்கு survey number 438/6C போட்டா details வரல. service code IGR-402. EC copy உம் கேப்பாங்க. என்ன பண்றது?
+TR24-06	VAO sir, small farmer certificate க்கு survey number 393/3B போட்டா details வரல. service code REV-117. பட்டா copy கொண்டு போ. என்ன பண்றது?
+TR24-07	VAO sir, EC download க்கு survey number 220/9B போட்டா details வரல. service code IGR-403. தமிழ் நிலம் site ல பாக்கலாம். என்ன பண்றது?
+TR24-08	VAO sir, பட்டா appeal க்கு survey number 337/5B போட்டா details வரல. service code CSS-701. அது புறம்போக்கு நிலமானு பாப்பாங்க. என்ன பண்றது?
+TR24-09	VAO sir, EC download க்கு survey number 318/8A போட்டா details வரல. service code IGR-403. survey number சரியா போடு. என்ன பண்றது?
+TR24-10	VAO sir, small farmer certificate க்கு survey number 301/2A போட்டா details வரல. service code REV-117. இது நத்தம் நிலம். என்ன பண்றது?
+TR24-11	VAO sir, EC க்கு survey number 329/6C போட்டா details வரல. service code IGR-401. சிட்டா copy உம் வேணும். என்ன பண்றது?
+TR25-01	pre matric scholarship download பண்ண application number TN-72929-31916 போட்டா invalid னு வருது. அதுல QR code இருக்கும். என்ன பண்ணணும்?
+TR25-02	transfer certificate download பண்ண application number TN-73255-34144 போட்டா invalid னு வருது. download பண்ணி print எடுத்துக்கலாம். என்ன பண்ணணும்?
+TR25-03	death certificate download பண்ண application number TN-42856-79338 போட்டா invalid னு வருது. print எடுத்து வச்சுக்கோ. என்ன பண்ணணும்?
+TR25-04	OBC certificate download பண்ண application number TN-25553-75300 போட்டா invalid னு வருது. print எடுத்து வச்சுக்கோ. என்ன பண்ணணும்?
+TR25-05	bonafide certificate download பண்ண application number TN-82300-73934 போட்டா invalid னு வருது. digital signature இருக்குறதால அதுவே valid. என்ன பண்ணணும்?
+TR25-06	family migration certificate download பண்ண application number TN-33009-46431 போட்டா invalid னு வருது. download பண்ணி print எடுத்துக்கலாம். என்ன பண்ணணும்?
+TR25-07	REV-108 download பண்ண application number TN-18545-45713 போட்டா invalid னு வருது. TNEGA site ல தான் இருக்கு. என்ன பண்ணணும்?
+TR25-08	birth certificate download பண்ண application number TN-25401-70802 போட்டா invalid னு வருது. அதுல QR code இருக்கும். என்ன பண்ணணும்?
+TR25-09	free bus pass download பண்ண application number TN-30288-10604 போட்டா invalid னு வருது. TNEGA site ல தான் இருக்கு. என்ன பண்ணணும்?
+TR25-10	transfer certificate download பண்ண application number TN-50377-96570 போட்டா invalid னு வருது. digital signature இருக்குறதால அதுவே valid. என்ன பண்ணணும்?
+TR25-11	pre matric scholarship download பண்ண application number TN-48509-39264 போட்டா invalid னு வருது. download பண்ணி print எடுத்துக்கலாம். என்ன பண்ணணும்?
+TR26-01	Madam, token 94 வாங்கிருக்கேன், smart card க்கு, service code PDS-504. queue ரொம்ப பெருசா இருக்கு. இன்னும் எவ்வளவு நேரம் ஆகும்?
+TR26-02	Madam, token 95 வாங்கிருக்கேன், new card க்கு, service code PDS-501. பக்கத்துல இருக்குற CSC ல கேளு. இன்னும் எவ்வளவு நேரம் ஆகும்?
+TR26-03	Madam, token 97 வாங்கிருக்கேன், new card க்கு, service code PDS-501. பக்கத்துல இருக்குற CSC ல கேளு. இன்னும் எவ்வளவு நேரம் ஆகும்?
+TR26-04	Madam, token 80 வாங்கிருக்கேன், smart card க்கு, service code PDS-504. operator கிட்ட கேட்டா சொல்லுவாங்க. இன்னும் எவ்வளவு நேரம் ஆகும்?
+TR26-05	Madam, token 33 வாங்கிருக்கேன், aadhaar enrollment க்கு, service code CSC-024. queue ரொம்ப பெருசா இருக்கு. இன்னும் எவ்வளவு நேரம் ஆகும்?
+TR26-06	Madam, token 49 வாங்கிருக்கேன், smart card க்கு, service code PDS-504. பக்கத்துல இருக்குற e-sevai centre ல கேளு. இன்னும் எவ்வளவு நேரம் ஆகும்?
+TR26-07	Madam, token 15 வாங்கிருக்கேன், new card க்கு, service code PDS-501. queue ரொம்ப பெருசா இருக்கு. இன்னும் எவ்வளவு நேரம் ஆகும்?
+TR26-08	Madam, token 87 வாங்கிருக்கேன், aadhaar enrollment க்கு, service code CSC-024. பக்கத்துல இருக்குற CSC ல கேளு. இன்னும் எவ்வளவு நேரம் ஆகும்?
+TR26-09	Madam, token 99 வாங்கிருக்கேன், birth certificate print க்கு, service code COC-101. பக்கத்துல இருக்குற e-sevai centre ல கேளு. இன்னும் எவ்வளவு நேரம் ஆகும்?
+TR26-10	Madam, token 44 வாங்கிருக்கேன், birth certificate print (village) க்கு, service code DPH-102. operator கிட்ட கேட்டா சொல்லுவாங்க. இன்னும் எவ்வளவு நேரம் ஆகும்?
+TR26-11	Madam, token 47 வாங்கிருக்கேன், employment renewal க்கு, service code EMP-504. பக்கத்துல இருக்குற e-sevai centre ல கேளு. இன்னும் எவ்வளவு நேரம் ஆகும்?
+TR27-01	என் passport ல பிறந்த year 2004 க்கு பதிலா வேற year வந்துருக்கு. date of birth உம் தப்பா இருக்கு. இத மாத்தணும்.
+TR27-02	என் death certificate ல பிறந்த year 2000 க்கு பதிலா வேற year வந்துருக்கு. profile update ல போய் மாத்திக்கலாம். இத மாத்தணும்.
+TR27-03	என் birth certificate ல பிறந்த year 2006 க்கு பதிலா வேற year வந்துருக்கு. DOB சரியா போடு. இத மாத்தணும்.
+TR27-04	என் bonafide certificate ல பிறந்த year 2005 க்கு பதிலா வேற year வந்துருக்கு. name correction க்கு தனியா apply பண்ணணும். இத மாத்தணும்.
+TR27-05	என் scholarship ல பிறந்த year 1999 க்கு பதிலா வேற year வந்துருக்கு. என்ன ID proof கொண்டு போகணும்? இத மாத்தணும்.
+TR27-06	என் transfer certificate ல பிறந்த year 1999 க்கு பதிலா வேற year வந்துருக்கு. date of birth உம் தப்பா இருக்கு. இத மாத்தணும்.
+TR27-07	என் PAN card ல பிறந்த year 1999 க்கு பதிலா வேற year வந்துருக்கு. name correction க்கு தனியா apply பண்ணணும். இத மாத்தணும்.
+TR27-08	என் CAN ல பிறந்த year 1998 க்கு பதிலா வேற year வந்துருக்கு. profile update ல போய் மாத்திக்கலாம். இத மாத்தணும்.
+TR27-09	என் no male child certificate ல பிறந்த year 2006 க்கு பதிலா வேற year வந்துருக்கு. DOB சரியா போடு. இத மாத்தணும்.
+TR27-10	என் deserted woman certificate ல பிறந்த year 2001 க்கு பதிலா வேற year வந்துருக்கு. address proof ஆ என்ன குடுக்கலாம்? இத மாத்தணும்.
+TR27-11	என் certificate for loss of educational records ல பிறந்த year 2004 க்கு பதிலா வேற year வந்துருக்கு. என்ன ID proof கொண்டு போகணும்? இத மாத்தணும்.
+TR28-01	learners licence க்கு RTO போகணுமா, இல்ல online லயே முடியுமா? service code COT-602. fee 60 ரூபா தானா? RTO office க்கு போகணுமா?
+TR28-02	learners licence க்கு RTO போகணுமா, இல்ல online லயே முடியுமா? service code COT-602. fee 500 ரூபா தானா? RTO office க்கு போகணுமா?
+TR28-03	learners licence க்கு RTO போகணுமா, இல்ல online லயே முடியுமா? service code COT-602. fee 60 ரூபா தானா? token வாங்கிட்டு wait பண்ணு.
+TR28-04	learners licence க்கு RTO போகணுமா, இல்ல online லயே முடியுமா? service code COT-602. fee 60 ரூபா தானா? RTO office க்கு போகணுமா?
+TR28-05	learners licence க்கு RTO போகணுமா, இல்ல online லயே முடியுமா? service code COT-602. fee 100 ரூபா தானா? RTO office க்கு போகணுமா?
+TR28-06	learners licence க்கு RTO போகணுமா, இல்ல online லயே முடியுமா? service code COT-602. fee 120 ரூபா தானா? token வாங்கிட்டு wait பண்ணு.
+TR28-07	learners licence க்கு RTO போகணுமா, இல்ல online லயே முடியுமா? service code COT-602. fee 250 ரூபா தானா? queue ரொம்ப பெருசா இருக்கு.
+TR28-08	learners licence க்கு RTO போகணுமா, இல்ல online லயே முடியுமா? service code COT-602. fee 60 ரூபா தானா? operator கிட்ட கேட்டா சொல்லுவாங்க.
+TR28-09	learners licence க்கு RTO போகணுமா, இல்ல online லயே முடியுமா? service code COT-602. fee 100 ரூபா தானா? token வாங்கிட்டு wait பண்ணு.
+TR28-10	learners licence க்கு RTO போகணுமா, இல்ல online லயே முடியுமா? service code COT-602. fee 30 ரூபா தானா? RTO office க்கு போகணுமா?
+TR28-11	learners licence க்கு RTO போகணுமா, இல்ல online லயே முடியுமா? service code COT-602. fee 200 ரூபா தானா? பக்கத்துல இருக்குற CSC ல கேளு.
+TR29-01	consumer complaint online ல பண்ணேன், reference number 19186712 வந்துச்சு. FIR போட்டா தான் action எடுப்பாங்க. அடுத்து என்ன நடக்கும்?
+TR29-02	consumer complaint online ல பண்ணேன், reference number 54396639 வந்துச்சு. police station ல CSR copy வாங்கிக்கோ. அடுத்து என்ன நடக்கும்?
+TR29-03	online complaint online ல பண்ணேன், reference number 27050315 வந்துச்சு. FIR போட்டா தான் action எடுப்பாங்க. அடுத்து என்ன நடக்கும்?
+TR29-04	consumer complaint online ல பண்ணேன், reference number 27007551 வந்துச்சு. யாரும் கேக்கலனா CM cell ல complaint குடுக்கலாம். அடுத்து என்ன நடக்கும்?
+TR29-05	online complaint online ல பண்ணேன், reference number 60599762 வந்துச்சு. ஒரு petition எழுதி குடு. அடுத்து என்ன நடக்கும்?
+TR29-06	online complaint online ல பண்ணேன், reference number 84476185 வந்துச்சு. police station ல CSR copy வாங்கிக்கோ. அடுத்து என்ன நடக்கும்?
+TR29-07	consumer complaint online ல பண்ணேன், reference number 30496409 வந்துச்சு. online complaint போட்டுறலாம். அடுத்து என்ன நடக்கும்?
+TR29-08	online complaint online ல பண்ணேன், reference number 88023621 வந்துச்சு. FIR போட்டா தான் action எடுப்பாங்க. அடுத்து என்ன நடக்கும்?
+TR29-09	consumer complaint online ல பண்ணேன், reference number 53962313 வந்துச்சு. யாரும் கேக்கலனா CM cell ல complaint குடுக்கலாம். அடுத்து என்ன நடக்கும்?
+TR29-10	online complaint online ல பண்ணேன், reference number 40370768 வந்துச்சு. முதல்வரின் முகவரி ல complaint போடலாம். அடுத்து என்ன நடக்கும்?
+TR29-11	consumer complaint online ல பண்ணேன், reference number 83268461 வந்துச்சு. grievance portal ல போடலாம். அடுத்து என்ன நடக்கும்?
+TR30-01	old age pension பணம் மாசம் 1200 ரூபா வரணும், இந்த மாசம் வரல. bank account NPCI ல link ஆகியிருக்கணும். zero balance account இருந்தா போதும். ஏன்னு தெரியல.
+TR30-02	மகளிர் உரிமைத் தொகை பணம் மாசம் 1000 ரூபா வரணும், இந்த மாசம் வரல. IFSC code சரியா இருக்கானு பாரு. DBT ல தான் காசு போடுவாங்க. ஏன்னு தெரியல.
+TR30-03	மகளிர் உரிமைத் தொகை பணம் மாசம் 1200 ரூபா வரணும், இந்த மாசம் வரல. bank account NPCI ல link ஆகியிருக்கணும். bank account number சரியா குடுத்தியா? ஏன்னு தெரியல.
+TR30-04	deserted woman pension பணம் மாசம் 1000 ரூபா வரணும், இந்த மாசம் வரல. DBT ல தான் காசு போடுவாங்க. aadhaar seeding ஆகியிருக்கானு bank ல கேளு. ஏன்னு தெரியல.
+TR30-05	old age pension பணம் மாசம் 1000 ரூபா வரணும், இந்த மாசம் வரல. zero balance account இருந்தா போதும். bank passbook copy உம் எடுத்துக்கோ. ஏன்னு தெரியல.
+TR30-06	unmarried women pension பணம் மாசம் 1000 ரூபா வரணும், இந்த மாசம் வரல. IFSC code சரியா இருக்கானு பாரு. bank passbook copy உம் எடுத்துக்கோ. ஏன்னு தெரியல.
+TR30-07	disability pension பணம் மாசம் 1000 ரூபா வரணும், இந்த மாசம் வரல. bank account NPCI ல link ஆகியிருக்கணும். aadhaar seeding ஆகியிருக்கானு bank ல கேளு. ஏன்னு தெரியல.
+TR30-08	unmarried women pension பணம் மாசம் 1500 ரூபா வரணும், இந்த மாசம் வரல. DBT ல தான் காசு போடுவாங்க. bank account number சரியா குடுத்தியா? ஏன்னு தெரியல.
+TR30-09	மகளிர் உரிமைத் தொகை பணம் மாசம் 1500 ரூபா வரணும், இந்த மாசம் வரல. IFSC code சரியா இருக்கானு பாரு. aadhaar number போடணும். ஏன்னு தெரியல.
+TR30-10	widow pension பணம் மாசம் 1000 ரூபா வரணும், இந்த மாசம் வரல. zero balance account இருந்தா போதும். bank account NPCI ல link ஆகியிருக்கணும். ஏன்னு தெரியல.
+TR30-11	புதுமை பெண் பணம் மாசம் 1500 ரூபா வரணும், இந்த மாசம் வரல. DBT ல தான் காசு போடுவாங்க. bank account number சரியா குடுத்தியா? ஏன்னு தெரியல.
+TR31-01	Sir, எங்க பாட்டிக்கு unmarried women pension 5 மாசம் ஆ வரல. service code REV-204. இல்லனா collector office க்கு போகணும். என்ன பண்ணணும்?
+TR31-02	Sir, எங்க பாட்டிக்கு உழவர் பாதுகாப்பு திட்டம் 5 மாசம் ஆ வரல. service code REV-205. VAO sign வாங்கணும். என்ன பண்ணணும்?
+TR31-03	Sir, எங்க பாட்டிக்கு deserted woman pension 3 மாசம் ஆ வரல. service code REV-203. தாசில்தார் sign பண்ணணும். என்ன பண்ணணும்?
+TR31-04	Sir, எங்க பாட்டிக்கு old age pension 6 மாசம் ஆ வரல. service code REV-201. அப்புறம் RI enquiry க்கு வருவாரு. என்ன பண்ணணும்?
+TR31-05	Sir, எங்க பாட்டிக்கு உழவர் பாதுகாப்பு திட்டம் 3 மாசம் ஆ வரல. service code REV-205. VAO sign வாங்கணும். என்ன பண்ணணும்?
+TR31-06	Sir, எங்க பாட்டிக்கு disability pension 6 மாசம் ஆ வரல. service code REV-206. taluk office ல தான் verify பண்ணுவாங்க. என்ன பண்ணணும்?
+TR31-07	Sir, எங்க பாட்டிக்கு widow pension 5 மாசம் ஆ வரல. service code REV-202. இல்லனா collector office க்கு போகணும். என்ன பண்ணணும்?
+TR31-08	Sir, எங்க பாட்டிக்கு unmarried women pension 3 மாசம் ஆ வரல. service code REV-204. தாசில்தார் sign பண்ணணும். என்ன பண்ணணும்?
+TR31-09	Sir, எங்க பாட்டிக்கு old age pension 3 மாசம் ஆ வரல. service code REV-201. VAO sign வாங்கணும். என்ன பண்ணணும்?
+TR31-10	Sir, எங்க பாட்டிக்கு deserted woman pension 6 மாசம் ஆ வரல. service code REV-203. தாசில்தார் sign பண்ணணும். என்ன பண்ணணும்?
+TR31-11	Sir, எங்க பாட்டிக்கு old age pension 2 மாசம் ஆ வரல. service code REV-201. அப்புறம் RI enquiry க்கு வருவாரு. என்ன பண்ணணும்?
+TR32-01	legal heir certificate application returned application னு திரும்பி வந்துருச்சு. service code REV-114, application number TN-23768-26405. PAN card copy உம் வச்சுக்கோ. என்ன correct பண்ணணும்?
+TR32-02	income certificate application returned application னு திரும்பி வந்துருச்சு. service code REV-103, application number TN-26615-33055. file size KB ல கம்மியா இருக்கணும். என்ன correct பண்ணணும்?
+TR32-03	nativity certificate application returned application னு திரும்பி வந்துருச்சு. service code REV-102, application number TN-42954-53825. எல்லாத்தையும் scan பண்ணி வச்சுக்கோ. என்ன correct பண்ணணும்?
+TR32-04	community certificate application returned application னு திரும்பி வந்துருச்சு. service code REV-101, application number TN-77081-52588. copy ல self attested sign போடு. என்ன correct பண்ணணும்?
+TR32-05	unmarried certificate application returned application னு திரும்பி வந்துருச்சு. service code REV-120, application number TN-77915-92195. voter ID உம் குடுக்கலாம். என்ன correct பண்ணணும்?
+TR32-06	destitute widow certificate application returned application னு திரும்பி வந்துருச்சு. service code REV-123, application number TN-38176-60458. photo உம் upload பண்ணணும். என்ன correct பண்ணணும்?
+TR32-07	first graduate certificate application returned application னு திரும்பி வந்துருச்சு. service code REV-104, application number TN-86104-49598. document எல்லாம் PDF ஆ மாத்தணும். என்ன correct பண்ணணும்?
+TR32-08	certificate for loss of educational records application returned application னு திரும்பி வந்துருச்சு. service code REV-111, application number TN-98697-67918. fee receipt உம் கேப்பாங்க. என்ன correct பண்ணணும்?
+TR32-09	widow certificate application returned application னு திரும்பி வந்துருச்சு. service code REV-109, application number TN-67535-12569. mark sheet copy உம் கேப்பாங்க. என்ன correct பண்ணணும்?
+TR32-10	OBC certificate application returned application னு திரும்பி வந்துருச்சு. service code REV-115, application number TN-30401-31483. documents upload பண்ணணும். என்ன correct பண்ணணும்?
+TR32-11	residence certificate application returned application னு திரும்பி வந்துருச்சு. service code REV-116, application number TN-17572-59505. documents upload பண்ணணும். என்ன correct பண்ணணும்?
+TR33-01	எங்க smart card ல இப்போ 2 பேர் இருக்காங்க, புதுசா ஒருத்தர சேக்கணும். service code PDS-504 ல apply பண்ணணுமா? எங்களுது PHH card.
+TR33-02	எங்க new card ல இப்போ 3 பேர் இருக்காங்க, புதுசா ஒருத்தர சேக்கணும். service code PDS-501 ல apply பண்ணணுமா? எங்களுது AAY card.
+TR33-03	எங்க aadhaar enrollment ல இப்போ 4 பேர் இருக்காங்க, புதுசா ஒருத்தர சேக்கணும். service code CSC-024 ல apply பண்ணணுமா? KYC update பண்ணணுமா?
+TR33-04	எங்க smart card ல இப்போ 5 பேர் இருக்காங்க, புதுசா ஒருத்தர சேக்கணும். service code PDS-504 ல apply பண்ணணுமா? TNPDS app ல பாக்கலாம்.
+TR33-05	எங்க new card ல இப்போ 3 பேர் இருக்காங்க, புதுசா ஒருத்தர சேக்கணும். service code PDS-501 ல apply பண்ணணுமா? எங்களுது PHH card.
+TR33-06	எங்க aadhaar enrollment ல இப்போ 4 பேர் இருக்காங்க, புதுசா ஒருத்தர சேக்கணும். service code CSC-024 ல apply பண்ணணுமா? PDS ல பேரு இருக்கானு பாரு.
+TR33-07	எங்க aadhaar enrollment ல இப்போ 3 பேர் இருக்காங்க, புதுசா ஒருத்தர சேக்கணும். service code CSC-024 ல apply பண்ணணுமா? எங்களுது AAY card.
+TR33-08	எங்க smart card ல இப்போ 4 பேர் இருக்காங்க, புதுசா ஒருத்தர சேக்கணும். service code PDS-504 ல apply பண்ணணுமா? KYC update பண்ணணுமா?
+TR33-09	எங்க new card ல இப்போ 2 பேர் இருக்காங்க, புதுசா ஒருத்தர சேக்கணும். service code PDS-501 ல apply பண்ணணுமா? எங்களுது PHH card.
+TR33-10	எங்க aadhaar enrollment ல இப்போ 6 பேர் இருக்காங்க, புதுசா ஒருத்தர சேக்கணும். service code CSC-024 ல apply பண்ணணுமா? எங்களுது AAY card.
+TR33-11	எங்க smart card ல இப்போ 6 பேர் இருக்காங்க, புதுசா ஒருத்தர சேக்கணும். service code PDS-504 ல apply பண்ணணுமா? TNPDS app ல பாக்கலாம்.
+TR34-01	EB bill பத்தி complaint குடுக்கணும். என் service number 1984187839. service code TEB-601. online complaint போட்டுறலாம். TNPDCL site ல பாக்கலாம்.
+TR34-02	EB bill பத்தி complaint குடுக்கணும். என் service number 3690480804. service code TEB-601. யாரும் கேக்கலனா CM cell ல complaint குடுக்கலாம். TNEB office ல கேளு.
+TR34-03	EB bill பத்தி complaint குடுக்கணும். என் service number 6698916156. service code TEB-601. முதல்வரின் முகவரி ல complaint போடலாம். TNPDCL site ல பாக்கலாம்.
+TR34-04	EB bill பத்தி complaint குடுக்கணும். என் service number 4781098352. service code TEB-601. grievance portal ல போடலாம். service number சொல்லணும்.
+TR34-05	EB bill பத்தி complaint குடுக்கணும். என் service number 2176636009. service code TEB-601. ஒரு petition எழுதி குடு. TNEB office ல கேளு.
+TR34-06	EB bill பத்தி complaint குடுக்கணும். என் service number 3803892871. service code TEB-601. grievance portal ல போடலாம். மின்னகம் number க்கு call பண்ணலாம்.
+TR34-07	EB bill பத்தி complaint குடுக்கணும். என் service number 3824995727. service code TEB-601. ஒரு petition எழுதி குடு. meter reading தப்பா இருக்கு.
+TR34-08	EB bill பத்தி complaint குடுக்கணும். என் service number 0770084331. service code TEB-601. முதல்வரின் முகவரி ல complaint போடலாம். service number சொல்லணும்.
+TR34-09	EB bill பத்தி complaint குடுக்கணும். என் service number 1833798481. service code TEB-601. யாரும் கேக்கலனா CM cell ல complaint குடுக்கலாம். TNEB office ல கேளு.
+TR34-10	EB bill பத்தி complaint குடுக்கணும். என் service number 9113991352. service code TEB-601. online complaint போட்டுறலாம். TNPDCL site ல பாக்கலாம்.
+TR34-11	EB bill பத்தி complaint குடுக்கணும். என் service number 1416557170. service code TEB-601. toll free number க்கு call பண்ணலாம். மின்னகம் number க்கு call பண்ணலாம்.
+TR35-01	document registration க்கு fee 150 ரூபா உம் service charge 30 ரூபா உம் கேக்குறாங்க. service charge தனியா கேப்பாங்க. இது சரியா?
+TR35-02	document registration க்கு fee 150 ரூபா உம் service charge 60 ரூபா உம் கேக்குறாங்க. fee எவ்வளவுனு கேளு. இது சரியா?
+TR35-03	marriage registration க்கு fee 200 ரூபா உம் service charge 30 ரூபா உம் கேக்குறாங்க. net banking ல கட்டுனேன். இது சரியா?
+TR35-04	subdivision க்கு fee 200 ரூபா உம் service charge 60 ரூபா உம் கேக்குறாங்க. debit card ல தான் கட்டுனேன். இது சரியா?
+TR35-05	document registration க்கு fee 200 ரூபா உம் service charge 60 ரூபா உம் கேக்குறாங்க. challan download பண்ணி வச்சுக்கோ. இது சரியா?
+TR35-06	பட்டா transfer க்கு fee 200 ரூபா உம் service charge 10 ரூபா உம் கேக்குறாங்க. debit card ல தான் கட்டுனேன். இது சரியா?
+TR35-07	marriage registration க்கு fee 60 ரூபா உம் service charge 30 ரூபா உம் கேக்குறாங்க. net banking ல கட்டுனேன். இது சரியா?
+TR35-08	சிட்டாக்கு fee 60 ரூபா உம் service charge 20 ரூபா உம் கேக்குறாங்க. payment failed னு காட்டுது. இது சரியா?
+TR35-09	EWS certificate க்கு fee 120 ரூபா உம் service charge 20 ரூபா உம் கேக்குறாங்க. challan download பண்ணி வச்சுக்கோ. இது சரியா?
+TR35-10	employment renewal க்கு fee 120 ரூபா உம் service charge 40 ரூபா உம் கேக்குறாங்க. நான் UPI ல தான் கட்டுனேன். இது சரியா?
+TR35-11	REV-108 க்கு fee 120 ரூபா உம் service charge 10 ரூபா உம் கேக்குறாங்க. service charge தனியா கேப்பாங்க. இது சரியா?
+TR36-01	driving licence க்கு photo upload பண்ணா 500 KB க்கு கம்மியா இருக்கணும்னு வருது. photo உம் upload பண்ணணும். எப்படி குறைக்கிறது?
+TR36-02	driving licence க்கு photo upload பண்ணா 100 KB க்கு கம்மியா இருக்கணும்னு வருது. file size ரொம்ப அதிகமா இருக்கு. எப்படி குறைக்கிறது?
+TR36-03	duplicate driving licence க்கு photo upload பண்ணா 100 KB க்கு கம்மியா இருக்கணும்னு வருது. photo JPEG ல தான் இருக்கணும். எப்படி குறைக்கிறது?
+TR36-04	driving licence renewal க்கு photo upload பண்ணா 200 KB க்கு கம்மியா இருக்கணும்னு வருது. எல்லாத்தையும் scan பண்ணி வச்சுக்கோ. எப்படி குறைக்கிறது?
+TR36-05	நான் முதல்வனுக்கு photo upload பண்ணா 50 KB க்கு கம்மியா இருக்கணும்னு வருது. document எல்லாம் PDF ஆ மாத்தணும். எப்படி குறைக்கிறது?
+TR36-06	post matric scholarship க்கு photo upload பண்ணா 200 KB க்கு கம்மியா இருக்கணும்னு வருது. form ல signature போடணும். எப்படி குறைக்கிறது?
+TR36-07	driving licence renewal க்கு photo upload பண்ணா 50 KB க்கு கம்மியா இருக்கணும்னு வருது. document எல்லாம் PDF ஆ மாத்தணும். எப்படி குறைக்கிறது?
+TR36-08	family migration certificate க்கு photo upload பண்ணா 200 KB க்கு கம்மியா இருக்கணும்னு வருது. form ல signature போடணும். எப்படி குறைக்கிறது?
+TR36-09	death certificate க்கு photo upload பண்ணா 200 KB க்கு கம்மியா இருக்கணும்னு வருது. photo JPEG ல தான் இருக்கணும். எப்படி குறைக்கிறது?
+TR36-10	duplicate driving licence க்கு photo upload பண்ணா 100 KB க்கு கம்மியா இருக்கணும்னு வருது. documents upload பண்ணணும். எப்படி குறைக்கிறது?
+TR36-11	agricultural income certificate க்கு photo upload பண்ணா 100 KB க்கு கம்மியா இருக்கணும்னு வருது. photo உம் upload பண்ணணும். எப்படி குறைக்கிறது?
+DV01-01	அண்ணா, govt job க்கு unemployment certificate கண்டிப்பா கேப்பாங்க. file size KB ல கம்மியா இருக்கணும். queue ரொம்ப பெருசா இருக்கு. e-sevai ல apply பண்ணு.
+DV01-02	அண்ணா, govt job க்கு unemployment certificate கண்டிப்பா கேப்பாங்க. bank passbook copy உம் எடுத்துக்கோ. இல்லனா collector office க்கு போகணும். e-sevai ல apply பண்ணு.
+DV01-03	அண்ணா, govt job க்கு unemployment certificate கண்டிப்பா கேப்பாங்க. photo உம் upload பண்ணணும். பக்கத்துல இருக்குற CSC ல கேளு. e-sevai ல apply பண்ணு.
+DV01-04	அண்ணா, govt job க்கு unemployment certificate கண்டிப்பா கேப்பாங்க. என்ன ID proof கொண்டு போகணும்? token வாங்கிட்டு wait பண்ணு. e-sevai ல apply பண்ணு.
+DV01-05	அண்ணா, govt job க்கு unemployment certificate கண்டிப்பா கேப்பாங்க. copy ல self attested sign போடு. தாசில்தார் sign பண்ணணும். e-sevai ல apply பண்ணு.
+DV01-06	அண்ணா, govt job க்கு unemployment certificate கண்டிப்பா கேப்பாங்க. PAN card copy உம் வச்சுக்கோ. VAO sign வாங்கணும். e-sevai ல apply பண்ணு.
+DV01-07	அண்ணா, govt job க்கு unemployment certificate கண்டிப்பா கேப்பாங்க. form ல signature போடணும். பக்கத்துல இருக்குற e-sevai centre ல கேளு. e-sevai ல apply பண்ணு.
+DV01-08	அண்ணா, govt job க்கு unemployment certificate கண்டிப்பா கேப்பாங்க. file size ரொம்ப அதிகமா இருக்கு. operator கிட்ட கேட்டா சொல்லுவாங்க. e-sevai ல apply பண்ணு.
+DV01-09	அண்ணா, govt job க்கு income certificate கண்டிப்பா கேப்பாங்க. DOB சரியா போடு. அப்புறம் RI enquiry க்கு வருவாரு. e-sevai ல apply பண்ணு.
+DV01-10	அண்ணா, govt job க்கு community certificate கண்டிப்பா கேப்பாங்க. documents upload பண்ணணும். taluk office ல தான் verify பண்ணுவாங்க. e-sevai ல apply பண்ணு.
+DV02-01	டேய், pre matric scholarship details school லயே இருக்கும். EMIS number கேப்பாங்க. பெண்கல்வி scheme உம் இருக்கு.
+DV02-02	டேய், scholarship details school லயே இருக்கும். EMIS number கேப்பாங்க. school ல காலை உணவு திட்டம் உம் இருக்கு.
+DV02-03	டேய், scholarship details school லயே இருக்கும். EMIS number கேப்பாங்க. mark sheet copy உம் கேப்பாங்க.
+DV02-04	டேய், pre matric scholarship details school லயே இருக்கும். EMIS number கேப்பாங்க. SSP website ல பாக்கலாம்.
+DV02-05	டேய், pre matric scholarship details school லயே இருக்கும். EMIS number கேப்பாங்க. hostel ல இருக்கியானு கேப்பாங்க.
+DV02-06	டேய், scholarship details school லயே இருக்கும். EMIS number கேப்பாங்க. fee receipt உம் கேப்பாங்க.
+DV02-07	டேய், scholarship details school லயே இருக்கும். EMIS number கேப்பாங்க. college ல கேட்டா சொல்லுவாங்க.
+DV02-08	டேய், pre matric scholarship details school லயே இருக்கும். EMIS number கேப்பாங்க. TC copy உம் கேப்பாங்க.
+DV02-09	டேய், scholarship details school லயே இருக்கும். நீ first graduate ன்னா அதுக்கும் சலுகை இருக்கு. bonafide certificate உம் வாங்கிக்கோ.
+DV02-10	டேய், pre matric scholarship details school லயே இருக்கும். scholarship உம் இதே மாதிரி தான். EMIS number கேப்பாங்க.
+DV03-01	அம்மா, metro water விஷயம்னா அவங்க office ல தான் கேக்கணும். receipt பத்திரமா வச்சுக்கோ. யாரும் கேக்கலனா CM cell ல complaint குடுக்கலாம்.
+DV03-02	அம்மா, water tax விஷயம்னா அவங்க office ல தான் கேக்கணும். meter reading தப்பா இருக்கு. online complaint போட்டுறலாம்.
+DV03-03	அம்மா, EB bill விஷயம்னா அவங்க office ல தான் கேக்கணும். current விஷயம்னா TANGEDCO. முதல்வரின் முகவரி ல complaint போடலாம்.
+DV03-04	அம்மா, EB bill விஷயம்னா அவங்க office ல தான் கேக்கணும். current விஷயம்னா TANGEDCO. grievance portal ல போடலாம்.
+DV03-05	அம்மா, metro water விஷயம்னா அவங்க office ல தான் கேக்கணும். meter reading தப்பா இருக்கு. toll free number க்கு call பண்ணலாம்.
+DV03-06	அம்மா, water tax விஷயம்னா அவங்க office ல தான் கேக்கணும். receipt பத்திரமா வச்சுக்கோ. ஒரு petition எழுதி குடு.
+DV03-07	அம்மா, metro water விஷயம்னா அவங்க office ல தான் கேக்கணும். receipt பத்திரமா வச்சுக்கோ. helpline க்கு call பண்ணி கேளு.
+DV03-08	அம்மா, EB bill விஷயம்னா அவங்க office ல தான் கேக்கணும். current விஷயம்னா TANGEDCO. grievance portal ல போடலாம்.
+DV03-09	அம்மா, water tax விஷயம்னா அவங்க office ல தான் கேக்கணும். meter reading தப்பா இருக்கு. helpline க்கு call பண்ணி கேளு.
+DV03-10	அம்மா, water tax விஷயம்னா அவங்க office ல தான் கேக்கணும். meter reading தப்பா இருக்கு. முதல்வரின் முகவரி ல complaint போடலாம்.
+DV08-01	phone ல portal open பண்ணு. rejected னு வந்தா காரணம் போட்டிருப்பாங்க. portal ல பாக்கலாம். அங்க legal heir certificate status காட்டும்.
+DV08-02	phone ல portal open பண்ணு. reference number note பண்ணிக்கோ. website open ஆகவே மாட்டேங்குது. அங்க no male child certificate status காட்டும்.
+DV08-03	phone ல portal open பண்ணு. verification முடிஞ்சா தான் வரும். login ID மறந்துட்டேன். அங்க உழவர் பாதுகாப்பு திட்டம் status காட்டும்.
+DV08-04	phone ல portal open பண்ணு. acknowledgement slip பத்திரமா வச்சுக்கோ. முதல்ல sign up பண்ணணும். அங்க card mutation status காட்டும்.
+DV08-05	phone ல portal open பண்ணு. returned application னு வந்தா திருத்தி அனுப்பணும். username மறந்துட்டேன். அங்க unmarried certificate status காட்டும்.
+DV08-06	phone ல portal open பண்ணு. application number note பண்ணி வச்சுக்கோ. forgot password குடுத்து புது password போடு. அங்க agricultural income certificate status காட்டும்.
+DV08-07	phone ல portal open பண்ணு. approved னு வந்தா முடிஞ்சுது. profile update ல போய் மாத்திக்கலாம். அங்க aadhaar enrollment status காட்டும்.
+DV08-08	phone ல portal open பண்ணு. acknowledgement எடுத்து வச்சுக்கோ. password போட்டு உள்ள போ. அங்க birth certificate status காட்டும்.
+DV08-09	phone ல portal open பண்ணு. check status ல போய் பாரு. login பண்ணி பாரு. அங்க unemployment certificate status காட்டும்.
+DV08-10	phone ல portal open பண்ணு. application status ல பாத்தா தெரியும். முதல்ல register பண்ணணும். அங்க destitute widow certificate status காட்டும்.
+DV10-01	என் phone தொலைஞ்சு போச்சு, புது number வாங்கிட்டேன். நான் முதல்வன் account ல number மாத்தணும். aadhaar number போடணும். aadhaar copy குடுத்தா போதுமா?
+DV10-02	என் phone தொலைஞ்சு போச்சு, புது number வாங்கிட்டேன். post matric scholarship account ல number மாத்தணும். OTP வந்தா தான் அடுத்த step போகும். forgot password குடுத்து புது password போடு.
+DV10-03	என் phone தொலைஞ்சு போச்சு, புது number வாங்கிட்டேன். passport account ல number மாத்தணும். SMS எதுவும் வரல. என்ன ID proof கொண்டு போகணும்?
+DV10-04	என் phone தொலைஞ்சு போச்சு, புது number வாங்கிட்டேன். புதுமை பெண் account ல number மாத்தணும். mobile number மாத்தணும். login பண்ணி பாரு.
+DV10-05	என் phone தொலைஞ்சு போச்சு, புது number வாங்கிட்டேன். employment registration account ல number மாத்தணும். aadhaar number போடணும். profile update ல போய் மாத்திக்கலாம்.
+DV10-06	என் phone தொலைஞ்சு போச்சு, புது number வாங்கிட்டேன். புதுமை பெண் account ல number மாத்தணும். SMS எதுவும் வரல. password போட்டு உள்ள போ.
+DV10-07	என் phone தொலைஞ்சு போச்சு, புது number வாங்கிட்டேன். CAN account ல number மாத்தணும். mobile number மாத்தணும். aadhaar copy குடுத்தா போதுமா?
+DV10-08	என் phone தொலைஞ்சு போச்சு, புது number வாங்கிட்டேன். employment registration account ல number மாத்தணும். OTP வந்தா தான் அடுத்த step போகும். profile update ல போய் மாத்திக்கலாம்.
+DV10-09	என் phone தொலைஞ்சு போச்சு, புது number வாங்கிட்டேன். நான் முதல்வன் account ல number மாத்தணும். mobile number மாத்தணும். forgot password குடுத்து புது password போடு.
+DV10-10	என் phone தொலைஞ்சு போச்சு, புது number வாங்கிட்டேன். post matric scholarship account ல number மாத்தணும். SMS எதுவும் வரல. aadhaar copy குடுத்தா போதுமா?
+DV04-01	Sir, survey number 145/1B நிலத்துக்கு subdivision வேணும். பட்டா copy கொண்டு போ. இன்னும் என்ன document கொண்டு வரணும்?
+DV04-02	Sir, survey number 178/2A நிலத்துக்கு joint பட்டா வேணும். இது நத்தம் நிலம். இன்னும் என்ன document கொண்டு வரணும்?
+DV04-03	Sir, survey number 315/7C நிலத்துக்கு பட்டா transfer வேணும். EC copy உம் கேப்பாங்க. இன்னும் என்ன document கொண்டு வரணும்?
+DV04-04	Sir, survey number 313/9B நிலத்துக்கு பட்டா appeal வேணும். அது புறம்போக்கு நிலமானு பாப்பாங்க. இன்னும் என்ன document கொண்டு வரணும்?
+DV04-05	Sir, survey number 169/2A நிலத்துக்கு certified copy வேணும். சிட்டா copy உம் வேணும். இன்னும் என்ன document கொண்டு வரணும்?
+DV04-06	Sir, survey number 480/9B நிலத்துக்கு small farmer certificate வேணும். survey number சரியா போடு. இன்னும் என்ன document கொண்டு வரணும்?
+DV04-07	Sir, survey number 365/6C நிலத்துக்கு பட்டா transfer வேணும். தமிழ் நிலம் site ல பாக்கலாம். இன்னும் என்ன document கொண்டு வரணும்?
+DV04-08	Sir, survey number 285/8D நிலத்துக்கு subdivision வேணும். தமிழ் நிலம் site ல பாக்கலாம். இன்னும் என்ன document கொண்டு வரணும்?
+DV04-09	Sir, survey number 402/7B நிலத்துக்கு certified copy வேணும். survey number சரியா போடு. இன்னும் என்ன document கொண்டு வரணும்?
+DV04-10	Sir, survey number 53/6A நிலத்துக்கு பட்டா appeal வேணும். இது நத்தம் நிலம். இன்னும் என்ன document கொண்டு வரணும்?
+DV05-01	அக்காக்கு கல்யாணம் ஆகி வேற வீட்டுக்கு போயிட்டாங்க. card mutation க்கு service code PDS-502 ல apply பண்ணணுமா? எங்களுது AAY card.
+DV05-02	அக்காக்கு கல்யாணம் ஆகி வேற வீட்டுக்கு போயிட்டாங்க. card mutation க்கு service code PDS-502 ல apply பண்ணணுமா? PDS ல பேரு இருக்கானு பாரு.
+DV05-03	அக்காக்கு கல்யாணம் ஆகி வேற வீட்டுக்கு போயிட்டாங்க. card mutation க்கு service code PDS-502 ல apply பண்ணணுமா? எங்களுது PHH card.
+DV05-04	அக்காக்கு கல்யாணம் ஆகி வேற வீட்டுக்கு போயிட்டாங்க. card mutation க்கு service code PDS-502 ல apply பண்ணணுமா? TNPDS app ல பாக்கலாம்.
+DV05-05	அக்காக்கு கல்யாணம் ஆகி வேற வீட்டுக்கு போயிட்டாங்க. card mutation க்கு service code PDS-502 ல apply பண்ணணுமா? KYC update பண்ணணுமா?
+DV05-06	அக்காக்கு கல்யாணம் ஆகி வேற வீட்டுக்கு போயிட்டாங்க. card mutation க்கு service code PDS-502 ல apply பண்ணணுமா? PDS ல பேரு இருக்கானு பாரு.
+DV05-07	அக்காக்கு கல்யாணம் ஆகி வேற வீட்டுக்கு போயிட்டாங்க. card mutation க்கு service code PDS-502 ல apply பண்ணணுமா? எங்களுது AAY card.
+DV05-08	அக்காக்கு கல்யாணம் ஆகி வேற வீட்டுக்கு போயிட்டாங்க. card mutation க்கு service code PDS-502 ல apply பண்ணணுமா? KYC update பண்ணணுமா?
+DV05-09	அக்காக்கு கல்யாணம் ஆகி வேற வீட்டுக்கு போயிட்டாங்க. aadhaar enrollment க்கு service code CSC-024 ல apply பண்ணணுமா? எங்களுது PHH card.
+DV05-10	அக்காக்கு கல்யாணம் ஆகி வேற வீட்டுக்கு போயிட்டாங்க. smart card க்கு service code PDS-504 ல apply பண்ணணுமா? TNPDS app ல பாக்கலாம்.
+DV06-01	இன்னைக்கு தான் deserted woman certificate க்கு last date, server down ஆ இருக்கு. application number TN-97586-31428 save ஆச்சானு தெரியல. server down னு வருது.
+DV06-02	இன்னைக்கு தான் employment renewal க்கு last date, server down ஆ இருக்கு. application number TN-48342-80038 save ஆச்சானு தெரியல. captcha போட்டாலும் page load ஆகல.
+DV06-03	இன்னைக்கு தான் first graduate certificate க்கு last date, server down ஆ இருக்கு. application number TN-86692-10741 save ஆச்சானு தெரியல. error னு தான் வருது.
+DV06-04	இன்னைக்கு தான் family migration certificate க்கு last date, server down ஆ இருக்கு. application number TN-79723-81378 save ஆச்சானு தெரியல. e-district site ல இருக்கும்.
+DV06-05	இன்னைக்கு தான் nativity certificate க்கு last date, server down ஆ இருக்கு. application number TN-52824-38913 save ஆச்சானு தெரியல. e-district site ல இருக்கும்.
+DV06-06	இன்னைக்கு தான் EWS certificate க்கு last date, server down ஆ இருக்கு. application number TN-51456-65835 save ஆச்சானு தெரியல. server down னு வருது.
+DV06-07	இன்னைக்கு தான் OBC certificate க்கு last date, server down ஆ இருக்கு. application number TN-73928-76286 save ஆச்சானு தெரியல. captcha போட்டாலும் page load ஆகல.
+DV06-08	இன்னைக்கு தான் birth certificate print (village) க்கு last date, server down ஆ இருக்கு. application number TN-46283-57572 save ஆச்சானு தெரியல. error னு தான் வருது.
+DV06-09	இன்னைக்கு தான் residence certificate க்கு last date, server down ஆ இருக்கு. application number TN-10190-62872 save ஆச்சானு தெரியல. website open ஆகவே மாட்டேங்குது.
+DV06-10	இன்னைக்கு தான் REV-108 க்கு last date, server down ஆ இருக்கு. application number TN-61710-89780 save ஆச்சானு தெரியல. portal ல பாக்கலாம்.
+DV07-01	a-register க்கு fee 60 ரூபா கட்டுனேன், transaction ID 7867941187 வந்துச்சு, ஆனா payment failed னு காட்டுது. challan download பண்ணி வச்சுக்கோ.
+DV07-02	a-register க்கு fee 250 ரூபா கட்டுனேன், transaction ID 3120625715 வந்துச்சு, ஆனா payment failed னு காட்டுது. payment ஆயிருச்சானு தெரியல.
+DV07-03	a-register க்கு fee 100 ரூபா கட்டுனேன், transaction ID 8602115924 வந்துச்சு, ஆனா payment failed னு காட்டுது. fee எவ்வளவுனு கேளு.
+DV07-04	a-register க்கு fee 150 ரூபா கட்டுனேன், transaction ID 8902464850 வந்துச்சு, ஆனா payment failed னு காட்டுது. debit card ல தான் கட்டுனேன்.
+DV07-05	a-register க்கு fee 150 ரூபா கட்டுனேன், transaction ID 7018882530 வந்துச்சு, ஆனா payment failed னு காட்டுது. payment failed னு காட்டுது.
+DV07-06	a-register க்கு fee 120 ரூபா கட்டுனேன், transaction ID 3783836067 வந்துச்சு, ஆனா payment failed னு காட்டுது. net banking ல கட்டுனேன்.
+DV07-07	a-register க்கு fee 150 ரூபா கட்டுனேன், transaction ID 6996405981 வந்துச்சு, ஆனா payment failed னு காட்டுது. transaction ID note பண்ணி வச்சுக்கோ.
+DV07-08	a-register க்கு fee 60 ரூபா கட்டுனேன், transaction ID 5845948872 வந்துச்சு, ஆனா payment failed னு காட்டுது. service charge தனியா கேப்பாங்க.
+DV07-09	a-register க்கு fee 120 ரூபா கட்டுனேன், transaction ID 9528047944 வந்துச்சு, ஆனா payment failed னு காட்டுது. நான் UPI ல தான் கட்டுனேன்.
+DV07-10	certificate for loss of educational records க்கு fee 100 ரூபா கட்டுனேன், transaction ID 3091156952 வந்துச்சு, ஆனா payment failed னு காட்டுது. net banking ல கட்டுனேன்.
+DV09-01	Sir, deserted woman certificate க்கு service code REV-105. token 68 வாங்கிருக்கேன். VAO sign வாங்கணும். நானே பண்ணணுமா, operator பண்ணுவாங்களா?
+DV09-02	Sir, பட்டா appeal க்கு service code CSS-701. token 25 வாங்கிருக்கேன். sub registrar office ல கேக்கணும். நானே பண்ணணுமா, operator பண்ணுவாங்களா?
+DV09-03	Sir, income certificate க்கு service code REV-103. token 43 வாங்கிருக்கேன். பக்கத்துல இருக்குற e-sevai centre ல கேளு. நானே பண்ணணுமா, operator பண்ணுவாங்களா?
+DV09-04	Sir, employment registration க்கு service code EMP-503. token 149 வாங்கிருக்கேன். operator கிட்ட கேட்டா சொல்லுவாங்க. நானே பண்ணணுமா, operator பண்ணுவாங்களா?
+DV09-05	Sir, unmarried certificate க்கு service code REV-120. token 15 வாங்கிருக்கேன். token வாங்கிட்டு wait பண்ணு. நானே பண்ணணுமா, operator பண்ணுவாங்களா?
+DV09-06	Sir, EWS certificate க்கு service code REV-121. token 93 வாங்கிருக்கேன். அப்புறம் RI enquiry க்கு வருவாரு. நானே பண்ணணுமா, operator பண்ணுவாங்களா?
+DV09-07	Sir, EC க்கு service code IGR-401. token 85 வாங்கிருக்கேன். இல்லனா collector office க்கு போகணும். நானே பண்ணணுமா, operator பண்ணுவாங்களா?
+DV09-08	Sir, widow certificate க்கு service code REV-109. token 129 வாங்கிருக்கேன். queue ரொம்ப பெருசா இருக்கு. நானே பண்ணணுமா, operator பண்ணுவாங்களா?
+DV09-09	Sir, birth certificate print க்கு service code COC-101. token 132 வாங்கிருக்கேன். பக்கத்துல இருக்குற CSC ல கேளு. நானே பண்ணணுமா, operator பண்ணுவாங்களா?
+DV09-10	Sir, employment renewal க்கு service code EMP-504. token 63 வாங்கிருக்கேன். பக்கத்துல இருக்குற CSC ல கேளு. நானே பண்ணணுமா, operator பண்ணுவாங்களா?
+TS01-01	என் பாட்டிக்கு படிக்க தெரியாது, அவங்களுக்காக நான் residence certificate க்கு apply பண்றேன். எல்லாத்துக்கும் xerox எடுத்துக்கோ. பக்கத்துல இருக்குற CSC ல கேளு. வேற என்ன வேணும்?
+TS01-02	என் பாட்டிக்கு படிக்க தெரியாது, அவங்களுக்காக நான் old age pension க்கு apply பண்றேன். address proof ஆ என்ன குடுக்கலாம்? இல்லனா collector office க்கு போகணும். வேற என்ன வேணும்?
+TS01-03	என் பாட்டிக்கு படிக்க தெரியாது, அவங்களுக்காக நான் destitute widow certificate க்கு apply பண்றேன். எல்லாத்தையும் scan பண்ணி வச்சுக்கோ. அப்புறம் RI enquiry க்கு வருவாரு. வேற என்ன வேணும்?
+TS01-04	என் பாட்டிக்கு படிக்க தெரியாது, அவங்களுக்காக நான் disability pension க்கு apply பண்றேன். copy ல self attested sign போடு. தாசில்தார் sign பண்ணணும். வேற என்ன வேணும்?
+TS01-05	என் பாட்டிக்கு படிக்க தெரியாது, அவங்களுக்காக நான் legal heir certificate க்கு apply பண்றேன். voter ID உம் குடுக்கலாம். token வாங்கிட்டு wait பண்ணு. வேற என்ன வேணும்?
+TS02-01	Sir, centre மூடுற time ஆச்சு. widow certificate வேலை இன்னைக்கே முடியுமா? பக்கத்துல இருக்குற e-sevai centre ல கேளு. rejected னு வந்தா காரணம் போட்டிருப்பாங்க.
+TS02-02	Sir, centre மூடுற time ஆச்சு. driving licence renewal வேலை இன்னைக்கே முடியுமா? queue ரொம்ப பெருசா இருக்கு. returned application னு வந்தா திருத்தி அனுப்பணும்.
+TS02-03	Sir, centre மூடுற time ஆச்சு. small farmer certificate வேலை இன்னைக்கே முடியுமா? operator கிட்ட கேட்டா சொல்லுவாங்க. check status ல போய் பாரு.
+TS02-04	Sir, centre மூடுற time ஆச்சு. no male child certificate வேலை இன்னைக்கே முடியுமா? taluk office ல தான் verify பண்ணுவாங்க. இன்னும் pending னு தான் காட்டுது.
+TS02-05	Sir, centre மூடுற time ஆச்சு. first graduate certificate வேலை இன்னைக்கே முடியுமா? VAO sign வாங்கணும். reference number note பண்ணிக்கோ.
+TS03-01	என் REV-108 ல photo தெளிவா இல்ல. documents upload பண்ணணும். date of birth உம் தப்பா இருக்கு. இது செல்லுமா?
+TS03-02	என் aadhaar enrollment ல photo தெளிவா இல்ல. photo JPEG ல தான் இருக்கணும். name correction க்கு தனியா apply பண்ணணும். இது செல்லுமா?
+TS03-03	என் voter ID ல photo தெளிவா இல்ல. photo உம் upload பண்ணணும். profile update ல போய் மாத்திக்கலாம். இது செல்லுமா?
+TS03-04	என் birth certificate print (village) ல photo தெளிவா இல்ல. documents upload பண்ணணும். DOB சரியா போடு. இது செல்லுமா?
+TS03-05	என் agricultural income certificate ல photo தெளிவா இல்ல. எல்லாத்துக்கும் xerox எடுத்துக்கோ. என்ன ID proof கொண்டு போகணும்? இது செல்லுமா?
+TS04-01	எங்க ஊர்ல net கிடைக்காது. OBC certificate க்கு town க்கு வந்து தான் பண்ணணுமா? அப்புறம் RI enquiry க்கு வருவாரு. portal ல பாக்கலாம்.
+TS04-02	எங்க ஊர்ல net கிடைக்காது. community certificate க்கு town க்கு வந்து தான் பண்ணணுமா? queue ரொம்ப பெருசா இருக்கு. email ID உம் குடுக்கணும்.
+TS04-03	எங்க ஊர்ல net கிடைக்காது. unmarried certificate க்கு town க்கு வந்து தான் பண்ணணுமா? இல்லனா collector office க்கு போகணும். login ID மறந்துட்டேன்.
+TS04-04	எங்க ஊர்ல net கிடைக்காது. EWS certificate க்கு town க்கு வந்து தான் பண்ணணுமா? taluk office ல தான் verify பண்ணுவாங்க. captcha போட்டாலும் page load ஆகல.
+TS04-05	எங்க ஊர்ல net கிடைக்காது. சிட்டாக்கு town க்கு வந்து தான் பண்ணணுமா? sub registrar office ல கேக்கணும். forgot password குடுத்து புது password போடு.
+TS08-01	petition க்கு அப்பா பேர்ல இருக்குற document வச்சு apply பண்ணலாமா? bank passbook copy உம் எடுத்துக்கோ. fee receipt உம் கேப்பாங்க.
+TS08-02	pre matric scholarship க்கு அப்பா பேர்ல இருக்குற document வச்சு apply பண்ணலாமா? form ல signature போடணும். document எல்லாம் PDF ஆ மாத்தணும்.
+TS08-03	income certificate க்கு அப்பா பேர்ல இருக்குற document வச்சு apply பண்ணலாமா? வாடகை வீடுனா rental agreement குடுக்கலாம். PAN card copy உம் வச்சுக்கோ.
+TS08-04	EC க்கு அப்பா பேர்ல இருக்குற document வச்சு apply பண்ணலாமா? file size KB ல கம்மியா இருக்கணும். file size ரொம்ப அதிகமா இருக்கு.
+TS08-05	certified copy க்கு அப்பா பேர்ல இருக்குற document வச்சு apply பண்ணலாமா? mark sheet copy உம் கேப்பாங்க. bank passbook copy உம் எடுத்துக்கோ.
+TS10-01	நான் வெளியூர்ல இருக்கேன். family migration certificate க்கு நேர்ல வராம online லயே முடிக்கலாமா? website open ஆகவே மாட்டேங்குது. TNEGA site ல தான் இருக்கு.
+TS10-02	நான் வெளியூர்ல இருக்கேன். பட்டாக்கு நேர்ல வராம online லயே முடிக்கலாமா? username மறந்துட்டேன். அதுல QR code இருக்கும்.
+TS10-03	நான் வெளியூர்ல இருக்கேன். joint பட்டாக்கு நேர்ல வராம online லயே முடிக்கலாமா? login பண்ணி பாரு. digital signature இருக்குறதால அதுவே valid.
+TS10-04	நான் வெளியூர்ல இருக்கேன். driving licence க்கு நேர்ல வராம online லயே முடிக்கலாமா? password போட்டு உள்ள போ. print எடுத்து வச்சுக்கோ.
+TS10-05	நான் வெளியூர்ல இருக்கேன். death certificate க்கு நேர்ல வராம online லயே முடிக்கலாமா? முதல்ல register பண்ணணும். e-district site ல இருக்கும்.
+TS12-01	birth certificate ல officer sign இல்லனு bank ல வாங்க மாட்டேங்குறாங்க. form ல signature போடணும். approved னு வந்தா முடிஞ்சுது. என்ன பண்றது?
+TS12-02	deserted woman certificate ல officer sign இல்லனு bank ல வாங்க மாட்டேங்குறாங்க. copy ல self attested sign போடு. verification முடிஞ்சா தான் வரும். என்ன பண்றது?
+TS12-03	certificate for loss of educational records ல officer sign இல்லனு bank ல வாங்க மாட்டேங்குறாங்க. எல்லாத்தையும் scan பண்ணி வச்சுக்கோ. application number note பண்ணி வச்சுக்கோ. என்ன பண்றது?
+TS12-04	birth certificate print ல officer sign இல்லனு bank ல வாங்க மாட்டேங்குறாங்க. form ல signature போடணும். application status ல பாத்தா தெரியும். என்ன பண்றது?
+TS12-05	inter caste marriage certificate ல officer sign இல்லனு bank ல வாங்க மாட்டேங்குறாங்க. copy ல self attested sign போடு. acknowledgement எடுத்து வச்சுக்கோ. என்ன பண்றது?
+TS05-01	subdivision application ரெண்டு தடவை submit ஆயிருச்சு, application number TN-51656-29849. ரெண்டுக்கும் fee 30 ரூபா போயிருச்சு. debit card ல தான் கட்டுனேன். பணம் திரும்ப வருமா?
+TS05-02	marriage registration application ரெண்டு தடவை submit ஆயிருச்சு, application number TN-47459-69397. ரெண்டுக்கும் fee 100 ரூபா போயிருச்சு. நான் UPI ல தான் கட்டுனேன். பணம் திரும்ப வருமா?
+TS05-03	EC download application ரெண்டு தடவை submit ஆயிருச்சு, application number TN-56545-70660. ரெண்டுக்கும் fee 500 ரூபா போயிருச்சு. fee எவ்வளவுனு கேளு. பணம் திரும்ப வருமா?
+TS05-04	employment registration application ரெண்டு தடவை submit ஆயிருச்சு, application number TN-95884-75123. ரெண்டுக்கும் fee 500 ரூபா போயிருச்சு. net banking ல கட்டுனேன். பணம் திரும்ப வருமா?
+TS05-05	பட்டா appeal application ரெண்டு தடவை submit ஆயிருச்சு, application number TN-20275-17320. ரெண்டுக்கும் fee 250 ரூபா போயிருச்சு. payment failed னு காட்டுது. பணம் திரும்ப வருமா?
+TS06-01	helpline ல learners licence 3 நாள் ல ஆகும்னு சொன்னாங்க, portal ல வேற date காட்டுது. service code COT-602. renewal பண்ணலனா problem ஆயிரும். எது சரி?
+TS06-02	helpline ல first graduate certificate 3 நாள் ல ஆகும்னு சொன்னாங்க, portal ல வேற date காட்டுது. service code REV-104. acknowledgement slip பத்திரமா வச்சுக்கோ. எது சரி?
+TS06-03	helpline ல certificate for loss of educational records 30 நாள் ல ஆகும்னு சொன்னாங்க, portal ல வேற date காட்டுது. service code REV-111. இன்னும் pending னு தான் காட்டுது. எது சரி?
+TS06-04	helpline ல nativity certificate 15 நாள் ல ஆகும்னு சொன்னாங்க, portal ல வேற date காட்டுது. service code REV-102. acknowledgement slip பத்திரமா வச்சுக்கோ. எது சரி?
+TS06-05	helpline ல no male child certificate 3 நாள் ல ஆகும்னு சொன்னாங்க, portal ல வேற date காட்டுது. service code REV-119. verification முடிஞ்சா தான் வரும். எது சரி?
+TS07-01	ஒரு agent duplicate driving licence சீக்கிரம் வாங்கித் தரேன்னு 800 ரூபா கேக்குறான். toll free number க்கு call பண்ணலாம். இது சரியா?
+TS07-02	ஒரு agent பட்டா transfer சீக்கிரம் வாங்கித் தரேன்னு 3250 ரூபா கேக்குறான். grievance portal ல போடலாம். இது சரியா?
+TS07-03	ஒரு agent petition சீக்கிரம் வாங்கித் தரேன்னு 850 ரூபா கேக்குறான். முதல்வரின் முகவரி ல complaint போடலாம். இது சரியா?
+TS07-04	ஒரு agent EC download சீக்கிரம் வாங்கித் தரேன்னு 3300 ரூபா கேக்குறான். helpline க்கு call பண்ணி கேளு. இது சரியா?
+TS07-05	ஒரு agent EC சீக்கிரம் வாங்கித் தரேன்னு 2300 ரூபா கேக்குறான். online complaint போட்டுறலாம். இது சரியா?
+TS09-01	portal ல EC download option ஏ காட்டல. service code IGR-403 வச்சு தேடலாமா? error னு தான் வருது.
+TS09-02	portal ல destitute widow certificate option ஏ காட்டல. service code REV-123 வச்சு தேடலாமா? server down னு வருது.
+TS09-03	portal ல certified copy option ஏ காட்டல. service code IGR-402 வச்சு தேடலாமா? portal ல பாக்கலாம்.
+TS09-04	portal ல employment renewal option ஏ காட்டல. service code EMP-504 வச்சு தேடலாமா? captcha போட்டாலும் page load ஆகல.
+TS09-05	portal ல unmarried certificate option ஏ காட்டல. service code REV-120 வச்சு தேடலாமா? error னு தான் வருது.
+TS11-01	என் free bus pass ல இருக்குறது 0644 ல முடியுற பழைய number, OTP அதுக்கு தான் போகுது. SMS எதுவும் வரல.
+TS11-02	என் card mutation ல இருக்குறது 5760 ல முடியுற பழைய number, OTP அதுக்கு தான் போகுது. aadhaar number போடணும்.
+TS11-03	என் post matric scholarship ல இருக்குறது 6330 ல முடியுற பழைய number, OTP அதுக்கு தான் போகுது. OTP வந்தா தான் அடுத்த step போகும்.
+TS11-04	என் புதுமை பெண்ல இருக்குறது 4951 ல முடியுற பழைய number, OTP அதுக்கு தான் போகுது. mobile number மாத்தணும்.
+TS11-05	என் passport ல இருக்குறது 9596 ல முடியுற பழைய number, OTP அதுக்கு தான் போகுது. helpline க்கு call பண்ணி கேளு.
+TS13-01	பட்டா appeal க்கு 3 மாசம் முன்னாடி apply பண்ணேன், service code CSS-701. இன்னும் verification லயே இருக்கு. யாராவது objection குடுத்தா late ஆகும். ரொம்ப கடுப்பா இருக்கு.
+TS13-02	disability pension க்கு 4 மாசம் முன்னாடி apply பண்ணேன், service code REV-206. இன்னும் verification லயே இருக்கு. rejected னு வந்தா காரணம் போட்டிருப்பாங்க. ரொம்ப கடுப்பா இருக்கு.
+TS13-03	legal heir certificate க்கு 6 மாசம் முன்னாடி apply பண்ணேன், service code REV-114. இன்னும் verification லயே இருக்கு. application number note பண்ணி வச்சுக்கோ. ரொம்ப கடுப்பா இருக்கு.
+TS13-04	உழவர் பாதுகாப்பு திட்டத்துக்கு 6 மாசம் முன்னாடி apply பண்ணேன், service code REV-205. இன்னும் verification லயே இருக்கு. approved னு வந்தா முடிஞ்சுது. ரொம்ப கடுப்பா இருக்கு.
+TS13-05	inter caste marriage certificate க்கு 3 மாசம் முன்னாடி apply பண்ணேன், service code REV-113. இன்னும் verification லயே இருக்கு. acknowledgement எடுத்து வச்சுக்கோ. ரொம்ப கடுப்பா இருக்கு.
+TS14-01	EWS certificate க்கு, service code REV-121, xerox போதுமா, original உம் கொண்டு போகணுமா? வாடகை வீடுனா rental agreement குடுக்கலாம்.
+TS14-02	EC க்கு, service code IGR-401, xerox போதுமா, original உம் கொண்டு போகணுமா? photo JPEG ல தான் இருக்கணும்.
+TS14-03	community certificate க்கு, service code REV-101, xerox போதுமா, original உம் கொண்டு போகணுமா? file size ரொம்ப அதிகமா இருக்கு.
+TS14-04	income certificate க்கு, service code REV-103, xerox போதுமா, original உம் கொண்டு போகணுமா? address proof ஆ என்ன குடுக்கலாம்?
+TS14-05	widow certificate க்கு, service code REV-109, xerox போதுமா, original உம் கொண்டு போகணுமா? voter ID உம் குடுக்கலாம்.
+TU01	Sir, contract க்கு solvency certificate கேக்குறாங்க. service code REV-118 தானே? என்னென்ன documents கொண்டு வரணும்?
+TU02	solvency certificate க்கு நிலத்தோட guideline value போடணுமாம். அந்த guideline value எங்க பாக்குறது?
+TU03	என் solvency certificate approve ஆயிடுச்சு. அதை digilocker ல வச்சுக்கலாமா, இல்ல print தான் வேணுமா?
+TU04	solvency certificate க்கு அடங்கல் குடுத்தா போதுமா, இல்ல பட்டா, EC எல்லாம் வேணுமா?
+TU05	town ல இருக்குற வீட்டுக்கு solvency certificate வேணும். TSLR extract உம் கொண்டு வரணுமா?
+TU06	service code REV-118 certificate க்கு apply பண்ணேன், application number TN-57696-92439. அது digilocker ல வருமா, இல்ல print தான் எடுக்கணுமா?
+TU07	service code REV-118 application ல guideline value இடத்துல என்ன போடணும்னு தெரியல. கொஞ்சம் சொல்லுங்க.
+TU08	service code REV-118 க்கு FMB sketch உம் attach பண்ணணுமா?
+TU09	service code REV-118 க்கு TSLR details கேக்குறாங்க. அது taluk office ல கிடைக்குமா?
+TU10	district மாறிட்டதால UMIS ல address மாத்தணும். service code REV-107 certificate ஐ proof ஆ குடுக்கலாமா?
+TU11	service code REV-107 certificate வந்துருச்சு, application number TN-88250-97009. digilocker ல சேக்க என்ன பண்ணணும்?
+TU12	தமிழ் புதல்வன் scheme க்கு apply பண்ண service code REV-107 certificate வேணுமா?
+TU13	நான் வேற ஊருக்கு shift ஆயிட்டேன். LLR க்கு address proof ஆ service code REV-107 certificate குடுக்கலாமா?
+TU14	புது ஊர்ல CMCHIS card எடுக்கணும். அதுக்கு service code REV-107 certificate வேணுமா?
+TU15	அப்பாவோட CMCHIS card தொலைஞ்சு போச்சு. digilocker ல அது இருக்குமா?
+TU16	தம்பிக்கு தமிழ் புதல்வன் பணம் வருது. அவனுக்கு CMCHIS card தனியா எடுக்கணுமா?
+TU17	அம்மாவுக்கு CMCHIS card, அப்பா நிலத்துக்கு FMB copy வேணும். ரெண்டும் e-sevai centre லயே கிடைக்குமா?
+TU18	இன்னைக்கு ரெண்டு வேலை, அம்மா பேர CMCHIS card ல சேக்கணும், தம்பிக்கு LLR. ரெண்டுக்கும் எங்க போகணும்?
+TU19	நிலம் விக்கப்போறோம். FMB sketch உம் அடங்கல் உம் எங்க வாங்கணும்?
+TU20	எங்க வீட்டு நிலம் town ல இருக்கு. FMB வேணுமா, TSLR வேணுமா?
+TU21	டேய், நிலம் வாங்குறதுக்கு முன்னாடி FMB ல அளவு பாரு, tnreginet ல guideline value உம் check பண்ணு.
+TU22	கிராமத்து நிலத்துக்கு அடங்கல், town வீட்டுக்கு TSLR. ரெண்டும் online ல கிடைக்குமா?
+TU23	crop loan க்கு அடங்கல் கேக்குறாங்க, நிலத்த அடமானம் வைக்க guideline value உம் கேக்குறாங்க. என்ன பண்றது?
+TU24	அப்பாவுக்கு அடங்கல் copy, எனக்கு LLR test date. ரெண்டும் online ல பண்ணலாமா?
+TU25	town ல plot வாங்கப்போறேன். TSLR ல owner பேரு, guideline value எங்க பாக்குறது?
+TU26	தமிழ் புதல்வன் பணம் வரணும்னா UMIS ல profile complete ஆ இருக்கணுமாம். அத எப்படி check பண்றது?
+TU27	UMIS ல mark sheet upload பண்ண சொல்றாங்க. digilocker ல இருந்து நேரா எடுக்கலாமா?
+TU28	college ல UMIS number கேக்குறாங்க, RTO ல LLR க்கு ID proof கேக்குறாங்க. எதை எங்க குடுக்கணும்?
+TU29	என் UMIS number தப்பா இருக்குறதால தமிழ் புதல்வன் பணம் நின்னு போச்சு. யார்கிட்ட சொல்லணும்?
+TU30	தமிழ் புதல்வன் பணத்துல driving class fee கட்டி LLR எடுக்கலாம்னு இருக்கேன். LLR க்கு online ல எப்படி apply பண்றது?
