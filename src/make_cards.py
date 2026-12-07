@@ -5,6 +5,7 @@ How it works (simple version):
      plus 30 hand-written test_unseen cards.
   2. Each template is filled with a topic (the service) and portal words from the glossary. The generator
      always picks the LEAST-USED allowed word, so all glossary words get enough uses in training.
+     Then refit() re-picks the extra words so they FIT the topic/situation (word_fit, fit_words; D-039).
   3. Words are filtered by their glossary role: test_unseen words only on test_unseen cards, dev_unseen
      words only on dev cards. A topic's code is shown only if the code is allowed in that pool.
   4. Each card is used by 2 speakers of the same split. Core speakers (the first 48) get cards first, so
@@ -184,6 +185,53 @@ def make(spec, gloss, rng):
                           intent="unseen", topic=c["words"][0], words=" | ".join(c["words"]),
                           must_say=" | ".join(must), situation=c["situation"]))
     return cards
+
+
+def refit(cards, spec, gloss, rng):
+    """Re-pick each card's extra words so they fit the topic and situation (D-039).
+
+    make() is left exactly as it was, so card IDs, topics, numbers and the speaker assignment stay the same;
+    only the extra "Words to use" change. Rules: `word_fit` (a word only on matching topics) and a template's
+    optional `fit_words` (narrower lists for its situation). Least-used allowed word first, as in make().
+    """
+    role = lambda w: gloss[w]["role"] if w in gloss else "seen"  # noqa: E731
+    groups, fit = spec["word_groups"], spec.get("word_fit", {})
+    topics = {}
+    for t in spec["topics"]:
+        d = t["domain"] if isinstance(t["domain"], list) else [t["domain"]]
+        topics[t["word"]] = dict(domains=set(d), tags=set(t.get("tags", [])))
+    tmpl = {t["id"]: t for t in spec["templates"]}
+
+    def fits(w, topic):
+        r = fit.get(w)
+        if not r:
+            return True
+        tp = topics[topic]
+        return bool(set(r.get("domains", [])) & tp["domains"] or set(r.get("tags", [])) & tp["tags"]
+                    or topic in r.get("topics", []))
+
+    use = defaultdict(Counter)
+    for w, r in gloss.items():
+        if r["role"] == "dev_unseen":
+            use["dev"][w] -= 8
+    changed = 0
+    for c in cards:
+        if c["pool"] == "test_unseen":
+            continue
+        t = tmpl[c["template"]]
+        old = [w.strip() for w in c["words"].split("|")]
+        n_extra = len(t["words"])
+        words = old[:len(old) - n_extra]          # topic (+ its code) stay
+        for g in t.get("fit_words", t["words"]):
+            pool_words = g if isinstance(g, list) else groups[g]
+            opts = [w for w in pool_words if role(w) in ALLOWED[c["pool"]] and w not in words and fits(w, c["topic"])]
+            assert opts, f"{c['card_id']}: no word fits from {g}"
+            w = min(opts, key=lambda x: (use[c["pool"]][x], rng.random()))
+            use[c["pool"]][w] += 1
+            words.append(w)
+        changed += words != old
+        c["words"] = " | ".join(words)
+    return changed
 
 
 def assign(cards, speakers, rng):
@@ -371,6 +419,8 @@ def main():
     rng = random.Random(SEED)
     cards = make(spec, gloss, rng)
     rows = assign(cards, speakers, rng)
+    n_changed = refit(cards, spec, gloss, random.Random(SEED + 1))   # after assign: draw + assignment unchanged
+    print(f"refit: extra words changed on {n_changed} of {len(cards)} cards")
 
     cols = ["card_id", "pool", "template", "type", "intent", "topic", "words", "must_say", "situation"]
     with open(OUT / "cards.tsv", "w", encoding="utf-8", newline="") as f:

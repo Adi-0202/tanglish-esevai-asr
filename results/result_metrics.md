@@ -41,6 +41,7 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 
 | ID | Date | Experiment | Data | Key number | Tag |
 |---|---|---|---|---|---|
+| R-008 | 2026-12-07 | P11 training speed test, packed vs single clips (Kaggle T4) | SPRING train_10h, 60 steps each | packed 129.5 vs single 49.6 h audio per GPU hour | CHECK |
 | R-007 | 2026-12-07 | **P10 zero-shot baselines on SPRING test** (Small / Medium / Turbo, Kaggle T4) | SPRING test_heldout, test_300 | WER 101.3 (Small, full test); 95.0 Medium, 101.2 Turbo on test_300 | REPORTABLE |
 | R-005 | 2026-12-06 | P10 zero-shot Whisper Small / Medium / Turbo (Kaggle T4) | SPRING dev_heldout, dev_300 | WER 109.6 / 102.6 / 110.0 on dev_300 | DEV |
 | R-004 | 2026-12-06 | Zero-shot Whisper-Small, first 40 dev clips (Mac) | SPRING dev_300 (first 40) | WER 109.5 % | CHECK |
@@ -50,6 +51,24 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 | R-000 | 2026-12-02 | SPRING cleaning and splits (P8) | SPRING-INX Tamil R1 | 222.1 h kept of 225.7 h | DATA |
 
 ---
+
+## R-008 · P11 training speed test: packed vs single clips · CHECK
+- **Date:** 2026-12-07 · **Where:** Kaggle Tesla T4, code `3a07ad6` · **Script:** `src/train_stage1.py --speedtest 60`
+- **Setup:** Whisper-Small + LoRA r=32 (7.08 M trainable params, 2.8 %), fp16, batch 8 x 2 accumulation (effective 16; batch 16 x 1 ran out of memory on the 15 GB T4). First 5 steps not timed.
+- **Data:** SPRING `train_10h` (packed: 1,763 samples of <= 30 s; single: 4,656 clips). Dev/test not used.
+
+| Mode | s / step | Audio hours per GPU hour | Data waiting | 1 epoch of 10 h | 25 h | 50 h | 100 h | 208 h (full) |
+|---|---|---|---|---|---|---|---|---|
+| **Packed** | 2.61 | **129.5** | 0 % | 5 min | 12 min | 23 min | 46 min | **96 min** |
+| Single clips | 2.48 | 49.6 | 0 % | 12 min | 30 min | 60 min | 121 min | 252 min |
+
+Training loss after 60 steps: packed 0.60, single 0.63 (both falling; not a quality measure).
+
+**What it means:** packing makes training **2.6x faster** at the same cost per step, because single clips (~8 s) waste most of
+Whisper's fixed 30 s input on padding. With packing, **all 208 h of SPRING x 3 epochs takes ~4.8 GPU hours** (plus ~30–40 min
+of dev checks), which fits in one Kaggle session and in the weekly quota. So D-024's target (train on all of SPRING) is affordable.
+Loading audio is not a bottleneck (0 % waiting). Whether packing changes *accuracy* is not shown here.
+- **Files:** `Kaggle_results/p11_speedtest/` (not in git): `speedtest_*/speedtest_*.json`, `history.jsonl`.
 
 ## R-007 · P10 zero-shot baselines on SPRING test (Small, Medium, Large-v3-Turbo) · REPORTABLE
 - **Date:** 2026-12-07 · **Where:** Kaggle Tesla T4, code commit `177296a` (`RUN_DEV=False`, `RUN_TEST=True`) · logged in `logs/test_access_log.md` before running.

@@ -141,6 +141,48 @@ word_groups:
   health: [insurance card, PMJAY, aadhaar, income certificate]
   reg: [registration ID, renewal, acknowledgement, mark sheet]
 
+# ---------------------------------------------------------------- word fit (D-039, 2026-12-07)
+# After the cards are drawn, src/make_cards.py RE-PICKS the extra words ("refit") so each word fits the topic.
+# A word listed here may go only on topics with one of these domains / tags, or on the topics named.
+# Words not listed fit every topic. A template may set `fit_words` (group names or inline lists) to
+# narrow the words to its situation (e.g. DV10 lost phone -> OTP / mobile number words). Card IDs, topics, numbers and the speaker assignment do not change.
+word_fit:
+  RTO: {domains: [transport]}
+  vehicle search: {domains: [transport]}
+  sub registrar office: {domains: [land], topics: [marriage registration, document registration]}
+  ration shop: {domains: [ration]}
+  smart card: {domains: [ration]}
+  VAO: {domains: [cert, land, pension]}
+  RI: {domains: [cert, land, pension]}
+  தாசில்தார்: {domains: [cert, land, pension]}
+  taluk office: {domains: [cert, land, pension]}
+  collector office: {domains: [cert, land, pension, complaint]}
+  e-district: {domains: [cert, pension]}
+  service number: {topics: [EB bill]}
+  TNEB: {topics: [EB bill]}
+  TNPDCL: {topics: [EB bill]}
+  TANGEDCO: {topics: [EB bill]}
+  மின்னகம்: {topics: [EB bill]}
+  EB bill: {topics: [EB bill]}
+  meter reading: {topics: [EB bill, water tax, metro water]}
+  renewal: {domains: [transport, reg, tax]}
+  objection: {domains: [land, reg]}
+  FIR: {domains: [complaint]}
+  CSR: {domains: [complaint]}
+  mark sheet: {domains: [edu, cert, reg]}
+  rental agreement: {domains: [cert, ration, id, utility]}
+  registration ID: {domains: [reg, edu]}
+  hostel: {domains: [edu]}
+  college: {tags: [college]}
+  first graduate: {tags: [college]}
+  TC: {tags: [school]}
+  காலை உணவு திட்டம்: {tags: [school]}
+  SSP: {domains: [edu]}
+  scholarship: {domains: [edu]}
+  bonafide certificate: {domains: [edu]}
+  EMIS: {domains: [edu]}
+  பெண்கல்வி: {domains: [edu]}
+
 # ---------------------------------------------------------------- templates
 # type keyword: Words to use = topic + one word from each group in `words` (+ the topic's code if with_code).
 # type detail:  Must say = the values in `must`; Words to use = topic + one word per group.
@@ -199,7 +241,7 @@ templates:
      situation: "{T} க்கு survey number {SURVEY} போட்டா details வரல. என்ன பண்ணலாம்னு VAO கிட்ட கேளுங்க."}
   - {id: TR25, pool: train, type: detail, intent: download, domains: [cert, land, edu], words: [download], must: ["{APP_ID}"],
      situation: "{T} download பண்ண application number {APP_ID} போட்டா invalid னு வருது. என்ன பண்ணணும்?"}
-  - {id: TR26, pool: train, type: detail, intent: which_office, domains: [cert, reg, ration], words: [place], must: ["token {TOKEN}", "{CODE}"],
+  - {id: TR26, fit_words: [[e-sevai centre, CSC, operator, queue]], pool: train, type: detail, intent: which_office, domains: [cert, reg, ration], words: [place], must: ["token {TOKEN}", "{CODE}"],
      situation: "e-sevai centre ல token {TOKEN} வாங்கிருக்கீங்க. {T} க்கு எவ்வளவு நேரம் ஆகும்னு கேளுங்க."}
   - {id: TR27, pool: train, type: detail, intent: correction, domains: [id, cert, edu], words: [correction], must: ["{YEAR}"],
      situation: "உங்க {T} ல பிறந்த year {YEAR} க்கு பதிலா வேற year வந்துருக்கு. மாத்த கேளுங்க."}
@@ -207,7 +249,7 @@ templates:
      situation: "{T} க்கு RTO போகணுமா, online லயே முடியுமானு கேளுங்க. fee எவ்வளவுனு உம் கேளுங்க."}
   - {id: TR29, pool: train, type: detail, intent: complaint, domains: [complaint], words: [complaint], must: ["{REF}"],
      situation: "{T} online ல பண்ணீங்க, reference number {REF} வந்துச்சு. அடுத்து என்ன நடக்கும்னு கேளுங்க."}
-  - {id: TR30, pool: train, type: detail, intent: link_aadhaar, domains: [edu, pension], topics: [புதுமை பெண், old age pension, widow pension, deserted woman pension, unmarried women pension, disability pension, மகளிர் உரிமைத் தொகை], words: [bank, edu], must: ["{SMALL} ரூபா"],
+  - {id: TR30, fit_words: [bank, bank], pool: train, type: detail, intent: link_aadhaar, domains: [edu, pension], topics: [புதுமை பெண், old age pension, widow pension, deserted woman pension, unmarried women pension, disability pension, மகளிர் உரிமைத் தொகை], words: [bank, edu], must: ["{SMALL} ரூபா"],
      situation: "{T} பணம் மாசம் {SMALL} ரூபா வரணும், இந்த மாசம் வரல. ஏன்னு கேளுங்க."}
   - {id: TR31, pool: train, type: detail, intent: complaint, domains: [pension], words: [place], must: ["{CODE}", "{MONTHS} மாசம்"],
      situation: "உங்க பாட்டிக்கு {T} {MONTHS} மாசமா வரல. என்ன பண்ணணும்னு taluk office ல கேளுங்க."}
@@ -223,7 +265,7 @@ templates:
      situation: "உங்க தாத்தாவுக்கு hospital ல free treatment கிடைக்க {T} உம் வேற என்ன வேணும்னு கேளுங்க."}
   - {id: TR38, pool: train, type: keyword, intent: check_status, domains: [land], words: [land, login],
      situation: "உங்க பாட்டி பேர்ல இருக்குற நிலத்துக்கு {T} online ல எப்படி பாக்குறதுனு கேளுங்க."}
-  - {id: TR36, pool: train, type: detail, intent: upload_docs, domains: [cert, edu, transport], words: [upload], must: ["{KB} KB"],
+  - {id: TR36, fit_words: [[upload, scan, PDF, JPEG, file size, photo, signature]], pool: train, type: detail, intent: upload_docs, domains: [cert, edu, transport], words: [upload], must: ["{KB} KB"],
      situation: "{T} க்கு photo upload பண்ணா file size {KB} KB க்கு கம்மியா இருக்கணும்னு வருது. எப்படி குறைக்கிறதுனு கேளுங்க."}
 
   # ======================= DEV (10) =======================
@@ -245,7 +287,7 @@ templates:
      situation: "உங்க friend க்கு phone ல portal use பண்ண தெரியல. {T} status எப்படி பாக்குறதுனு சொல்லிக்குடுங்க."}
   - {id: DV09, pool: dev, type: detail, intent: which_office, domains: [cert, land, reg], words: [place], must: ["{CODE}", "token {TOKEN}"],
      situation: "{T} application நீங்களே பண்ணணுமா, operator பண்ணுவாங்களானு கேளுங்க."}
-  - {id: DV10, pool: dev, type: keyword, intent: link_aadhaar, domains: [id, edu, utility, reg], need_tag: account, words: [otp, correction],
+  - {id: DV10, fit_words: [[OTP, mobile number, SMS, aadhaar number, helpline], [login, password, forgot password, profile update, ID proof, aadhaar]], pool: dev, type: keyword, intent: link_aadhaar, domains: [id, edu, utility, reg], need_tag: account, words: [otp, correction],
      situation: "phone தொலைஞ்சு போச்சு, புது number வாங்கிட்டீங்க. {T} account ல number மாத்தணும். எப்படினு கேளுங்க."}
 
   # ======================= TEST MAIN (14) =======================
@@ -253,7 +295,7 @@ templates:
      situation: "உங்க பாட்டிக்கு படிக்க தெரியாது. அவங்களுக்கு பதிலா நீங்க {T} க்கு apply பண்றீங்க. என்ன வேணும்னு phone ல கேளுங்க."}
   - {id: TS02, pool: test_main, type: keyword, intent: how_many_days, domains: [cert, ration, transport], words: [place, status],
      situation: "e-sevai centre மூடுற time ஆச்சு. {T} வேலை இன்னைக்கே முடியுமானு operator கிட்ட கேளுங்க."}
-  - {id: TS03, pool: test_main, type: keyword, intent: correction, domains: [cert, id], words: [upload, correction],
+  - {id: TS03, fit_words: [[photo, scan, upload, JPEG, xerox, self attested], correction], pool: test_main, type: keyword, intent: correction, domains: [cert, id], words: [upload, correction],
      situation: "{T} ல photo தெளிவா இல்ல. இது செல்லுமானு office ல கேளுங்க."}
   - {id: TS04, pool: test_main, type: keyword, intent: which_office, domains: [land, cert, utility], words: [place, login],
      situation: "உங்க ஊர்ல net கிடைக்காது. {T} க்கு town க்கு வந்து தான் பண்ணணுமானு கேளுங்க."}
@@ -271,7 +313,7 @@ templates:
      situation: "நீங்க வெளியூர்ல இருக்கீங்க. {T} க்கு நேர்ல வராம online லயே முடிக்க முடியுமானு கேளுங்க."}
   - {id: TS11, pool: test_main, type: detail, intent: otp_problem, domains: [id, ration, edu, cert], words: [otp], must: ["{MOB4}"],
      situation: "உங்க {T} ல இருக்குறது {MOB4} ல முடியுற பழைய number. OTP அதுக்கு தான் போகுது. என்ன பண்ணலாம்?"}
-  - {id: TS12, pool: test_main, type: keyword, intent: correction, domains: [cert], words: [upload, status],
+  - {id: TS12, fit_words: [[signature, self attested, xerox, upload, scan], status], pool: test_main, type: keyword, intent: correction, domains: [cert], words: [upload, status],
      situation: "{T} ல officer sign இல்லனு bank ல வாங்க மாட்டேங்குறாங்க. என்ன பண்ணலாம்னு கேளுங்க."}
   - {id: TS13, pool: test_main, type: detail, intent: check_status, domains: [cert, pension, land], words: [status], must: ["{CODE}", "{MONTHS} மாசம்"],
      situation: "{T} க்கு {MONTHS} மாசம் முன்னாடி apply பண்ணீங்க, இன்னும் verification ல இருக்கு. friend கிட்ட புலம்புங்க."}

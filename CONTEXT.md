@@ -186,6 +186,8 @@ Scope cuts for 1 month: no DoRA, 1 seed (3 seeds only for model C if time), no L
 
 ## 13. Session log (newest first)
 
+- **2026-12-07 (card word fit):** owner recording SPK_011 found card words that don't fit the situation. `make_cards.py` now re-picks only the extra words (`refit`, `word_fit` rules + per-template `fit_words`, D-039); card IDs, situations, numbers and assignment unchanged, all checks pass; recorder data rebuilt (needs commit + push so Render redeploys). Example sentences for SPK_011: `data/cards/examples/SPK_011_examples.md`. Safety-check training (10 h packed vs single) running on Kaggle.
+
 - **2026-12-07 (P11 build):** literature check on weighted-loss novelty (`docs/literature_check_novelty.md`, D-037: plain LoRA, idea parked). Stage 1 trainer with packing, HF-checkpoint resume, time limit, speed test (D-038); notebook `p11_stage1_training.ipynb`. Mac tests passed.
 
 - **2026-12-07 (P10 test):** Kaggle test run (commit 177296a) unzipped to `Kaggle_results/p10_test/`, re-scored locally (identical WER), test_300 IDs match. R-007 recorded with bootstrap + Holm. P10 complete.
