@@ -164,6 +164,7 @@ Legend: [ ] not started, [~] in progress, [x] done
 3. ✅ P9 tools + A1 SPRING stats (2026-12-06). **P10 notebook ready:** `notebooks/p10_zero_shot_baselines.ipynb` (clones the public GitHub repo; tested locally on 4 dev clips). Owner: commit + push, upload notebook to Kaggle (GPU, Internet on, add SPRING dataset), run with `RUN_TEST = False` (dev), send `p10_results.zip`. Then log test runs in `logs/test_access_log.md` and run with `RUN_TEST = True`. Record every number in `results/result_metrics.md` (CLAUDE.md rule 9).
    - **2026-12-06 dev run done** (R-005, D-036 WER_no_loop diagnostic). Test runs logged in `logs/test_access_log.md`. Next: owner commits + pushes, on Kaggle sets `RUN_DEV = False`, `RUN_TEST = True`, runs (≈1.5–2 h), puts zip in `Kaggle_results/` → record as REPORTABLE, then P11 (Stage 1 training notebook).
    - **2026-12-07 P10 test done** (R-007 REPORTABLE). **Next: P11 Stage 1 training notebook** (Whisper-Small + LoRA on SPRING train, Kaggle, checkpoint + resume; speed test on train_10h first per D-024).
+4a. **Now (D-043):** commit + push. Account 1: data curve, Small LoRA, `TRAIN_SET` 10h (`RUN_TAG="3ep"`), 25h, 50h, 100h: `MODE="train"` then `"evaluate"` each. Accounts 2-3: `MODE="speedtest"` for (medium, lora), (turbo, lora), (small, full), then train on train_full, then evaluate. Send each zip renamed.
 4. ✅ **P11 done (R-011).** Was: on Kaggle set `MODE="train"`, `TRAIN_SET="train_full.tsv"`, `PACK=False`, `EPOCHS=3` (D-041, ~10.8 h; if PAUSED, re-run cell 4 to resume), send `p11_results.zip`; then `MODE="evaluate"` (beam-5 on dev_heldout) -> model B. Earlier: owner commits + pushes; on Kaggle: add secret `HF_TOKEN` (HF write token), attach SPRING datasets, GPU T4, Internet on; run notebook with `MODE = "speedtest"` (~15 min), send `p11_results.zip`. Then choose train size + packing, run `MODE = "train"` (re-run to resume), then `MODE = "evaluate"` (dev only).
 
 ## 12. Open questions for the owner
@@ -185,6 +186,8 @@ Legend: [ ] not started, [~] in progress, [x] done
 Scope cuts for 1 month: no DoRA, 1 seed (3 seeds only for model C if time), no LLM corrector; Path 1 only as a cheap inference-time glossary prompt if time is left.
 
 ## 13. Session log (newest first)
+
+- **2026-12-08 (comparison setup):** D-043 study planned (models/methods on 208 h + Small data-size curve). `train_stage1.py` got `--model` / `--method lora|full`, a guard against resuming a different model/method, and `export_merged.py` handles any base or a full fine-tune. Notebook cell 2: `MODEL`, `METHOD`, `RUN_TAG`; OOM fallback in train. Mac tests passed for Small full fine-tune (train, resume, export), Small LoRA unchanged, guard works; Medium/Turbo not tested locally (download too slow) -> Kaggle speed test is their first test.
 
 - **2026-12-08 (P11 evaluate):** model B on dev_heldout, beam-5 (R-011): WER 111.92 -> **35.79**, CER 86.74 -> 15.56 (p < 0.0001); English words 0.5 -> 82 % right, loops 16 -> 0.6 %. P11 done. Next: P13 Stage 2 (own e-Sevai recordings) once enough clips are recorded.
 

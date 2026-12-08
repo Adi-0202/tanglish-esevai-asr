@@ -1,4 +1,7 @@
-"""P11 Stage 1: fine-tune Whisper-Small with LoRA on SPRING-INX (works on Kaggle GPU and on the Mac for tiny tests).
+"""P11 Stage 1: fine-tune Whisper on SPRING-INX (works on Kaggle GPU and on the Mac for tiny tests).
+
+--model: openai/whisper-small (default, model B), openai/whisper-medium, openai/whisper-large-v3-turbo (D-043).
+--method: lora (default: adapter only) or full (all weights trained; checkpoints are whole models).
 
 What it does
 - Training data = a SPRING manifest (train_10h / train_25h / ... / train_full). Text = the cleaned `text` column.
@@ -39,7 +42,7 @@ from transformers import WhisperForConditionalGeneration, WhisperProcessor, get_
 from spring_dataset import SR, load_clip, load_manifest
 from text_norm import normalize
 
-BASE = "openai/whisper-small"
+BASE = "openai/whisper-small"          # default --model
 LANG, TASK = "ta", "transcribe"
 MAX_SEC, MAX_LABEL_TOK, GAP_SEC = 30.0, 430, 0.3
 PREFIX_TOK = 5          # n_tokens in the manifest counts <sot><ta><transcribe><notimestamps> ... <eot>
@@ -171,6 +174,8 @@ def main():
     ap.add_argument("--audio-dir", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--pack", action="store_true")
+    ap.add_argument("--model", default=BASE, help="HF id: openai/whisper-small | -medium | -large-v3-turbo")
+    ap.add_argument("--method", choices=["lora", "full"], default="lora", help="lora = adapter only; full = all weights")
     ap.add_argument("--epochs", type=float, default=3)
     ap.add_argument("--max-steps", type=int, default=0, help="stop after this many optimizer steps (0 = epochs)")
     ap.add_argument("--batch", type=int, default=16)
@@ -198,7 +203,7 @@ def main():
     random.seed(a.seed); np.random.seed(a.seed); torch.manual_seed(a.seed)
 
     dev = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
-    proc = WhisperProcessor.from_pretrained(BASE)
+    proc = WhisperProcessor.from_pretrained(a.model)
     proc.tokenizer.set_prefix_tokens(language=LANG, task=TASK, predict_timestamps=False)
 
     items = make_items(load_manifest(a.train), a.pack)
@@ -211,22 +216,33 @@ def main():
     total = a.max_steps or math.ceil(a.epochs * steps_per_epoch)
     if a.speedtest:
         total = a.speedtest
-    print(f"device {dev} | train {a.train}: {hours:.1f} h, {len(items)} samples ({'packed' if a.pack else 'single clips'}), "
+    print(f"model {a.model} ({a.method}) | device {dev} | train {a.train}: {hours:.1f} h, {len(items)} samples ({'packed' if a.pack else 'single clips'}), "
           f"{steps_per_epoch} steps/epoch, {total} steps total | dev {len(dev_rows)} utts")
 
-    model = WhisperForConditionalGeneration.from_pretrained(BASE)
+    resume = None if a.speedtest else find_resume(out, a.resume_from, a.hf_repo)
+    if resume:      # never continue a checkpoint with a different model or method
+        old = json.loads((Path(resume) / "state.json").read_text()).get("args", {})
+        for k, default in (("model", BASE), ("method", "lora")):
+            if old.get(k, default) != getattr(a, k):
+                raise SystemExit(f"checkpoint in {resume} was trained with {k}={old.get(k, default)}, "
+                                 f"not {getattr(a, k)}: use another --out / HF repo")
+    # full fine-tune resumes from the saved whole model; LoRA always starts from the original base weights
+    model = WhisperForConditionalGeneration.from_pretrained(resume if (resume and a.method == "full") else a.model)
     model.config.use_cache = False
     model.generation_config.forced_decoder_ids = None
     if a.grad_ckpt:
         model.gradient_checkpointing_enable()
         model.enable_input_require_grads()
-    resume = None if a.speedtest else find_resume(out, a.resume_from, a.hf_repo)
-    if resume:
-        model = PeftModel.from_pretrained(model, resume, is_trainable=True)
+    if a.method == "full":
+        n_all = sum(p.numel() for p in model.parameters())
+        print(f"full fine-tune: trainable params {n_all:,} (100 %)")
     else:
-        model = get_peft_model(model, LoraConfig(r=a.rank, lora_alpha=a.alpha, lora_dropout=0.05, bias="none",
-                                                 target_modules=["q_proj", "k_proj", "v_proj", "out_proj"]))
-    model.print_trainable_parameters()
+        if resume:
+            model = PeftModel.from_pretrained(model, resume, is_trainable=True)
+        else:
+            model = get_peft_model(model, LoraConfig(r=a.rank, lora_alpha=a.alpha, lora_dropout=0.05, bias="none",
+                                                     target_modules=["q_proj", "k_proj", "v_proj", "out_proj"]))
+        model.print_trainable_parameters()
     model.to(dev).train()
 
     opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=a.lr, weight_decay=0.01)
