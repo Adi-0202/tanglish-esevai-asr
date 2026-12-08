@@ -138,7 +138,7 @@ Legend: [ ] not started, [~] in progress, [x] done
 - [x] **P8 SPRING-INX prep** (Step 7): cut clips from `segments`, 16 kHz mono; light cleaning; subset 10 h first; held-out test list; boundary check; ending list
 - [x] **P9 Tools** (Step 10): `src/score.py` + `asr_metrics.py` (WER/CER strict+relaxed, civic, acronym, number, switch, ending, hallucination), `bootstrap.py`, `tanglish_tags.py`, `transcribe.py`; tests `src/test_p9.py` pass (D-034, D-035). A1 SPRING corpus stats done (`results/spring_corpus_stats.md`)
 - [x] **P10 Zero-shot baselines** (Step 8): ✅ 2026-12-07. Dev R-005, **test R-007 (REPORTABLE)**: Small on test_heldout WER 101.32 / CER 73.04; test_300 Medium 94.96 / 61.34, Turbo 101.15 / 70.37 (only Medium's CER gain is significant)
-- [~] **P11 Stage 1 training** (Step 9): `src/train_stage1.py` + `src/export_merged.py` + `notebooks/p11_stage1_training.ipynb` ready, tested on Mac (train, resume, export, transcribe). Waiting: owner runs `MODE="speedtest"` on Kaggle (D-038)
+- [x] **P11 Stage 1 training** (Step 9, done 2026-12-08): train_full, single clips, 3 epochs (D-040/041); model B dev_heldout WER **35.79** vs 111.92 zero-shot (R-010, R-011). Adapter in HF `Adi-0202/tanglish-s1-train-full-single`
 
 **After collection**
 - [ ] **P12 Baselines on custom dev/test** (Step 13)
@@ -164,7 +164,7 @@ Legend: [ ] not started, [~] in progress, [x] done
 3. ✅ P9 tools + A1 SPRING stats (2026-12-06). **P10 notebook ready:** `notebooks/p10_zero_shot_baselines.ipynb` (clones the public GitHub repo; tested locally on 4 dev clips). Owner: commit + push, upload notebook to Kaggle (GPU, Internet on, add SPRING dataset), run with `RUN_TEST = False` (dev), send `p10_results.zip`. Then log test runs in `logs/test_access_log.md` and run with `RUN_TEST = True`. Record every number in `results/result_metrics.md` (CLAUDE.md rule 9).
    - **2026-12-06 dev run done** (R-005, D-036 WER_no_loop diagnostic). Test runs logged in `logs/test_access_log.md`. Next: owner commits + pushes, on Kaggle sets `RUN_DEV = False`, `RUN_TEST = True`, runs (≈1.5–2 h), puts zip in `Kaggle_results/` → record as REPORTABLE, then P11 (Stage 1 training notebook).
    - **2026-12-07 P10 test done** (R-007 REPORTABLE). **Next: P11 Stage 1 training notebook** (Whisper-Small + LoRA on SPRING train, Kaggle, checkpoint + resume; speed test on train_10h first per D-024).
-4. **P11 now (D-040):** on Kaggle set `MODE="train"`, `TRAIN_SET="train_full.tsv"`, `PACK=False`, `EPOCHS=3` (D-041, ~10.8 h; if PAUSED, re-run cell 4 to resume), send `p11_results.zip`; then `MODE="evaluate"` (beam-5 on dev_heldout) -> model B. Earlier: owner commits + pushes; on Kaggle: add secret `HF_TOKEN` (HF write token), attach SPRING datasets, GPU T4, Internet on; run notebook with `MODE = "speedtest"` (~15 min), send `p11_results.zip`. Then choose train size + packing, run `MODE = "train"` (re-run to resume), then `MODE = "evaluate"` (dev only).
+4. ✅ **P11 done (R-011).** Was: on Kaggle set `MODE="train"`, `TRAIN_SET="train_full.tsv"`, `PACK=False`, `EPOCHS=3` (D-041, ~10.8 h; if PAUSED, re-run cell 4 to resume), send `p11_results.zip`; then `MODE="evaluate"` (beam-5 on dev_heldout) -> model B. Earlier: owner commits + pushes; on Kaggle: add secret `HF_TOKEN` (HF write token), attach SPRING datasets, GPU T4, Internet on; run notebook with `MODE = "speedtest"` (~15 min), send `p11_results.zip`. Then choose train size + packing, run `MODE = "train"` (re-run to resume), then `MODE = "evaluate"` (dev only).
 
 ## 12. Open questions for the owner
 - **Parked (do last, only if time):** Stage 2 ablation with weighted loss on English / switch points / Tamil endings (D-037, `docs/literature_check_novelty.md`). Cite as extension of arXiv 2510.18724 + 2606.06985.
@@ -185,6 +185,10 @@ Legend: [ ] not started, [~] in progress, [x] done
 Scope cuts for 1 month: no DoRA, 1 seed (3 seeds only for model C if time), no LLM corrector; Path 1 only as a cheap inference-time glossary prompt if time is left.
 
 ## 13. Session log (newest first)
+
+- **2026-12-08 (P11 evaluate):** model B on dev_heldout, beam-5 (R-011): WER 111.92 -> **35.79**, CER 86.74 -> 15.56 (p < 0.0001); English words 0.5 -> 82 % right, loops 16 -> 0.6 %. P11 done. Next: P13 Stage 2 (own e-Sevai recordings) once enough clips are recorded.
+
+- **2026-12-08 (P11 full train):** train_full, single, 3 epochs, 10.5 h, DONE (R-010): greedy dev_300 WER 49.84 -> **37.86**, flat over the last two checks (no more training needed). Next: `MODE="evaluate"` -> model B on dev_heldout (beam-5).
 
 - **2026-12-07 (card examples):** every card now has an example sentence in the recorder ("Need an idea?", hidden while recording; D-042, leakage risk noted). `src/make_examples.py` + `data/cards/examples.yaml` -> `data/cards/examples.tsv`; recorder tested locally (desktop + mobile). Needs commit + push for Render.
 

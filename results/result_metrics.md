@@ -41,6 +41,8 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 
 | ID | Date | Experiment | Data | Key number | Tag |
 |---|---|---|---|---|---|
+| R-011 | 2026-12-08 | **Model B (Stage 1 LoRA) vs zero-shot Small**, beam-5 (Kaggle T4) | SPRING dev_heldout (2,029 utts) | WER 111.92 -> **35.79**, CER 86.74 -> **15.56**, both p < 0.0001 | DEV |
+| R-010 | 2026-12-08 | P11 full Stage 1 training, train_full single clips, 3 epochs (Kaggle T4, 10.5 h) | train SPRING train_full; dev_300 greedy | best dev WER **37.86** (CER 16.14), flat over the last 2 checks | DEV |
 | R-009 | 2026-12-07 | P11 safety check: 10 h LoRA training, packed vs single, 5 epochs (Kaggle T4) | train SPRING train_10h; dev_300 greedy | best dev WER 52.04 packed vs **50.20 single** (zero-shot ~110) | DEV |
 | R-008 | 2026-12-07 | P11 training speed test, packed vs single clips (Kaggle T4) | SPRING train_10h, 60 steps each | packed 129.5 vs single 49.6 h audio per GPU hour | CHECK |
 | R-007 | 2026-12-07 | **P10 zero-shot baselines on SPRING test** (Small / Medium / Turbo, Kaggle T4) | SPRING test_heldout, test_300 | WER 101.3 (Small, full test); 95.0 Medium, 101.2 Turbo on test_300 | REPORTABLE |
@@ -52,6 +54,60 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 | R-000 | 2026-12-02 | SPRING cleaning and splits (P8) | SPRING-INX Tamil R1 | 222.1 h kept of 225.7 h | DATA |
 
 ---
+
+## R-011 · Model B (Stage 1 LoRA on SPRING) vs zero-shot Whisper-Small on SPRING dev_heldout · DEV
+- **Date:** 2026-12-08 · **Where:** Kaggle Tesla T4, code `ef60f52` (`MODE="evaluate"`; zip named `p11_results_test.zip` but it scored **dev_heldout only**, test not touched)
+- **Model B:** best adapter of R-010 (step 17,976) merged into Whisper-Small (`src/export_merged.py`). **Decoding:** frozen D-035 (`ta`, transcribe, beam 5, max 225 tokens), same as baseline A (R-005).
+- **Data:** all of SPRING `dev_heldout` (2,029 utts, 26,769 words, 15 recording groups).
+
+| Metric | A: Whisper-Small zero-shot | **B: Stage 1 LoRA** |
+|---|---|---|
+| WER | 111.92 | **35.79** |
+| CER | 86.74 | **15.56** |
+| WER relaxed / CER relaxed | 111.92 / 86.74 | 35.77 / 15.51 |
+| sub / del / ins % | 64.50 / 21.37 / 26.06 | 25.78 / 4.54 / 5.47 |
+| English word accuracy | 0.46 | **81.87** |
+| Acronym accuracy (Latin / any script) | 1.39 / 1.39 | 54.17 / 58.33 |
+| Switch-word error / non-switch error | 93.35 / 80.55 | **28.21** / 31.82 |
+| Ending error (Tamil ending after English) | 99.67 | **32.93** |
+| Ending error with stem right | 0.11 | 18.12 |
+| Civic-term error (38 terms, all seen) | 100.0 | 36.84 |
+| Loop % / runaway % | 16.17 / 7.20 | **0.59 / 0.05** |
+| WER without loop/runaway (diag., D-036) | 86.37 (1,701 utts) | 35.38 (2,017 utts) |
+
+Significance (paired bootstrap over 15 recording groups, `src/bootstrap.py`): B − A WER **−76.13** [−89.11, −63.13], p < 0.0001; CER **−71.19** [−89.61, −52.39], p < 0.0001. Both real.
+
+**What it means:**
+- **Stage 1 works: WER 112 -> 36 (about 3x fewer errors), CER 87 -> 16.** This is the main Stage 1 result (dev). The test number comes once at the end.
+- **The Tanglish problems are mostly fixed:** English words go from almost never right (0.5 %) to 82 % right; errors at language switches drop from 93 to 28 %; the Tamil ending after an English word from 100 % wrong to 33 %.
+- **Looping is gone** (16 % -> 0.6 %), so almost all remaining errors are real recognition errors, not hallucinations.
+- Beam-5 on full dev_heldout (35.79) is a bit better than the greedy dev_300 check (37.86, R-010), as expected.
+- Weak spots for Stage 2: acronyms (54 % right) and civic terms (37 % error); the e-Sevai recordings target exactly these.
+
+- **Files:** `results/scores/spring_dev_heldout__B_s1_train_full_single.summary.json` (re-scored on Mac from the Kaggle hyp; WER/CER identical to Kaggle's), raw zip `Kaggle_results/p11_eval/` (not in git); hyp `results/hyp/` and `.utts.tsv` (not in git).
+
+## R-010 · P11 full Stage 1 training (model B candidate): train_full, single clips, 3 epochs · DEV
+- **Date:** 2026-12-08 · **Where:** Kaggle Tesla T4, code `595b8d4`, one session (10.51 h, status DONE) · **Script:** `src/train_stage1.py` via `notebooks/p11_stage1_training.ipynb` (`MODE="train"`)
+- **Setup:** Whisper-Small + LoRA r=32 / alpha 64, lr 5e-4 (warmup 500, linear decay to 0), batch 8 x 2, 3 epochs = 17,976 steps (D-040, D-041), seed 20261207.
+- **Data:** train on SPRING `train_full` (95,860 clips, 208.06 h); model checks on `dev_300` with **greedy** decoding every 2,247 steps. Test untouched.
+
+| Step | Epoch | Dev WER | Dev CER | Mean train loss (since last check) |
+|---|---|---|---|---|
+| 2,247 | 0.4 | 49.84 | 22.80 | 0.474 |
+| 4,494 | 0.8 | 44.07 | 19.78 | 0.369 |
+| 6,741 | 1.1 | 42.35 | 18.02 | 0.338 |
+| 8,988 | 1.5 | 40.68 | 17.73 | 0.297 |
+| 11,235 | 1.9 | 39.75 | 16.54 | 0.284 |
+| 13,482 | 2.3 | 38.17 | 16.31 | 0.243 |
+| 15,729 | 2.6 | 37.88 | **15.74** | 0.226 |
+| **17,976** | **3.0** | **37.86** | 16.14 | 0.213 |
+
+**What it means:**
+- **Full data helps a lot:** best greedy dev WER 37.86 vs 50.20 with 10 h (R-009) and ~110 zero-shot (R-005, beam-5).
+- **The model has stopped improving, so no more training is needed.** The last check is "best" only by 0.02 WER (37.88 -> 37.86), well inside the noise of 300 utterances, and CER got slightly worse (15.74 -> 16.14). Gains per check shrank: -5.8, -1.7, -1.7, -0.9, -1.6, -0.3, -0.02. Train loss still falls (drops at each new epoch = starting to memorise), dev doesn't.
+- The best checkpoint (step 17,976) becomes **model B**; its official dev number comes from `MODE="evaluate"` (beam-5, dev_heldout).
+
+- **Files:** `Kaggle_results/p11_fulltrain/` (`history.jsonl`, `best_state.json`, `last_state.json`, `DONE`, `info.json`; not in git). Adapter in private HF repo `Adi-0202/tanglish-s1-train-full-single`.
 
 ## R-009 · P11 safety check: 10 h training, packed vs single clips, 5 epochs · DEV
 - **Date:** 2026-12-07 · **Where:** Kaggle Tesla T4 (two accounts in parallel), code `3a07ad6` · **Script:** `src/train_stage1.py` via `notebooks/p11_stage1_training.ipynb` (`MODE="train"`)
