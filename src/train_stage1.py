@@ -196,6 +196,8 @@ def main():
     ap.add_argument("--grad-ckpt", action="store_true")
     ap.add_argument("--seed", type=int, default=20261207)
     ap.add_argument("--speedtest", type=int, default=0)
+    ap.add_argument("--diverge-x", type=float, default=4.0,
+                    help="stop if two 25-step mean losses in a row exceed this x the lowest so far (0 = off)")
     a = ap.parse_args()
     t_start = time.time()
     out = Path(a.out)
@@ -248,7 +250,7 @@ def main():
     opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=a.lr, weight_decay=0.01)
     sched = get_linear_schedule_with_warmup(opt, min(a.warmup, max(1, total // 10)), total)
     scaler = torch.amp.GradScaler("cuda") if dev == "cuda" else None
-    state = {"step": 0, "epoch": 0, "pos": 0, "best_wer": None, "best_step": None, "bad_evals": 0,
+    state = {"step": 0, "epoch": 0, "pos": 0, "best_wer": None, "best_step": None, "bad_evals": 0, "min_loss": None,
              "args": vars(a), "train_hours": round(hours, 2), "samples": len(items)}
     if resume:
         ts = torch.load(Path(resume) / "train_state.pt", map_location=dev, weights_only=False)
@@ -267,6 +269,7 @@ def main():
     speed_t0, speed_sec, speed_wait = None, 0.0, 0.0
     last_log = state["step"]
     stop = None
+    high = 0
     while state["step"] < total and not stop:
         g = torch.Generator().manual_seed(a.seed + state["epoch"])
         perm = torch.randperm(len(data), generator=g).tolist()[state["pos"]:]
@@ -308,7 +311,20 @@ def main():
                            "elapsed_h": round((time.time() - t_start) / 3600, 2)}
                     print(json.dumps(rec), flush=True)
                     log.write(json.dumps(rec) + "\n"); log.flush()
+                    # divergence guard (D-044): loss suddenly far above its best -> stop now, keep the last good checkpoint
+                    if a.diverge_x and not a.speedtest and s >= 250:
+                        ml = state.get("min_loss")
+                        if ml is not None and rec["loss"] > a.diverge_x * ml:
+                            high += 1
+                            if high >= 2:
+                                stop = (f"DIVERGED at step {s}: loss {rec['loss']} vs best {ml}; "
+                                        f"lower --lr and start a new run (new --out / RUN_TAG)")
+                        else:
+                            high = 0
+                            state["min_loss"] = rec["loss"] if ml is None else min(ml, rec["loss"])
                     run_loss, run_n, run_sec, t_last, wait, last_log = 0.0, 0, 0.0, time.time(), 0.0, s
+                if stop and stop.startswith("DIVERGED"):
+                    break
                 if not a.speedtest and (s % a.eval_every == 0 or s == total):
                     t_e = time.time()
                     ev = evaluate(model, proc, dev_rows, a.audio_dir, dev, a.eval_batch)
@@ -352,8 +368,11 @@ def main():
                    "audio_h_per_gpu_h": round(rate, 2), "data_wait_%": round(100 * speed_wait / el, 1)},
                   open(out / f"speedtest_{'packed' if a.pack else 'single'}.json", "w"), indent=1)
         return
-    (out / "DONE" if state["step"] >= total or (stop and stop.startswith("early")) else out / "PAUSED").write_text(
-        stop or "finished")
+    if stop and stop.startswith("DIVERGED"):
+        (out / "DIVERGED").write_text(stop)
+    else:
+        (out / "DONE" if state["step"] >= total or (stop and stop.startswith("early")) else out / "PAUSED").write_text(
+            stop or "finished")
     print("\n" + (stop or f"finished {state['step']} steps") + f" | best dev WER {state['best_wer']} at step {state['best_step']}")
 
 

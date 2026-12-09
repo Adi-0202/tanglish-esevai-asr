@@ -187,6 +187,8 @@ Scope cuts for 1 month: no DoRA, 1 seed (3 seeds only for model C if time), no L
 
 ## 13. Session log (newest first)
 
+- **2026-12-09 (comparison session 1):** Medium+LoRA lr 5e-4 diverged at step ~1,125 (R-013) -> restart with lr 1e-4, `RUN_TAG="lr1e-4"`, plus divergence guard in the trainer (D-044). Turbo+LoRA healthy (43.49 at step 4,494), continue its sessions.
+
 - **2026-12-08 (comparison setup):** D-043 study planned (models/methods on 208 h + Small data-size curve). `train_stage1.py` got `--model` / `--method lora|full`, a guard against resuming a different model/method, and `export_merged.py` handles any base or a full fine-tune. Notebook cell 2: `MODEL`, `METHOD`, `RUN_TAG`; OOM fallback in train. Mac tests passed for Small full fine-tune (train, resume, export), Small LoRA unchanged, guard works; Medium/Turbo not tested locally (download too slow) -> Kaggle speed test is their first test.
 
 - **2026-12-08 (P11 evaluate):** model B on dev_heldout, beam-5 (R-011): WER 111.92 -> **35.79**, CER 86.74 -> 15.56 (p < 0.0001); English words 0.5 -> 82 % right, loops 16 -> 0.6 %. P11 done. Next: P13 Stage 2 (own e-Sevai recordings) once enough clips are recorded.

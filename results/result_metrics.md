@@ -41,6 +41,8 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 
 | ID | Date | Experiment | Data | Key number | Tag |
 |---|---|---|---|---|---|
+| R-013 | 2026-12-09 | Stage 1 comparison session 1: Medium + LoRA (lr 5e-4) **diverged**; Turbo + LoRA healthy | train_full; dev_300 greedy | Medium WER ~100 after loss jump at step 1,125; Turbo 43.49 at step 4,494 (Small 44.07) | DEV |
+| R-012 | 2026-12-08 | Speed test Medium / Turbo + LoRA (Kaggle T4, batch 4 x 4) | SPRING train_10h, 60 steps | 19.8 / 15.9 h audio per GPU h; 3 epochs of 208 h = 31.5 / 39.1 GPU h | CHECK |
 | R-011 | 2026-12-08 | **Model B (Stage 1 LoRA) vs zero-shot Small**, beam-5 (Kaggle T4) | SPRING dev_heldout (2,029 utts) | WER 111.92 -> **35.79**, CER 86.74 -> **15.56**, both p < 0.0001 | DEV |
 | R-010 | 2026-12-08 | P11 full Stage 1 training, train_full single clips, 3 epochs (Kaggle T4, 10.5 h) | train SPRING train_full; dev_300 greedy | best dev WER **37.86** (CER 16.14), flat over the last 2 checks | DEV |
 | R-009 | 2026-12-07 | P11 safety check: 10 h LoRA training, packed vs single, 5 epochs (Kaggle T4) | train SPRING train_10h; dev_300 greedy | best dev WER 52.04 packed vs **50.20 single** (zero-shot ~110) | DEV |
@@ -54,6 +56,37 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 | R-000 | 2026-12-02 | SPRING cleaning and splits (P8) | SPRING-INX Tamil R1 | 222.1 h kept of 225.7 h | DATA |
 
 ---
+
+## R-013 · Stage 1 comparison, session 1: Medium + LoRA diverged; Turbo + LoRA on track · DEV
+- **Date:** 2026-12-09 · **Where:** Kaggle Tesla T4 (accounts 2 and 3), code `da83d7f`, `MODE="train"`, train_full, single clips, batch 4 x 4, lr 5e-4, 3 epochs planned (17,976 steps). Each session stopped at the 11 h limit (PAUSED).
+- **Data:** train SPRING `train_full`; dev checks on `dev_300`, greedy. Test untouched.
+
+| Run | Step | Dev WER | Dev CER | Train loss (25-step mean) |
+|---|---|---|---|---|
+| Medium | 2,247 | 100.91 | 188.57 | loss 0.37 at step 1,100, then **1.18 at 1,125, 5.82 at 1,200** |
+| Medium | 4,494 | 101.89 | 82.26 | ~2.1 |
+| Medium | 6,741 | 99.38 | 76.91 | ~1.78 |
+| Turbo | 2,247 | 48.94 | 20.61 | 0.46 |
+| Turbo | 4,494 | **43.49** | 18.45 | ~0.39 |
+| *Small (model B, R-010) for reference* | *4,494* | *44.07* | *19.78* | |
+
+**What it means:**
+- **Medium diverged at step ~1,125:** it was learning well (loss 0.37, lower than Small at that point), then the loss jumped ~15x and never recovered; outputs became loops / single words. Learning rate 5e-4 is too high for Medium. This run is discarded (not a result); restart with lr 1e-4 (D-044).
+- **Turbo is healthy:** after 4,494 steps it matches Small at the same step (43.49 vs 44.07). Slower than the speed test suggested: 4,650 steps in 11 h, so ~3 more sessions to finish.
+
+- **Files:** `Kaggle_results/p11_results_medium_session1/`, `Kaggle_results/p11_results_turbo_session1/` (history.jsonl, state files; not in git).
+
+## R-012 · Speed test: Medium + LoRA and Large-v3-Turbo + LoRA on T4 · CHECK
+- **Date:** 2026-12-08 · **Where:** Kaggle Tesla T4 (accounts 2 and 3), code `da83d7f`, `MODE="speedtest"` (60 steps, first 5 not timed), single clips, train_10h. Batch 8 x 2 ran out of memory; 4 x 4 (same effective batch 16) worked.
+- **Source:** printed notebook output pasted by the owner (no zip yet).
+
+| Model + LoRA | s/step | h audio per GPU h | 1 epoch of 208 h | 3 epochs |
+|---|---|---|---|---|
+| Small (R-008 repeat, 8 x 2) | 2.23 | 55.17 | 3.8 GPU h | ~11.3 GPU h |
+| Medium (4 x 4) | 6.22 | 19.81 | 10.5 GPU h | 31.5 GPU h |
+| Turbo (4 x 4) | 7.72 | 15.95 | 13.0 GPU h | 39.1 GPU h |
+
+**What it means:** Medium trains ~2.8x slower than Small and Turbo ~3.5x slower (Turbo's encoder is as big as Large). 3 epochs on 208 h needs 3 Kaggle sessions for Medium and 4 for Turbo, i.e. more than one account's weekly GPU quota (30 h), so each finishes in the second week.
 
 ## R-011 · Model B (Stage 1 LoRA on SPRING) vs zero-shot Whisper-Small on SPRING dev_heldout · DEV
 - **Date:** 2026-12-08 · **Where:** Kaggle Tesla T4, code `ef60f52` (`MODE="evaluate"`; zip named `p11_results_test.zip` but it scored **dev_heldout only**, test not touched)
