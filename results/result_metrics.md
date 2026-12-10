@@ -41,6 +41,7 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 
 | ID | Date | Experiment | Data | Key number | Tag |
 |---|---|---|---|---|---|
+| R-014 | 2026-12-09 | **Data-size curve**, Small + LoRA, 10/25/50/100/208 h, beam-5 (Kaggle T4) | train SPRING subsets; dev_heldout | WER 51.07 / 47.89 / 41.78 / 38.87 / 35.79 (zero-shot 111.92); every doubling from 25 h on significant | DEV |
 | R-013 | 2026-12-09 | Stage 1 comparison session 1: Medium + LoRA (lr 5e-4) **diverged**; Turbo + LoRA healthy | train_full; dev_300 greedy | Medium WER ~100 after loss jump at step 1,125; Turbo 43.49 at step 4,494 (Small 44.07) | DEV |
 | R-012 | 2026-12-08 | Speed test Medium / Turbo + LoRA (Kaggle T4, batch 4 x 4) | SPRING train_10h, 60 steps | 19.8 / 15.9 h audio per GPU h; 3 epochs of 208 h = 31.5 / 39.1 GPU h | CHECK |
 | R-011 | 2026-12-08 | **Model B (Stage 1 LoRA) vs zero-shot Small**, beam-5 (Kaggle T4) | SPRING dev_heldout (2,029 utts) | WER 111.92 -> **35.79**, CER 86.74 -> **15.56**, both p < 0.0001 | DEV |
@@ -56,6 +57,37 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 | R-000 | 2026-12-02 | SPRING cleaning and splits (P8) | SPRING-INX Tamil R1 | 222.1 h kept of 225.7 h | DATA |
 
 ---
+
+## R-014 · Data-size curve: Whisper-Small + LoRA trained on 10 / 25 / 50 / 100 / 208 h of SPRING · DEV
+- **Date:** 2026-12-09 · **Where:** Kaggle Tesla T4 (account 1), training code `da83d7f`, evaluation code `da83d7f` (100 h: `3d0eedf`, same scoring). All runs status DONE, no divergence.
+- **Recipe (identical for every point, D-043):** Whisper-Small + LoRA r=32, lr 5e-4, single clips, 3 epochs, batch 8 x 2, best greedy dev_300 checkpoint, then frozen beam-5 decoding (D-035) on all of `dev_heldout` (2,029 utts). 10 h re-run with 3 epochs (`RUN_TAG="3ep"`); 208 h = model B (R-011); 0 h = zero-shot (R-005). Test untouched.
+
+| Train data | WER | CER | English word acc | Acronym acc | Switch err | Non-switch err | Ending err | Civic err | Loop % | Best dev_300 greedy WER |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 h (zero-shot) | 111.92 | 86.74 | 0.46 | 1.39 | 93.35 | 80.55 | 99.67 | 100.0 | 16.17 | – |
+| 10 h | 51.07 | 23.33 | 71.28 | 30.56 | 40.33 | 44.82 | 50.50 | 50.00 | 1.28 | 48.87 |
+| 25 h | 47.89 | 22.42 | 75.58 | 33.33 | 36.11 | 40.77 | 44.53 | 57.89 | 1.53 | 45.14 |
+| 50 h | 41.78 | 18.82 | 77.32 | 36.11 | 33.20 | 37.38 | 40.44 | 47.37 | 0.59 | 41.94 |
+| 100 h | 38.87 | 17.26 | 79.56 | 38.89 | 30.53 | 34.41 | 37.57 | 36.84 | 1.03 | 38.70 |
+| **208 h** | **35.79** | **15.56** | **81.87** | **54.17** | **28.21** | **31.82** | **32.93** | 36.84 | 0.59 | 37.86 |
+
+Each step vs the next smaller set (paired bootstrap over 15 recording groups, `src/bootstrap.py`):
+
+| Step | WER change [95 % range], p | CER change [95 % range], p |
+|---|---|---|
+| 10 -> 25 h | −3.18 [−6.38, +0.06], p 0.054 (**not significant**) | −0.91 [−2.80, +1.06], p 0.33 (not significant) |
+| 25 -> 50 h | −6.12 [−10.50, −2.90], p < 0.001 | −3.60 [−6.34, −1.36], p < 0.001 |
+| 50 -> 100 h | −2.91 [−3.91, −1.83], p < 0.001 | −1.57 [−2.38, −0.86], p < 0.001 |
+| 100 -> 208 h | −3.07 [−4.02, −2.12], p < 0.001 | −1.70 [−2.61, −0.91], p < 0.001 |
+
+**What it means:**
+- **The first 10 hours do most of the work:** WER 112 -> 51. Whisper already knows Tamil and English; a little Tanglish data teaches the style (English in Latin script, spoken Tamil, no loops).
+- **After that, more data keeps helping steadily and has not stopped at 208 h:** every doubling from 25 h on gives a real ~3 WER gain (about 3 points per doubling). So more Tanglish data would still help; SPRING is not "too much".
+- 10 -> 25 h is not a clear gain (within noise).
+- English-word accuracy, switch error and ending error all improve with every step; acronyms jump most at the last step (39 -> 54 %).
+- Civic-term error (only 38 terms in dev) is noisy; Stage 2 targets it.
+
+- **Files:** `results/scores/spring_dev_heldout__B_s1_train_{10h_single_3ep,25h_single,50h_single,100h_single}.summary.json` (re-scored on Mac from the Kaggle hyps; identical to Kaggle's), raw zips `Kaggle_results/data curve/`, unzipped `Kaggle_results/data_curve/` (not in git).
 
 ## R-013 · Stage 1 comparison, session 1: Medium + LoRA diverged; Turbo + LoRA on track · DEV
 - **Date:** 2026-12-09 · **Where:** Kaggle Tesla T4 (accounts 2 and 3), code `da83d7f`, `MODE="train"`, train_full, single clips, batch 4 x 4, lr 5e-4, 3 epochs planned (17,976 steps). Each session stopped at the 11 h limit (PAUSED).
