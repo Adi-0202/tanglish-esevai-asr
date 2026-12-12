@@ -17,7 +17,7 @@ Each rater gets a copy of sheet.csv, fills the `meaning` column, and returns it 
       --system zero-shot=results/scores/spring_dev_heldout__A_whisper_small.utts.tsv \\
       --system B=results/scores/spring_dev_heldout__B_s1_train_full_single.utts.tsv ...
 
-Defaults: the 4 SPRING dev systems below, 100 clips, seed 20261212.
+Defaults: the 5 SPRING dev systems below, 100 clips, seed 20261212.
 """
 import argparse
 import csv
@@ -35,6 +35,7 @@ DEFAULT_SYSTEMS = [
     f"10h={S / 'spring_dev_heldout__B_s1_train_10h_single_3ep.utts.tsv'}",
     f"50h={S / 'spring_dev_heldout__B_s1_train_50h_single.utts.tsv'}",
     f"B={S / 'spring_dev_heldout__B_s1_train_full_single.utts.tsv'}",
+    f"indicconformer={S / 'spring_dev_heldout__indicconformer_rnnt.utts.tsv'}",   # D-046
 ]
 KEEP = ["n_words", "word_err", "n_chars", "char_err", "n_en", "en_hit", "n_endings", "ending_err",
         "n_switch_words", "switch_err", "civic_all_n", "civic_all_err", "loop"]
