@@ -124,6 +124,9 @@ If humans disagree on X %, no model can be expected to be better than about X %.
 | **Number / service-code exact match** | `REV-202`, token numbers, amounts |
 | Hallucination / looping rate | invented text |
 
+### B5b. Human rating study: which metric agrees with people? (D-045, SLT-Eval paper)
+Raters score the meaning of model outputs 1-5 (`docs/rating_guide.md`). Sheet `src/rating_sheet.py` (SPRING dev now, e-Sevai dev after recording), analysis `src/metric_agreement.py`: rater agreement (Krippendorff alpha), Kendall tau-b / Spearman of every metric vs mean human score with bootstrap ranges and a paired test against WER, within-clip pair accuracy, system-level table. Metric list fixed before ratings (D-045).
+
 ### B6. Error analysis (why it fails)
 | Analysis | Question |
 |---|---|

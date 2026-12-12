@@ -59,3 +59,4 @@ results/error_analysis/*.tsv
 
 # Kaggle output downloads (raw; copy summaries into results/)
 Kaggle_results/
+data/rating/
