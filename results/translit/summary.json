@@ -1,0 +1,98 @@
+{
+ "Whisper-Small zero-shot": {
+  "n_words": 26769,
+  "WER": 111.92,
+  "WER_translit": 110.05,
+  "WER_points_from_script": 1.88,
+  "english_word_acc": 0.46,
+  "english_word_acc_translit": 7.22,
+  "n_english_ref_words": 6786,
+  "matches_en_ref_ta_hyp": 499,
+  "matches_ta_ref_en_hyp": 0,
+  "utts_changed": 318
+ },
+ "IndicConformer RNNT": {
+  "n_words": 26769,
+  "WER": 60.61,
+  "WER_translit": 49.43,
+  "WER_points_from_script": 11.18,
+  "english_word_acc": 0.0,
+  "english_word_acc_translit": 39.23,
+  "n_english_ref_words": 6786,
+  "matches_en_ref_ta_hyp": 2678,
+  "matches_ta_ref_en_hyp": 0,
+  "utts_changed": 948
+ },
+ "IndicConformer CTC": {
+  "n_words": 26769,
+  "WER": 62.25,
+  "WER_translit": 52.44,
+  "WER_points_from_script": 9.81,
+  "english_word_acc": 0.0,
+  "english_word_acc_translit": 34.42,
+  "n_english_ref_words": 6786,
+  "matches_en_ref_ta_hyp": 2351,
+  "matches_ta_ref_en_hyp": 0,
+  "utts_changed": 955
+ },
+ "Small+LoRA 10h": {
+  "n_words": 26769,
+  "WER": 51.07,
+  "WER_translit": 50.42,
+  "WER_points_from_script": 0.65,
+  "english_word_acc": 71.28,
+  "english_word_acc_translit": 73.05,
+  "n_english_ref_words": 6786,
+  "matches_en_ref_ta_hyp": 121,
+  "matches_ta_ref_en_hyp": 31,
+  "utts_changed": 108
+ },
+ "Small+LoRA 25h": {
+  "n_words": 26769,
+  "WER": 47.89,
+  "WER_translit": 47.41,
+  "WER_points_from_script": 0.49,
+  "english_word_acc": 75.58,
+  "english_word_acc_translit": 76.76,
+  "n_english_ref_words": 6786,
+  "matches_en_ref_ta_hyp": 81,
+  "matches_ta_ref_en_hyp": 38,
+  "utts_changed": 92
+ },
+ "Small+LoRA 50h": {
+  "n_words": 26769,
+  "WER": 41.78,
+  "WER_translit": 41.35,
+  "WER_points_from_script": 0.43,
+  "english_word_acc": 77.32,
+  "english_word_acc_translit": 78.38,
+  "n_english_ref_words": 6786,
+  "matches_en_ref_ta_hyp": 74,
+  "matches_ta_ref_en_hyp": 32,
+  "utts_changed": 83
+ },
+ "Small+LoRA 100h": {
+  "n_words": 26769,
+  "WER": 38.87,
+  "WER_translit": 38.4,
+  "WER_points_from_script": 0.47,
+  "english_word_acc": 79.56,
+  "english_word_acc_translit": 80.67,
+  "n_english_ref_words": 6786,
+  "matches_en_ref_ta_hyp": 75,
+  "matches_ta_ref_en_hyp": 33,
+  "utts_changed": 88
+ },
+ "B (Small+LoRA 208h)": {
+  "n_words": 26769,
+  "WER": 35.79,
+  "WER_translit": 35.46,
+  "WER_points_from_script": 0.33,
+  "english_word_acc": 81.87,
+  "english_word_acc_translit": 82.54,
+  "n_english_ref_words": 6786,
+  "matches_en_ref_ta_hyp": 45,
+  "matches_ta_ref_en_hyp": 34,
+  "utts_changed": 65
+ }
+}

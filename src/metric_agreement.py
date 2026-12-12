@@ -16,6 +16,7 @@ Metrics (all turned into "higher = better" before correlating):
   WER_spacing                   spacing-only errors forgiven
   WER_lenient                   spacing + close-spelling errors forgiven (error_analysis.py rules)
   chrF                          character n-gram F-score (n = 1..6, beta 2, spaces ignored)
+  WER_translit                  English written in Tamil letters (or the reverse) counts as right (D-047)
   english_err, ending_err, switch_err   Tanglish metrics, only on outputs whose reference has such words
 
 The metric list and the analysis are fixed BEFORE any real ratings are seen (D-045).
@@ -35,6 +36,8 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from error_analysis import classify, regions  # noqa: E402
+from translit_match import rewrite  # noqa: E402
+import jiwer  # noqa: E402
 
 csv.field_size_limit(sys.maxsize)
 ROOT = Path(__file__).resolve().parents[1]
@@ -63,6 +66,14 @@ def chrf(ref, hyp, n_max=6, beta=2.0):
     return 0.0 if p + rr == 0 else 100 * (1 + beta ** 2) * p * rr / (beta ** 2 * p + rr)
 
 
+def translit_errors(ref, hyp):
+    new = rewrite(ref, hyp)[0]
+    if not ref or not new:
+        return max(len(ref), len(new))
+    o = jiwer.process_words(" ".join(ref), " ".join(new))
+    return o.substitutions + o.deletions + o.insertions
+
+
 def item_metrics(k):
     ref, hyp = k["ref"].split(), k["hyp"].split()
     n = max(len(ref), 1)
@@ -76,6 +87,7 @@ def item_metrics(k):
         "WER_spacing": -100 * (tot - cost["spacing"]) / n,
         "WER_lenient": -100 * (tot - cost["spacing"] - cost["close_spelling"]) / n,
         "chrF": chrf(k["ref"], k["hyp"]),
+        "WER_translit": -100 * translit_errors(ref, hyp) / n,
     }
     for name, num, den in (("english_err", "en_hit", "n_en"), ("ending_err", "ending_err", "n_endings"),
                            ("switch_err", "switch_err", "n_switch_words")):

@@ -41,6 +41,7 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 
 | ID | Date | Experiment | Data | Key number | Tag |
 |---|---|---|---|---|---|
+| R-017 | 2026-12-12 | **Transliteration-aware WER** (English in Tamil letters counts as right), all dev systems re-scored (Mac) | dev_heldout outputs (no new decoding) | IndicConformer RNNT 60.61 -> 49.43 (11.2 points are only script); B 35.79 -> 35.46; matcher 42/43 on fresh word pairs | DEV |
 | R-016 | 2026-12-12 | **IndicConformer-600M zero-shot** (RNNT + CTC), Mac CPU | dev_heldout (2,029 utts) | WER 60.61 (RNNT) / 62.25 (CTC) vs Whisper-Small zero-shot 111.92 and model B 35.79; English words 0 % right (all written in Tamil letters) | DEV |
 | R-015 | 2026-12-12 | **Error analysis**: what kind of word errors, model B and the data curve (Mac, CPU) | dev_heldout outputs (no new decoding) | B: 32 % of errors are close spellings, 3 % spacing; WER 35.79 -> 23.16 if both forgiven; spelling share grows 7 % -> 32 % as training grows | DEV |
 | R-014 | 2026-12-09 | **Data-size curve**, Small + LoRA, 10/25/50/100/208 h, beam-5 (Kaggle T4) | train SPRING subsets; dev_heldout | WER 51.07 / 47.89 / 41.78 / 38.87 / 35.79 (zero-shot 111.92); every doubling from 25 h on significant | DEV |
@@ -59,6 +60,31 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 | R-000 | 2026-12-02 | SPRING cleaning and splits (P8) | SPRING-INX Tamil R1 | 222.1 h kept of 225.7 h | DATA |
 
 ---
+
+## R-017 · Transliteration-aware WER: how much error is only the writing system? · DEV
+
+- **Date:** 2026-12-12 · **Where:** Mac CPU, seconds. Code `src/translit_match.py` (matcher), `src/score_translit.py` (re-scoring), D-047. No new decoding: reads saved `results/scores/spring_dev_heldout__*.utts.tsv`. Dev only; test untouched.
+- **Method:** a hypothesis word in the other script counts as right when (1) the normal alignment already pairs it with the reference word (inside a run of errors), (2) both have the same rough *sound key* (consonant classes, vowels dropped: `school` = `ஸ்கூல்` = SKL), (3) about the same number of syllables (Tamil may add one: `card` -> `கார்டு`), (4) the Tamil word is not on a short hand-checked list of native Tamil words that sound like English ones (`சரி` ~ sir, `அந்த` ~ and, `மேல` ~ male; 42 words). Acronyms are also matched letter by letter (`OTP` = `ஓடிபி`). A Tamil word may cover an English word plus its ending (`school க்கு` = `ஸ்கூலுக்கு`). When the reference word is Tamil and the output English, the key must have >= 3 sounds.
+- **Checks of the matcher (by Claude, not people):** 60/60 word pairs used while writing the rules; **42/43 fresh pairs** written before testing (miss: `receipt` / `ரசீது`, a different word). Random English-vs-Tamil word pairs from different clips: 0.34 % match by accident (before the native-word list; many of those were real, e.g. `bus`/`பஸ்`). Spot check of 50 random accepted matches before the last 5 native words were added: IndicConformer about 48/50 look right, model B about 43/50 (wrong ones: native words like `புது` ~ food, `பார்த்து` ~ part, now on the list). So WER_translit is slightly too kind, by a few tenths of a point at most.
+
+| System | WER | WER_translit | points that are only script | English words right % | English right, translit % | matches (ref English / ref Tamil) |
+|---|---|---|---|---|---|---|
+| Whisper-Small zero-shot | 111.92 | 110.05 | 1.88 | 0.5 | 7.2 | 499 / 0 |
+| IndicConformer RNNT | 60.61 | 49.43 | 11.18 | 0.0 | 39.2 | 2678 / 0 |
+| IndicConformer CTC | 62.25 | 52.44 | 9.81 | 0.0 | 34.4 | 2351 / 0 |
+| Small+LoRA 10h | 51.07 | 50.42 | 0.65 | 71.3 | 73.0 | 121 / 31 |
+| Small+LoRA 25h | 47.89 | 47.41 | 0.49 | 75.6 | 76.8 | 81 / 38 |
+| Small+LoRA 50h | 41.78 | 41.35 | 0.43 | 77.3 | 78.4 | 74 / 32 |
+| Small+LoRA 100h | 38.87 | 38.40 | 0.47 | 79.6 | 80.7 | 75 / 33 |
+| B (Small+LoRA 208h) | 35.79 | 35.46 | 0.33 | 81.9 | 82.5 | 45 / 34 |
+
+**What it means (in plain words):**
+- **IndicConformer: 11.2 of its 60.6 WER points are only the writing system.** It heard many English words right (`hello`, `insurance`, `bank`, `good morning`) but wrote them in Tamil letters. With this metric its English accuracy goes from 0 % to 39 %; WER 60.6 -> 49.4. Plain WER hides this.
+- **Our Whisper models are almost not affected** (B: 35.79 -> 35.46): they already write English in Latin letters, as our writing rule asks. About half of B's few matches are the reverse case: SPRING's reference wrote the English word in Tamil letters (`கொரோனா`, `ஹோட்டல்`) and B wrote it in English, i.e. B was right and the reference broke the rule.
+- So model B still beats IndicConformer clearly (35.5 vs 49.4) even when script is forgiven: B's advantage is real hearing, not only script.
+- Zero-shot Whisper gains only 1.9 points: its problem is not script but loops and wrong words.
+- WER_translit is now one of the metrics in the human rating study (D-045/D-047); the ratings will show whether people agree with it more than with WER.
+- **Files:** `results/translit/summary.json`; every accepted match per system in `results/translit/rewrites_*.tsv` (not in git).
 
 ## R-016 · IndicConformer-600M zero-shot on SPRING dev (a strong non-Whisper Indian baseline) · DEV
 
