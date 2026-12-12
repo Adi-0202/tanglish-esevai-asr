@@ -41,6 +41,7 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 
 | ID | Date | Experiment | Data | Key number | Tag |
 |---|---|---|---|---|---|
+| R-016 | 2026-12-12 | **IndicConformer-600M zero-shot** (RNNT + CTC), Mac CPU | dev_heldout (2,029 utts) | WER 60.61 (RNNT) / 62.25 (CTC) vs Whisper-Small zero-shot 111.92 and model B 35.79; English words 0 % right (all written in Tamil letters) | DEV |
 | R-015 | 2026-12-12 | **Error analysis**: what kind of word errors, model B and the data curve (Mac, CPU) | dev_heldout outputs (no new decoding) | B: 32 % of errors are close spellings, 3 % spacing; WER 35.79 -> 23.16 if both forgiven; spelling share grows 7 % -> 32 % as training grows | DEV |
 | R-014 | 2026-12-09 | **Data-size curve**, Small + LoRA, 10/25/50/100/208 h, beam-5 (Kaggle T4) | train SPRING subsets; dev_heldout | WER 51.07 / 47.89 / 41.78 / 38.87 / 35.79 (zero-shot 111.92); every doubling from 25 h on significant | DEV |
 | R-013 | 2026-12-09 | Stage 1 comparison session 1: Medium + LoRA (lr 5e-4) **diverged**; Turbo + LoRA healthy | train_full; dev_300 greedy | Medium WER ~100 after loss jump at step 1,125; Turbo 43.49 at step 4,494 (Small 44.07) | DEV |
@@ -58,6 +59,35 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 | R-000 | 2026-12-02 | SPRING cleaning and splits (P8) | SPRING-INX Tamil R1 | 222.1 h kept of 225.7 h | DATA |
 
 ---
+
+## R-016 · IndicConformer-600M zero-shot on SPRING dev (a strong non-Whisper Indian baseline) · DEV
+
+- **Date:** 2026-12-12 · **Where:** Mac (M5, CPU, ONNX runtime 1.20.1), code `src/transcribe_indicconformer.py` (uncommitted at run time, committed with this entry). Model `ai4bharat/indic-conformer-600m-multilingual` (gated, MIT), language `ta`, no training on our data. Real-time factor 0.072 (RNNT, 16 min) / 0.063 (CTC, 14 min).
+- **Data:** SPRING `dev_heldout` (2,029 utts, 26,769 words). Scored with `src/score.py` (same scorer as every other row). Test untouched.
+
+| Metric | Whisper-Small zero-shot (R-005) | IndicConformer RNNT | IndicConformer CTC | Model B, Small + LoRA 208 h (R-011) |
+|---|---|---|---|---|
+| WER | 111.92 | **60.61** | 62.25 | 35.79 |
+| CER | 86.74 | 39.37 | 37.44 | 15.56 |
+| WER without loops | 86.37 | 60.60 | 62.25 | 35.38 |
+| relaxed WER | 111.92 | 60.37 | 62.08 | 35.77 |
+| sub / del / ins % | 64.5 / 21.37 / 26.06 | 31.38 / **26.87** / 2.37 | 35.67 / 24.22 / 2.36 | 25.78 / 4.54 / 5.47 |
+| English words right % | 0.46 | **0.0** | 0.0 | 81.87 |
+| English in Tamil letters % | 0.01 | 0.87 | 0.69 | 0.06 |
+| switch-word error | 93.35 | 78.96 | 80.37 | 28.21 |
+| non-switch word error | 80.55 | 43.54 | 45.35 | 31.82 |
+| Tamil ending after English, error | 99.67 | 99.89 | 99.78 | 32.93 |
+| loop % | 16.17 | 0.15 | 0.15 | 0.59 |
+
+Paired bootstrap over recording groups (15 units, `src/bootstrap.py`): IndicConformer RNNT vs Whisper-Small zero-shot −51.31 WER [−65.84, −39.37], p < 0.001; model B vs IndicConformer RNNT −24.82 [−36.52, −11.44], p < 0.001.
+Error types (`src/error_analysis.py`, R-015 rules), RNNT: deleted 39.1 % of errors, wrong language 18.6 %, close spelling 12.4 %, English 11.4 %, other 14.9 %; WER 52.31 with spacing and close spellings forgiven.
+
+**What it means (in plain words):**
+- **A ready-made Indian ASR model is far better than zero-shot Whisper on Tanglish** (61 vs 112 WER): it does not loop and knows spoken Tamil well (non-switch word error 44 vs 81).
+- **But it gets 0 % of English words "right", because it writes every English word in Tamil letters** (`school` -> `ஸ்கூல்`, `rate` -> `ரேட்`, `weight` -> `வெயிட்`). A reader would understand many of these, yet WER counts them all as errors, and so does our relaxed WER, which only knows acronyms and a small word list. So **our relaxed metric is too narrow**: a metric that matches English written in Tamil letters (transliteration-aware) is needed. Strong evidence for the SLT-Eval paper: the writing system, not the hearing, drives a big part of this model's WER.
+- It also **drops many words** (27 % deletions, mostly short fillers like `ஆ` but also content words).
+- Fine-tuning Whisper on SPRING (model B) is still clearly better (36 vs 61), on every Tanglish metric.
+- **Files:** `results/scores/spring_dev_heldout__indicconformer_{rnnt,ctc}.summary.json`; hyp `results/hyp/` and `.utts.tsv` (not in git); error types in `results/error_analysis/summary.json`, examples `examples_indicconformer.tsv` (not in git).
 
 ## R-015 · Error analysis: which word errors are real, and which are spelling / spacing noise · DEV
 

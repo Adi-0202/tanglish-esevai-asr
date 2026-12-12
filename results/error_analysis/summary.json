@@ -476,6 +476,164 @@
     ]
    },
    "train_hours": 208
+  },
+  "IndicConformer rnnt": {
+   "n_utts": 2029,
+   "n_words": 26769,
+   "WER": 60.61,
+   "WER_spacing_forgiven": 59.83,
+   "WER_spacing_spelling_forgiven": 52.31,
+   "share_of_errors_%": {
+    "spacing": 1.3,
+    "wrong_language": 18.6,
+    "close_spelling": 12.4,
+    "english": 11.4,
+    "deleted": 39.1,
+    "inserted": 2.3,
+    "other": 14.9
+   },
+   "wer_points": {
+    "spacing": 0.78,
+    "wrong_language": 11.3,
+    "close_spelling": 7.52,
+    "english": 6.9,
+    "deleted": 23.69,
+    "inserted": 1.39,
+    "other": 9.03
+   },
+   "regions": {
+    "spacing": 104,
+    "wrong_language": 2641,
+    "close_spelling": 1527,
+    "english": 754,
+    "deleted": 6285,
+    "inserted": 327,
+    "other": 2056
+   },
+   "likely_reference_typo": {
+    "pieces": 89,
+    "wer_points": 0.33
+   },
+   "WER_by_length": {
+    "0-2s": [
+     74.5,
+     928
+    ],
+    "2-4s": [
+     65.0,
+     2387
+    ],
+    "4-8s": [
+     63.3,
+     5046
+    ],
+    "8-15s": [
+     58.6,
+     17245
+    ],
+    "15-+s": [
+     59.2,
+     1163
+    ]
+   },
+   "WER_by_kind": {
+    "CRESC_C": [
+     71.9,
+     1418
+    ],
+    "IN": [
+     77.5,
+     5333
+    ],
+    "SHA1P_C": [
+     63.3,
+     9621
+    ],
+    "SHA1P_M": [
+     47.9,
+     10397
+    ]
+   },
+   "train_hours": 0
+  },
+  "IndicConformer ctc": {
+   "n_utts": 2029,
+   "n_words": 26769,
+   "WER": 62.25,
+   "WER_spacing_forgiven": 61.63,
+   "WER_spacing_spelling_forgiven": 53.32,
+   "share_of_errors_%": {
+    "spacing": 1.0,
+    "wrong_language": 19.4,
+    "close_spelling": 13.3,
+    "english": 11.2,
+    "deleted": 33.8,
+    "inserted": 2.3,
+    "other": 19.0
+   },
+   "wer_points": {
+    "spacing": 0.62,
+    "wrong_language": 12.08,
+    "close_spelling": 8.31,
+    "english": 6.99,
+    "deleted": 21.01,
+    "inserted": 1.41,
+    "other": 11.84
+   },
+   "regions": {
+    "spacing": 82,
+    "wrong_language": 2882,
+    "close_spelling": 1700,
+    "english": 755,
+    "deleted": 5603,
+    "inserted": 337,
+    "other": 2788
+   },
+   "likely_reference_typo": {
+    "pieces": 73,
+    "wer_points": 0.27
+   },
+   "WER_by_length": {
+    "0-2s": [
+     78.3,
+     928
+    ],
+    "2-4s": [
+     67.2,
+     2387
+    ],
+    "4-8s": [
+     65.1,
+     5046
+    ],
+    "8-15s": [
+     60.1,
+     17245
+    ],
+    "15-+s": [
+     58.8,
+     1163
+    ]
+   },
+   "WER_by_kind": {
+    "CRESC_C": [
+     73.1,
+     1418
+    ],
+    "IN": [
+     78.8,
+     5333
+    ],
+    "SHA1P_C": [
+     64.9,
+     9621
+    ],
+    "SHA1P_M": [
+     49.9,
+     10397
+    ]
+   },
+   "train_hours": 0
   }
  },
  "reference_spacing_inconsistency": {

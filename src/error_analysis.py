@@ -21,7 +21,7 @@ columns ref_norm / hyp_norm, already normalised) and, for each model:
 
 Dev data only (never the test split). Usage:
   .venv/bin/python src/error_analysis.py
-Writes results/error_analysis/{summary.json, examples_B.tsv, top_subs_B.tsv}.
+Writes results/error_analysis/{summary.json, examples_<model>.tsv, top_subs_<model>.tsv} (B, indicconformer).
 """
 import csv
 import json
@@ -46,7 +46,10 @@ MODELS = [  # (label, hours of training data, score file stem)
     ("50h", 50, "spring_dev_heldout__B_s1_train_50h_single"),
     ("100h", 100, "spring_dev_heldout__B_s1_train_100h_single"),
     ("B (208h)", 208, "spring_dev_heldout__B_s1_train_full_single"),
+    ("IndicConformer rnnt", 0, "spring_dev_heldout__indicconformer_rnnt"),
+    ("IndicConformer ctc", 0, "spring_dev_heldout__indicconformer_ctc"),
 ]
+EXAMPLE_FILES = {"B (208h)": "B", "IndicConformer rnnt": "indicconformer"}  # examples_<slug>.tsv
 TYPES = ["spacing", "wrong_language", "close_spelling", "english", "deleted", "inserted", "other"]
 CLOSE = 0.30
 MAX_REGION = 3
@@ -184,6 +187,20 @@ def spacing_inconsistency(words, bigrams):
     }
 
 
+def write_examples(slug, examples, subs):
+    with open(OUT / f"examples_{slug}.tsv", "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, delimiter="\t")
+        w.writerow(["type", "utt_id", "ref_words", "hyp_words", "ref_sentence", "hyp_sentence"])
+        for t in TYPES:
+            for ex in examples[t][:40]:
+                w.writerow([t, *ex])
+    with open(OUT / f"top_subs_{slug}.tsv", "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, delimiter="\t")
+        w.writerow(["ref", "hyp", "type", "count"])
+        for (r, h, t), n in subs.most_common(100):
+            w.writerow([r, h, t, n])
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     meta = {r["utt_id"]: r for r in read_tsv(MANIFESTS / "dev_heldout.tsv")}
@@ -201,20 +218,10 @@ def main():
         s, examples, subs = analyse(stem, meta, words)
         s["train_hours"] = hours
         summary["models"][label] = s
+        if label in EXAMPLE_FILES:
+            write_examples(EXAMPLE_FILES[label], examples, subs)
         print(f"{label:10s} WER {s['WER']:6.2f}  spacing-forgiven {s['WER_spacing_forgiven']:6.2f}  "
               f"+spelling {s['WER_spacing_spelling_forgiven']:6.2f}  typo {s['likely_reference_typo']}  shares {s['share_of_errors_%']}")
-    # examples and top substitutions for model B
-    with open(OUT / "examples_B.tsv", "w", encoding="utf-8", newline="") as f:
-        w = csv.writer(f, delimiter="\t")
-        w.writerow(["type", "utt_id", "ref_words", "hyp_words", "ref_sentence", "hyp_sentence"])
-        for t in TYPES:
-            for ex in examples[t][:40]:
-                w.writerow([t, *ex])
-    with open(OUT / "top_subs_B.tsv", "w", encoding="utf-8", newline="") as f:
-        w = csv.writer(f, delimiter="\t")
-        w.writerow(["ref", "hyp", "type", "count"])
-        for (r, h, t), n in subs.most_common(100):
-            w.writerow([r, h, t, n])
     summary["reference_spacing_inconsistency"] = spacing_inconsistency(words, bigrams)
     ri = summary["reference_spacing_inconsistency"]
     print(f"train refs: {ri['pairs_written_both_ways']} word pairs written both split and joined "
