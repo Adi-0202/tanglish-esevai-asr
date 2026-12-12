@@ -41,6 +41,7 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 
 | ID | Date | Experiment | Data | Key number | Tag |
 |---|---|---|---|---|---|
+| R-015 | 2026-12-12 | **Error analysis**: what kind of word errors, model B and the data curve (Mac, CPU) | dev_heldout outputs (no new decoding) | B: 32 % of errors are close spellings, 3 % spacing; WER 35.79 -> 23.16 if both forgiven; spelling share grows 7 % -> 32 % as training grows | DEV |
 | R-014 | 2026-12-09 | **Data-size curve**, Small + LoRA, 10/25/50/100/208 h, beam-5 (Kaggle T4) | train SPRING subsets; dev_heldout | WER 51.07 / 47.89 / 41.78 / 38.87 / 35.79 (zero-shot 111.92); every doubling from 25 h on significant | DEV |
 | R-013 | 2026-12-09 | Stage 1 comparison session 1: Medium + LoRA (lr 5e-4) **diverged**; Turbo + LoRA healthy | train_full; dev_300 greedy | Medium WER ~100 after loss jump at step 1,125; Turbo 43.49 at step 4,494 (Small 44.07) | DEV |
 | R-012 | 2026-12-08 | Speed test Medium / Turbo + LoRA (Kaggle T4, batch 4 x 4) | SPRING train_10h, 60 steps | 19.8 / 15.9 h audio per GPU h; 3 epochs of 208 h = 31.5 / 39.1 GPU h | CHECK |
@@ -57,6 +58,38 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 | R-000 | 2026-12-02 | SPRING cleaning and splits (P8) | SPRING-INX Tamil R1 | 222.1 h kept of 225.7 h | DATA |
 
 ---
+
+## R-015 · Error analysis: which word errors are real, and which are spelling / spacing noise · DEV
+
+- **Date:** 2026-12-12 · **Where:** Mac, CPU, 1 s. Code `src/error_analysis.py`. No new decoding: reads the saved per-utterance scores (`results/scores/spring_dev_heldout__*.utts.tsv`, normalised text) of zero-shot Small (R-005), the data-curve models and model B (R-014, R-011). Dev only; test untouched.
+- **Method:** every run of wrong words between two correct words (up to 3 words; longer runs are split word by word) gets one type. The types add up exactly to the WER.
+  - *spacing*: same letters, only the spaces differ (`வச்சு தான்` -> `வச்சுதான்`, `check up` -> `checkup`)
+  - *close spelling*: letters differ by at most 30 % (`இப்போ` -> `இப்ப`, `இல்லை` -> `இல்ல`, `மத்தவங்கலுக்கு` -> `மத்தவங்களுக்கு`). Can be harmless (spoken vs written form, reference typo) **or** a real change (`அந்த` -> `இந்த`, `தரும்` -> `தருவோம்`): an upper bound for "harmless".
+  - *wrong language*: a Tamil word came out as an English word or the reverse (`சேவல்` -> `travel`): real error
+  - *english*: an English reference word is wrong; *deleted* / *inserted*; *other*: a different word
+
+| Model | WER | spacing forgiven | + close spelling forgiven | spacing % | close spelling % | wrong language % | english % | deleted % | inserted % | other % |
+|---|---|---|---|---|---|---|---|---|---|---|
+| zero-shot | 111.92 | 111.79 | 104.30 | 0.1 | 6.7 | 15.3 | 3.1 | 17.4 | 22.6 | 34.6 |
+| 10 h | 51.07 | 50.49 | 36.97 | 1.1 | 26.5 | 6.6 | 9.2 | 7.4 | 11.2 | 38.0 |
+| 25 h | 47.89 | 47.25 | 33.76 | 1.3 | 28.2 | 5.9 | 8.9 | 6.9 | 13.8 | 35.0 |
+| 50 h | 41.78 | 40.92 | 28.62 | 2.1 | 29.4 | 6.0 | 9.9 | 6.7 | 9.1 | 36.8 |
+| 100 h | 38.87 | 37.82 | 25.88 | 2.7 | 30.7 | 5.4 | 9.4 | 7.2 | 9.7 | 34.9 |
+| B (208 h) | 35.79 | 34.75 | 23.16 | 2.9 | 32.4 | 5.2 | 9.2 | 6.6 | 8.5 | 35.2 |
+
+(% columns = share of all word errors.)
+
+Model B by clip length (WER, ref words): 0–2 s 37.1 (928), 2–4 s 42.6 (2,387), 4–8 s 40.8 (5,046), 8–15 s 33.4 (17,245), 15 s+ 35.0 (1,163). By recording kind: CRESC_C 66.9 (1,418), IN 47.0 (5,333), SHA1P_C 31.6 (9,621), SHA1P_M 29.6 (10,397).
+
+Reference noise in SPRING itself (train_pool text): **1,887 word pairs are written both split and joined** (63,646 split vs 59,591 joined occurrences), e.g. `மட்டும் தான்` 532x vs `மட்டும்தான்` 593x, `அது தான்` 231x vs `அதுதான்` 503x. Likely reference typos (ref word seen <= 2x in 208 h, model's word >= 20x, close spelling): 136 cases, 0.51 WER points for B (a lower bound; e.g. `னல்லா` for `நல்லா`).
+
+**What it means (in plain words):**
+- **About a third of model B's "errors" are spelling-level differences**, mostly spoken vs written forms of the same Tamil word, which SPRING writes inconsistently. Forgiving them takes WER from 35.8 to 23.2. Some of these are real meaning changes, so the true "harmless" share is somewhere below that; the human rating study is what will settle it.
+- **The better the model, the more of its WER is spelling noise** (7 % of errors at zero-shot -> 32 % at 208 h). So WER increasingly measures disagreement about spelling, not understanding: the core argument for the SLT-Eval paper.
+- Even the references disagree with themselves on spacing for 1,887 common word pairs, so a perfect model cannot reach 0 WER on SPRING.
+- The really wrong part (other + wrong language + deleted + inserted + english) is still about 2/3 of errors, i.e. about 23 WER points for B.
+- Spontaneous conversation (CRESC_C, 67 WER) is far harder than read/prompted speech (~30); very short clips are harder than long ones.
+- **Files:** `results/error_analysis/summary.json` (all numbers above), `examples_B.tsv` (up to 40 examples per type) and `top_subs_B.tsv` (most common single-word swaps); the two `.tsv` files are not in git, like the other per-utterance files.
 
 ## R-014 · Data-size curve: Whisper-Small + LoRA trained on 10 / 25 / 50 / 100 / 208 h of SPRING · DEV
 - **Date:** 2026-12-09 · **Where:** Kaggle Tesla T4 (account 1), training code `da83d7f`, evaluation code `da83d7f` (100 h: `3d0eedf`, same scoring). All runs status DONE, no divergence.

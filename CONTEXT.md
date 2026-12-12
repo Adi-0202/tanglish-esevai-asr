@@ -164,10 +164,12 @@ Legend: [ ] not started, [~] in progress, [x] done
 3. ✅ P9 tools + A1 SPRING stats (2026-12-06). **P10 notebook ready:** `notebooks/p10_zero_shot_baselines.ipynb` (clones the public GitHub repo; tested locally on 4 dev clips). Owner: commit + push, upload notebook to Kaggle (GPU, Internet on, add SPRING dataset), run with `RUN_TEST = False` (dev), send `p10_results.zip`. Then log test runs in `logs/test_access_log.md` and run with `RUN_TEST = True`. Record every number in `results/result_metrics.md` (CLAUDE.md rule 9).
    - **2026-12-06 dev run done** (R-005, D-036 WER_no_loop diagnostic). Test runs logged in `logs/test_access_log.md`. Next: owner commits + pushes, on Kaggle sets `RUN_DEV = False`, `RUN_TEST = True`, runs (≈1.5–2 h), puts zip in `Kaggle_results/` → record as REPORTABLE, then P11 (Stage 1 training notebook).
    - **2026-12-07 P10 test done** (R-007 REPORTABLE). **Next: P11 Stage 1 training notebook** (Whisper-Small + LoRA on SPRING train, Kaggle, checkpoint + resume; speed test on train_10h first per D-024).
+4b. **SLT-Eval paper prep (no GPU, while runs finish):** ✅ error analysis (R-015). Next: metric-vs-human scoring script, rating sheet + rater guide (fill after own recordings: ~100 SPRING + ~100 e-Sevai clips, 3-4 models, 2-3 raters), IndicConformer zero-shot baseline (~2 GPU h), ACL paper skeleton. Ask sir: is SLT-Eval the main target or a backup?
 4a. **Now (D-043):** commit + push. Account 1: data curve, Small LoRA, `TRAIN_SET` 10h (`RUN_TAG="3ep"`), 25h, 50h, 100h: `MODE="train"` then `"evaluate"` each. Accounts 2-3: `MODE="speedtest"` for (medium, lora), (turbo, lora), (small, full), then train on train_full, then evaluate. Send each zip renamed.
 4. ✅ **P11 done (R-011).** Was: on Kaggle set `MODE="train"`, `TRAIN_SET="train_full.tsv"`, `PACK=False`, `EPOCHS=3` (D-041, ~10.8 h; if PAUSED, re-run cell 4 to resume), send `p11_results.zip`; then `MODE="evaluate"` (beam-5 on dev_heldout) -> model B. Earlier: owner commits + pushes; on Kaggle: add secret `HF_TOKEN` (HF write token), attach SPRING datasets, GPU T4, Internet on; run notebook with `MODE = "speedtest"` (~15 min), send `p11_results.zip`. Then choose train size + packing, run `MODE = "train"` (re-run to resume), then `MODE = "evaluate"` (dev only).
 
 ## 12. Open questions for the owner
+- SLT-Eval 2027 (deadline 2027-01-22): main target or backup? (ask sir)
 - **Parked (do last, only if time):** Stage 2 ablation with weighted loss on English / switch points / Tamil endings (D-037, `docs/literature_check_novelty.md`). Cite as extension of arXiv 2510.18724 + 2606.06985.
 
 - Weekly Kaggle GPU quota (Settings page) and which GPU is offered (T4 x2 or P100).
@@ -186,6 +188,8 @@ Legend: [ ] not started, [~] in progress, [x] done
 Scope cuts for 1 month: no DoRA, 1 seed (3 seeds only for model C if time), no LLM corrector; Path 1 only as a cheap inference-time glossary prompt if time is left.
 
 ## 13. Session log (newest first)
+
+- **2026-12-12 (SLT-Eval + error analysis):** Target venue option: SLT-Eval 2027 workshop (COLING 2027, deadline 2027-01-22, ACL format, anonymous, 8 or 4 pages; theme "beyond proxy metrics"). Fits if framed as an evaluation paper + small human rating study (SPRING + e-Sevai clips, after own recordings). Error analysis done (R-015, `src/error_analysis.py`): for model B 32 % of word errors are close spellings, 3 % spacing; WER 35.79 -> 23.16 if forgiven; spelling share grows 7 % -> 32 % with more training; SPRING refs write 1,887 word pairs both split and joined. Small full fine-tune running on account 1 (~12-17 GPU h, 2 sessions).
 
 - **2026-12-09 (data curve):** Small LoRA on 10/25/50/100 h done on account 1 (R-014): dev_heldout WER 51.07 / 47.89 / 41.78 / 38.87, 208 h 35.79; steady ~3 WER per doubling, not saturated. Account 1 is free -> next: Small full fine-tune (D-043).
 
