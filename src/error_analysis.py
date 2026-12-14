@@ -46,6 +46,9 @@ MODELS = [  # (label, hours of training data, score file stem)
     ("50h", 50, "spring_dev_heldout__B_s1_train_50h_single"),
     ("100h", 100, "spring_dev_heldout__B_s1_train_100h_single"),
     ("B (208h)", 208, "spring_dev_heldout__B_s1_train_full_single"),
+    ("Small full FT (208h)", 208, "spring_dev_heldout__S1_s1_train_full_single_fullft"),
+    ("Medium+LoRA (208h)", 208, "spring_dev_heldout__S1_s1_train_full_single_medium_lr1e-4"),
+    ("Turbo+LoRA (208h)", 208, "spring_dev_heldout__S1_s1_train_full_single_turbo"),
     ("IndicConformer rnnt", 0, "spring_dev_heldout__indicconformer_rnnt"),
     ("IndicConformer ctc", 0, "spring_dev_heldout__indicconformer_ctc"),
 ]

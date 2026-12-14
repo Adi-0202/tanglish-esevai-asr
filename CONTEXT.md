@@ -158,6 +158,8 @@ Legend: [ ] not started, [~] in progress, [x] done
 
 ## 11. Next actions (in order)
 
+0. **Now (2026-12-14), before own data arrives:** Stage 2 from both B and Turbo (D-049). Model side: build the P13 Stage 2 notebook (start from a Stage 1 adapter, train on e-Sevai train, pick by e-Sevai dev, forgetting check on SPRING) and test it on pilot clips; build the recorder-export -> manifest + model-B draft tool for P6. Owner side: recordings, card review, recorder deploy.
+
 1. ✅ SPRING uploaded (2026-12-03): private Kaggle dataset `adityasuresh1010/spring-inx-tamil-flac` (985 FLAC + 10 manifests + loader + README, status ready). Last P8 check: a Kaggle notebook reads one clip by offset (done inside the P11 notebook).
 2. P4 finish: owner reviews `data/cards/review/TEMPLATES_REVIEW.md` (one entry per template) (fix templates in `card_spec.yaml`, re-run `src/make_cards.py`); friend tries 10 cards aloud; then cards frozen. Owner + friend read `docs/data_collection_guide.md` and start booking speakers (pilot first).
 2b. P5: recorder v2 built and tested locally (phone + laptop view, fake-mic pipeline test). The HF Space was paused (free CPU quota), so the app runs on **Render** (D-033); storage stays the private HF dataset. **Owner: deploy it** with `docs/recorder_deploy.md` (commit + push `app/recorder`, Render web service: Docker, root `app/recorder`, Singapore, Free, 4 env vars incl. `RECORDER_USERS` and `SESSION_SECRET`), then a real mic check on each person's phone/laptop, then pilot (5 dev speakers). First Docker build happens on Render (no Docker on the Mac): if it fails, send the build log.
@@ -188,6 +190,10 @@ Legend: [ ] not started, [~] in progress, [x] done
 Scope cuts for 1 month: no DoRA, 1 seed (3 seeds only for model C if time), no LLM corrector; Path 1 only as a cheap inference-time glossary prompt if time is left.
 
 ## 13. Session log (newest first)
+
+- **2026-12-14 (all-runs table):** `results/all_runs_summary.md` = every system and metric in one table; translit + lenient WER added for the three new models (R-020). Stage 1 GPU work complete except optional zero-shot Medium/Turbo on dev_heldout and the final test runs (end only).
+
+- **2026-12-14 (comparison evaluated):** Official dev_heldout (beam-5) numbers (R-019): Turbo+LoRA **33.65** WER / 13.97 CER, Medium+LoRA 34.35, Small full fine-tune 35.63, B 35.79. Only Turbo beats B for sure (−2.14 [−2.81, −1.42], Holm p < 0.001); full fine-tune = LoRA on Small. Full fine-tune HF repo cleaned (69.6 GB old copies deleted); Medium/Turbo best adapters uploaded to HF from Kaggle outputs. Open: which Stage 1 model starts Stage 2 (B or Turbo).
 
 - **2026-12-14 (comparison runs trained):** Small full fine-tune, Medium+LoRA (lr 1e-4) and Turbo+LoRA all DONE (R-018). Best greedy dev_300 WER: Medium 33.28, Turbo 33.52, Small full 35.07 vs B 37.86. Private HF storage full (~75 GB from the full fine-tune repo), so Medium/Turbo session-2 checkpoints (incl. best) were not uploaded. Notebook evaluate cell now also takes the best checkpoint from an attached Kaggle notebook output. Next: find the best checkpoints, run `MODE="evaluate"` for all three (dev_heldout, beam-5).
 

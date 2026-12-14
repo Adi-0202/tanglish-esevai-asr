@@ -41,6 +41,8 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 
 | ID | Date | Experiment | Data | Key number | Tag |
 |---|---|---|---|---|---|
+| R-020 | 2026-12-14 | **WER_translit + lenient WER for Small full FT, Medium, Turbo** (Mac re-scoring) + one all-runs table `results/all_runs_summary.md` | dev_heldout outputs (no new decoding) | Turbo WER 33.65 -> translit 33.32, lenient 20.85; ranking unchanged under every metric | DEV |
+| R-019 | 2026-12-14 | **Model/method comparison, official dev numbers** (beam-5): Small full fine-tune, Medium+LoRA, Turbo+LoRA vs model B | dev_heldout (2,029 utts) | WER: Turbo **33.65**, Medium 34.35, Small full 35.63, B 35.79. Only Turbo beats B for sure (−2.14 [−2.81, −1.42]); full fine-tune = LoRA | DEV |
 | R-018 | 2026-12-14 | **Model/method comparison training (D-043)**: Small full fine-tune, Medium+LoRA (lr 1e-4), Turbo+LoRA, all on train_full, 3 epochs | dev_300, greedy (checkpoint choice only) | best greedy dev WER: Medium 33.28, Turbo 33.52, Small full 35.07 vs Small+LoRA (B) 37.86; official dev_heldout numbers still to come | DEV |
 | R-017 | 2026-12-12 | **Transliteration-aware WER** (English in Tamil letters counts as right), all dev systems re-scored (Mac) | dev_heldout outputs (no new decoding) | IndicConformer RNNT 60.61 -> 49.43 (11.2 points are only script); B 35.79 -> 35.46; matcher 42/43 on fresh word pairs | DEV |
 | R-016 | 2026-12-12 | **IndicConformer-600M zero-shot** (RNNT + CTC), Mac CPU | dev_heldout (2,029 utts) | WER 60.61 (RNNT) / 62.25 (CTC) vs Whisper-Small zero-shot 111.92 and model B 35.79; English words 0 % right (all written in Tamil letters) | DEV |
@@ -61,6 +63,63 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 | R-000 | 2026-12-02 | SPRING cleaning and splits (P8) | SPRING-INX Tamil R1 | 222.1 h kept of 225.7 h | DATA |
 
 ---
+
+## R-020 · Extra metrics for the three new Stage 1 models + all-runs table · DEV
+- **Date:** 2026-12-14 · **Where:** Mac CPU, `src/score_translit.py` (R-017 rules) and `src/error_analysis.py` (R-015 rules), with the three R-019 systems added. Older systems re-scored too; their numbers are unchanged.
+- **Data:** the R-019 dev_heldout outputs (no new decoding). Test untouched.
+
+| System | WER | WER_translit | WER spacing forgiven | Lenient WER (spacing + close spelling) | Close-spelling share of errors % |
+|---|---|---|---|---|---|
+| Small full FT 208h | 35.63 | 35.15 | 34.63 | 23.0 | 32.7 |
+| Medium+LoRA 208h | 34.35 | 33.99 | 33.18 | 21.88 | 32.9 |
+| Turbo+LoRA 208h | 33.65 | 33.32 | 32.56 | 20.85 | 34.8 |
+
+**What it means:**
+- Writing English in Tamil letters is not an issue for any trained model (translit changes WER by only 0.3–0.5 points).
+- About a third of every trained model's errors are close spellings (32.7–34.8 %), the same as B: bigger models do not fix the spelling style of the references.
+- The ranking (Turbo < Medium < Small full ≈ B) is the same under WER, CER, WER_translit and lenient WER.
+- **All-runs table:** `results/all_runs_summary.md` collects every system and metric in one place (built from the saved files).
+
+- **Files:** `results/translit/summary.json`, `results/error_analysis/summary.json` (in git); `results/translit/rewrites_*.tsv`, `results/error_analysis/*.tsv` (not in git).
+
+## R-019 · Model/method comparison on SPRING dev_heldout (official dev numbers, D-043) · DEV
+- **Date:** 2026-12-14 · **Where:** Kaggle Tesla T4, three accounts, code `e8295f4` (`MODE="evaluate"`). Test not touched.
+- **Models:** best checkpoint of each R-018 run (Small full fine-tune step 13,482; Medium+LoRA step 13,482; Turbo+LoRA step 17,976), merged (`src/export_merged.py`). **Decoding:** frozen D-035 (beam 5), same as A and B.
+- **Data:** all of SPRING `dev_heldout` (2,029 utts, 26,769 words, 15 recording groups).
+
+| Metric | B: Small + LoRA | Small full fine-tune | Medium + LoRA | **Turbo + LoRA** |
+|---|---|---|---|---|
+| WER | 35.79 | 35.63 | 34.35 | **33.65** |
+| CER | 15.56 | 15.52 | 14.80 | **13.97** |
+| WER without loop/runaway (diag.) | 35.38 | 34.92 | **33.21** | 33.26 |
+| sub / del / ins % | 25.78 / 4.54 / 5.47 | 25.37 / 4.44 / 5.82 | 24.04 / 4.25 / 6.07 | 24.12 / 4.29 / 5.24 |
+| English word accuracy | 81.87 | 82.67 | **85.23** | 84.70 |
+| Acronym accuracy (Latin) | 54.17 | 41.67 | **59.72** | 48.61 |
+| Switch-word error | 28.21 | 27.58 | **25.49** | 25.53 |
+| Ending error | 32.93 | 32.49 | 30.06 | **28.84** |
+| Civic-term error (38 terms) | 36.84 | 23.68 | **21.05** | 26.32 |
+| Loop % / runaway % | 0.59 / 0.05 | 0.54 / 0.15 | 0.79 / 0.20 | 0.59 / 0.15 |
+
+Significance (paired bootstrap over 15 recording groups, 10,000 draws; Holm over these 6 comparisons per metric; negative = second system better):
+
+| Comparison | WER diff [95 % range] | p (Holm) | CER diff [95 % range] | p (Holm) |
+|---|---|---|---|---|
+| B -> Small full | −0.16 [−0.64, +0.47] | 0.53 (0.53) | −0.04 [−0.44, +0.40] | 0.81 (0.81) |
+| B -> Medium | −1.44 [−2.43, −0.17] | 0.031 (0.12) | −0.76 [−1.28, −0.14] | 0.019 (0.057) |
+| B -> **Turbo** | **−2.14 [−2.81, −1.42]** | <0.001 (<0.001) | **−1.58 [−2.25, −1.05]** | <0.001 (<0.001) |
+| Medium -> Turbo | −0.70 [−1.80, +0.19] | 0.13 (0.26) | −0.82 [−1.61, −0.17] | 0.014 (0.054) |
+| Small full -> Medium | −1.27 [−2.51, +0.16] | 0.082 (0.25) | −0.72 [−1.58, +0.20] | 0.12 (0.23) |
+| Small full -> Turbo | −1.97 [−3.12, −1.14] | <0.001 (<0.001) | −1.54 [−2.54, −0.83] | <0.001 (<0.001) |
+
+**What it means:**
+- **Turbo is the best Stage 1 model:** WER 35.79 -> 33.65, CER 15.56 -> 13.97 vs B, and this holds after the Holm correction. That is about 6 % fewer word errors and 10 % fewer character errors.
+- **Medium is a bit better than B** (−1.44 WER), but not certain once we correct for doing 6 comparisons. Medium vs Turbo: no clear winner on WER.
+- **LoRA loses nothing vs full fine-tuning** on Small (35.79 vs 35.63, no real difference), while saving a lot of storage (a ~75 MB adapter vs ~3 GB per checkpoint) and fitting bigger models on a T4.
+- Bigger models gain only ~1.5–2 WER points: most remaining errors are the spelling/spacing kind from R-015, not lack of model size.
+- Small details (acronyms 38–72 cases, civic terms 38) jump around between models; too few items to read much into.
+- The Holm family here is the 6 comparisons in this table, chosen after D-043 but before seeing these numbers; the planned "best trained vs best zero-shot" comparison is unchanged.
+
+- **Files:** `results/scores/spring_dev_heldout__S1_s1_train_full_single_{fullft,medium_lr1e-4,turbo}.summary.json` (Kaggle scorer), bootstrap `results/model_comparison/bootstrap_dev_heldout.json`; raw zips `Kaggle_results/p11_eval_{finetune,medium,turbo}/` (not in git); hyp `results/hyp/` and `.utts.tsv` (not in git).
 
 ## R-018 · Model/method comparison: training runs on train_full (D-043) · DEV
 - **Date:** 2026-12-14 (zips) · **Where:** Kaggle Tesla T4, three accounts; code `d3ca604` (full fine-tune), `fe3dcc0` (Medium, Turbo; trainer unchanged) · **Script:** `src/train_stage1.py` via `notebooks/p11_stage1_training.ipynb` (`MODE="train"`), all status DONE.

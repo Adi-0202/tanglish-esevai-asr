@@ -94,5 +94,41 @@
   "matches_en_ref_ta_hyp": 45,
   "matches_ta_ref_en_hyp": 34,
   "utts_changed": 65
+ },
+ "Small full FT 208h": {
+  "n_words": 26769,
+  "WER": 35.63,
+  "WER_translit": 35.15,
+  "WER_points_from_script": 0.47,
+  "english_word_acc": 82.67,
+  "english_word_acc_translit": 83.79,
+  "n_english_ref_words": 6786,
+  "matches_en_ref_ta_hyp": 76,
+  "matches_ta_ref_en_hyp": 37,
+  "utts_changed": 84
+ },
+ "Medium+LoRA 208h": {
+  "n_words": 26769,
+  "WER": 34.35,
+  "WER_translit": 33.99,
+  "WER_points_from_script": 0.36,
+  "english_word_acc": 85.23,
+  "english_word_acc_translit": 86.12,
+  "n_english_ref_words": 6786,
+  "matches_en_ref_ta_hyp": 60,
+  "matches_ta_ref_en_hyp": 29,
+  "utts_changed": 69
+ },
+ "Turbo+LoRA 208h": {
+  "n_words": 26769,
+  "WER": 33.65,
+  "WER_translit": 33.32,
+  "WER_points_from_script": 0.34,
+  "english_word_acc": 84.7,
+  "english_word_acc_translit": 85.48,
+  "n_english_ref_words": 6786,
+  "matches_en_ref_ta_hyp": 54,
+  "matches_ta_ref_en_hyp": 31,
+  "utts_changed": 69
  }
 }

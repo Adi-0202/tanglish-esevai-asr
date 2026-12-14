@@ -477,6 +477,243 @@
    },
    "train_hours": 208
   },
+  "Small full FT (208h)": {
+   "n_utts": 2029,
+   "n_words": 26769,
+   "WER": 35.63,
+   "WER_spacing_forgiven": 34.63,
+   "WER_spacing_spelling_forgiven": 23.0,
+   "share_of_errors_%": {
+    "spacing": 2.8,
+    "wrong_language": 5.2,
+    "close_spelling": 32.7,
+    "english": 8.6,
+    "deleted": 6.0,
+    "inserted": 10.0,
+    "other": 34.8
+   },
+   "wer_points": {
+    "spacing": 0.99,
+    "wrong_language": 1.85,
+    "close_spelling": 11.63,
+    "english": 3.06,
+    "deleted": 2.13,
+    "inserted": 3.58,
+    "other": 12.38
+   },
+   "regions": {
+    "spacing": 133,
+    "wrong_language": 451,
+    "close_spelling": 2245,
+    "english": 427,
+    "deleted": 527,
+    "inserted": 880,
+    "other": 2445
+   },
+   "likely_reference_typo": {
+    "pieces": 121,
+    "wer_points": 0.45
+   },
+   "WER_by_length": {
+    "0-2s": [
+     43.9,
+     928
+    ],
+    "2-4s": [
+     42.6,
+     2387
+    ],
+    "4-8s": [
+     39.5,
+     5046
+    ],
+    "8-15s": [
+     33.0,
+     17245
+    ],
+    "15-+s": [
+     36.5,
+     1163
+    ]
+   },
+   "WER_by_kind": {
+    "CRESC_C": [
+     66.6,
+     1418
+    ],
+    "IN": [
+     47.9,
+     5333
+    ],
+    "SHA1P_C": [
+     31.2,
+     9621
+    ],
+    "SHA1P_M": [
+     29.2,
+     10397
+    ]
+   },
+   "train_hours": 208
+  },
+  "Medium+LoRA (208h)": {
+   "n_utts": 2029,
+   "n_words": 26769,
+   "WER": 34.35,
+   "WER_spacing_forgiven": 33.18,
+   "WER_spacing_spelling_forgiven": 21.88,
+   "share_of_errors_%": {
+    "spacing": 3.4,
+    "wrong_language": 3.9,
+    "close_spelling": 32.9,
+    "english": 7.7,
+    "deleted": 6.3,
+    "inserted": 11.3,
+    "other": 34.5
+   },
+   "wer_points": {
+    "spacing": 1.17,
+    "wrong_language": 1.35,
+    "close_spelling": 11.3,
+    "english": 2.65,
+    "deleted": 2.15,
+    "inserted": 3.87,
+    "other": 11.86
+   },
+   "regions": {
+    "spacing": 156,
+    "wrong_language": 333,
+    "close_spelling": 2176,
+    "english": 363,
+    "deleted": 544,
+    "inserted": 958,
+    "other": 2356
+   },
+   "likely_reference_typo": {
+    "pieces": 121,
+    "wer_points": 0.45
+   },
+   "WER_by_length": {
+    "0-2s": [
+     34.3,
+     928
+    ],
+    "2-4s": [
+     44.0,
+     2387
+    ],
+    "4-8s": [
+     38.6,
+     5046
+    ],
+    "8-15s": [
+     31.7,
+     17245
+    ],
+    "15-+s": [
+     35.3,
+     1163
+    ]
+   },
+   "WER_by_kind": {
+    "CRESC_C": [
+     65.9,
+     1418
+    ],
+    "IN": [
+     46.9,
+     5333
+    ],
+    "SHA1P_C": [
+     30.5,
+     9621
+    ],
+    "SHA1P_M": [
+     27.1,
+     10397
+    ]
+   },
+   "train_hours": 208
+  },
+  "Turbo+LoRA (208h)": {
+   "n_utts": 2029,
+   "n_words": 26769,
+   "WER": 33.65,
+   "WER_spacing_forgiven": 32.56,
+   "WER_spacing_spelling_forgiven": 20.85,
+   "share_of_errors_%": {
+    "spacing": 3.3,
+    "wrong_language": 3.9,
+    "close_spelling": 34.8,
+    "english": 8.2,
+    "deleted": 6.9,
+    "inserted": 8.9,
+    "other": 34.1
+   },
+   "wer_points": {
+    "spacing": 1.09,
+    "wrong_language": 1.32,
+    "close_spelling": 11.71,
+    "english": 2.75,
+    "deleted": 2.31,
+    "inserted": 2.99,
+    "other": 11.48
+   },
+   "regions": {
+    "spacing": 146,
+    "wrong_language": 320,
+    "close_spelling": 2280,
+    "english": 385,
+    "deleted": 576,
+    "inserted": 719,
+    "other": 2264
+   },
+   "likely_reference_typo": {
+    "pieces": 124,
+    "wer_points": 0.46
+   },
+   "WER_by_length": {
+    "0-2s": [
+     33.6,
+     928
+    ],
+    "2-4s": [
+     39.8,
+     2387
+    ],
+    "4-8s": [
+     38.4,
+     5046
+    ],
+    "8-15s": [
+     31.3,
+     17245
+    ],
+    "15-+s": [
+     35.6,
+     1163
+    ]
+   },
+   "WER_by_kind": {
+    "CRESC_C": [
+     64.7,
+     1418
+    ],
+    "IN": [
+     44.1,
+     5333
+    ],
+    "SHA1P_C": [
+     29.9,
+     9621
+    ],
+    "SHA1P_M": [
+     27.5,
+     10397
+    ]
+   },
+   "train_hours": 208
+  },
   "IndicConformer rnnt": {
    "n_utts": 2029,
    "n_words": 26769,

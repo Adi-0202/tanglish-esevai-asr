@@ -30,6 +30,9 @@ SYSTEMS = [
     ("Small+LoRA 50h", "spring_dev_heldout__B_s1_train_50h_single"),
     ("Small+LoRA 100h", "spring_dev_heldout__B_s1_train_100h_single"),
     ("B (Small+LoRA 208h)", "spring_dev_heldout__B_s1_train_full_single"),
+    ("Small full FT 208h", "spring_dev_heldout__S1_s1_train_full_single_fullft"),
+    ("Medium+LoRA 208h", "spring_dev_heldout__S1_s1_train_full_single_medium_lr1e-4"),
+    ("Turbo+LoRA 208h", "spring_dev_heldout__S1_s1_train_full_single_turbo"),
 ]
 
 
