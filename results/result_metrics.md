@@ -41,6 +41,7 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 
 | ID | Date | Experiment | Data | Key number | Tag |
 |---|---|---|---|---|---|
+| R-018 | 2026-12-14 | **Model/method comparison training (D-043)**: Small full fine-tune, Medium+LoRA (lr 1e-4), Turbo+LoRA, all on train_full, 3 epochs | dev_300, greedy (checkpoint choice only) | best greedy dev WER: Medium 33.28, Turbo 33.52, Small full 35.07 vs Small+LoRA (B) 37.86; official dev_heldout numbers still to come | DEV |
 | R-017 | 2026-12-12 | **Transliteration-aware WER** (English in Tamil letters counts as right), all dev systems re-scored (Mac) | dev_heldout outputs (no new decoding) | IndicConformer RNNT 60.61 -> 49.43 (11.2 points are only script); B 35.79 -> 35.46; matcher 42/43 on fresh word pairs | DEV |
 | R-016 | 2026-12-12 | **IndicConformer-600M zero-shot** (RNNT + CTC), Mac CPU | dev_heldout (2,029 utts) | WER 60.61 (RNNT) / 62.25 (CTC) vs Whisper-Small zero-shot 111.92 and model B 35.79; English words 0 % right (all written in Tamil letters) | DEV |
 | R-015 | 2026-12-12 | **Error analysis**: what kind of word errors, model B and the data curve (Mac, CPU) | dev_heldout outputs (no new decoding) | B: 32 % of errors are close spellings, 3 % spacing; WER 35.79 -> 23.16 if both forgiven; spelling share grows 7 % -> 32 % as training grows | DEV |
@@ -60,6 +61,28 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 | R-000 | 2026-12-02 | SPRING cleaning and splits (P8) | SPRING-INX Tamil R1 | 222.1 h kept of 225.7 h | DATA |
 
 ---
+
+## R-018 · Model/method comparison: training runs on train_full (D-043) · DEV
+- **Date:** 2026-12-14 (zips) · **Where:** Kaggle Tesla T4, three accounts; code `d3ca604` (full fine-tune), `fe3dcc0` (Medium, Turbo; trainer unchanged) · **Script:** `src/train_stage1.py` via `notebooks/p11_stage1_training.ipynb` (`MODE="train"`), all status DONE.
+- **Setup:** same as model B (R-010) except the one thing compared: train `train_full` (95,860 clips, 208.06 h), single clips, 3 epochs = 17,976 steps, effective batch 16, warmup 500, seed 20261207. Checks on `dev_300` with **greedy** decoding every 2,247 steps; best check kept. Test untouched.
+
+| Run | Model / method | lr | Batch | Sec/step (T4) | Best greedy dev_300 WER (step) | CER at best | Last check WER |
+|---|---|---|---|---|---|---|---|
+| B (R-010, for comparison) | Small + LoRA r32 | 5e-4 | 8 x 2 | – | 37.86 (17,976) | 16.14 | 37.86 |
+| `s1_train_full_single_fullft` | Small, **full fine-tune** | 1e-5 | 8 x 2 | 2.09 | **35.07** (13,482) | 15.11 | 35.31 |
+| `s1_train_full_single_medium_lr1e-4` | **Medium** + LoRA r32 | 1e-4 (D-044) | 4 x 4 | 6.40 | **33.28** (13,482) | 13.88 | 33.61 |
+| `s1_train_full_single_turbo` | **Large-v3-Turbo** + LoRA r32 | 5e-4 | 4 x 4 | 8.08 | **33.52** (17,976) | 13.59 | 33.52 |
+
+Full fine-tune dev checks (all saved): 43.04, 39.10, 38.60, 36.62, 36.17, **35.07**, 35.26, 35.31. Medium (only the last session's history was saved): 33.28, 33.56, 33.61. Turbo (last session): 36.64, 34.69, **33.52**.
+
+**What it means:**
+- All three beat model B on the quick greedy check: Medium −4.6 WER, Turbo −4.3, Small full fine-tune −2.8. Bigger models help a bit; full fine-tuning of Small also helps over LoRA.
+- Medium and full fine-tune peaked at step 13,482 (epoch 2.3) and got slightly worse after (start of over-fitting). Turbo was still improving at the very end.
+- Costs per step on a T4: Medium is about 3x and Turbo about 4x slower than Small full fine-tuning.
+- These are **greedy dev_300** numbers, only for picking the checkpoint. The official comparison needs `MODE="evaluate"` (beam-5 on dev_heldout, same as B's 35.79).
+- **Checkpoint storage problem:** the private HF storage filled up (the full fine-tune repo used ~75 GB), so Medium and Turbo checkpoints from their last session were not uploaded. HF has only their session-1 `last` (about step 12,900 / 13,350). Their best checkpoints (Medium step 13,482, Turbo step 17,976) were downloaded from the Kaggle notebook outputs and uploaded to `best/` in their HF repos on 2026-12-14 (step and file sizes checked) after the full fine-tune repo's old checkpoint copies (69.6 GB) were deleted.
+
+- **Files:** `Kaggle_results/p11_results_{finetune,medium,turbo}/` (`history.jsonl`, `best_state.json`, `last_state.json`, `DONE`, `info.json`; not in git). Checkpoints: HF repos `Adi-0202/tanglish-s1-train-full-single-fullft` (best + last), `…-medium-lr1e-4` and `…-turbo` (session-1 last only); Medium/Turbo `best/` uploaded by hand from the Kaggle outputs.
 
 ## R-017 · Transliteration-aware WER: how much error is only the writing system? · DEV
 

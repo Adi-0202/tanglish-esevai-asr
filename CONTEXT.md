@@ -189,6 +189,8 @@ Scope cuts for 1 month: no DoRA, 1 seed (3 seeds only for model C if time), no L
 
 ## 13. Session log (newest first)
 
+- **2026-12-14 (comparison runs trained):** Small full fine-tune, Medium+LoRA (lr 1e-4) and Turbo+LoRA all DONE (R-018). Best greedy dev_300 WER: Medium 33.28, Turbo 33.52, Small full 35.07 vs B 37.86. Private HF storage full (~75 GB from the full fine-tune repo), so Medium/Turbo session-2 checkpoints (incl. best) were not uploaded. Notebook evaluate cell now also takes the best checkpoint from an attached Kaggle notebook output. Next: find the best checkpoints, run `MODE="evaluate"` for all three (dev_heldout, beam-5).
+
 - **2026-12-14 (saying codes):** Pronunciation table for codes, acronyms and survey numbers (TANGEDCO, REV-103, 371/7C with "by"/"slash"/"bar") added to `docs/data_collection_guide.md`; R7 in `docs/transcription_guide.md` now says a spoken separator becomes `/` or `-`, never a word (D-048). Speakers are not coached.
 
 - **2026-12-12 (WER_translit):** transliteration-aware WER built (D-047, R-017): English written in Tamil letters counts as right if it sounds the same. IndicConformer 60.61 -> 49.43 (11.2 points only script), model B 35.79 -> 35.46 (B still clearly best). Matcher 42/43 on fresh word pairs; added to the rating-study metrics. Does not change the writing rule or headline WER.
