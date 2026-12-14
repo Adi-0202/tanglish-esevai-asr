@@ -62,6 +62,25 @@ Goal: **60 speakers** (target), **48 speakers minimum** (core). Each speaker = o
 - **Re-record only if:** loud noise over the speech, long silence, they read the card word by word, they used the wrong card, or the audio is cut off.
 - Clip length: aim for 5–15 s. Under 2 s or over 30 s → re-record.
 
+### Saying codes, acronyms and survey numbers
+
+Any natural way of saying a code is fine. The transcript is the same either way (transcription guide R3, R7), and the variety helps the model.
+
+| On the card | Common ways to say it | Transcript |
+|---|---|---|
+| TANGEDCO | "tan-jed-co" (as a word, most common), or letter by letter | `TANGEDCO` |
+| REV-103 | "R E V one zero three", "R E V one-oh-three", "R E V hundred and three" | `REV-103` |
+| TNPDS, OTP, CAN, VAO, CSC | letter by letter | `TNPDS`, `OTP` … |
+| PAN card | "pan card" (as a word) | `PAN card` |
+| DOB | "D O B", or "date of birth" | what was said: `DOB` or `date of birth` |
+| RI | "R I", or "revenue inspector" | what was said |
+| 371/7C (survey number) | "three seventy-one **by** seven C" (most common), "three seven one by seven C", "… slash …", "… bar …", or Tamil numbers ("முன்னூத்தி எழுபத்தி ஒண்ணு by ஏழு C") | `371/7C` |
+
+- **Other speakers:** do not coach or correct how they say a code. Only the code itself must be right (e.g. 103, not 104); a wrong code → re-record.
+- **The owner's own clips:** use your natural way, and vary it a little across clips (e.g. "one zero three" sometimes, "one-oh-three" other times).
+- Say letters clearly with a tiny gap ("R . E . V"), but not slowly like spelling. Say "C" in "7C" clearly, since "7C" and "70" can sound alike.
+- A Tamil ending after a code is fine: "REV-103 க்கு apply பண்ணணும்".
+
 ## 6. Consent text (read aloud; the speaker ticks)
 
 > **Tamil:** இது ஒரு college project. Tamil உம் English உம் கலந்து பேசுறத (Tanglish) புரிஞ்சுக்குற ஒரு speech recognition system உருவாக்குறோம். நீங்க 20 சின்ன situation களுக்கு உங்க சொந்த வார்த்தைகள்ல பேசுவீங்க, அது record ஆகும். உங்க பேரு, phone number எதுவும் data ல இருக்காது; ஒரு number (SPK_xxx) மட்டும் தான். உங்க real Aadhaar, phone number, பேரு எதுவும் சொல்லாதீங்க; card ல இருக்குற dummy number மட்டும் சொல்லுங்க. எப்போ வேணாலும் நிறுத்தலாம், உங்க recording ஐ delete பண்ண சொல்லலாம்.

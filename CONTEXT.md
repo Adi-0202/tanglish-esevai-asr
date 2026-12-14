@@ -189,6 +189,8 @@ Scope cuts for 1 month: no DoRA, 1 seed (3 seeds only for model C if time), no L
 
 ## 13. Session log (newest first)
 
+- **2026-12-14 (saying codes):** Pronunciation table for codes, acronyms and survey numbers (TANGEDCO, REV-103, 371/7C with "by"/"slash"/"bar") added to `docs/data_collection_guide.md`; R7 in `docs/transcription_guide.md` now says a spoken separator becomes `/` or `-`, never a word (D-048). Speakers are not coached.
+
 - **2026-12-12 (WER_translit):** transliteration-aware WER built (D-047, R-017): English written in Tamil letters counts as right if it sounds the same. IndicConformer 60.61 -> 49.43 (11.2 points only script), model B 35.79 -> 35.46 (B still clearly best). Matcher 42/43 on fresh word pairs; added to the rating-study metrics. Does not change the writing rule or headline WER.
 
 - **2026-12-12 (IndicConformer):** IndicConformer-600M zero-shot on SPRING dev, run on the Mac CPU (RTF 0.07, no Kaggle needed): WER 60.61 (RNNT) / 62.25 (CTC), vs Whisper-Small zero-shot 111.92 and model B 35.79 (R-016). English words 0 % right: all written in Tamil letters, which WER and our relaxed WER both count as wrong -> need a transliteration-aware metric. Kaggle notebook `notebooks/p10b_indicconformer.ipynb` kept for test runs. Mac HF token was invalid; owner logged in again.
