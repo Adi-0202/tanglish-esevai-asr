@@ -45,7 +45,7 @@ Main result table (the whole project exists to fill this):
 - **What:** decide exactly who records what, before recording (no voice in two splits).
 - **Size: target 60 speakers (40 train / 10 dev / 10 test, 30 M / 30 F), guaranteed minimum 48 (32/8/8).** The first 48 slots (`core`) are complete on their own; 12 `stretch` slots only if people are available.
 - **Who records whom:** 4 collectors (Aditya, Ashwin, Divya, Vivethasri) pick any open slot in the recorder dashboard; the app records who collected each speaker (D-032). Same recorder, same cards.
-- **Per speaker:** 2 practice + 20 clips × ~10 s ≈ 3.5 min of speech; session 25–30 min. Clips 1–13 quiet room, 14–20 noisy place.
+- **Per speaker:** 2 practice + 20 clips × ~10 s ≈ 3.5 min of speech; session 25–30 min. All clips in a quiet room; only test speakers do clips 14–20 with real noise in the same building (D-050).
 - **Test speakers:** 14 `test_main` + 6 `test_unseen` cards.
 - **Order:** pilot (5 dev) → test → rest of dev → train → stretch.
 - **How:** `.venv/bin/python src/make_speaker_sheet.py` (creates the sheet once; `--check` validates counts, gender, consent at any time).
@@ -124,5 +124,5 @@ Full list of analyses for the paper: `docs/analysis_plan.md`.
 | Lossless FLAC packaging | `spring_to_flac.py` | half the upload size, no quality loss |
 | SpecAugment (time/frequency masking) | training (P11, P13) | standard, cheap regularizer for ASR fine-tuning |
 | Packing short clips into 30 s windows | training (P11), test it first | Whisper always pads to 30 s; packing wastes less GPU |
-| Speed perturbation 0.9/1.1, background-noise mixing | Stage 2 only, if time | our data is small; makes it robust to fan/corridor noise |
+| Speed perturbation 0.9/1.1; background-noise mixing (D-050: now the only noise in training) | Stage 2; speed perturbation only if time | our data is small; makes it robust to fan/corridor noise |
 | Not done: silence trimming, loudness normalization, denoising | | Whisper's log-mel features are normalized already; denoising can remove speech detail |

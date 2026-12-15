@@ -41,7 +41,7 @@ Fine-tune pretrained **Whisper-Small** in two stages: **Stage 1** on public SPRI
 | `speech processing ref and base paper/Spring IGX/pos asr iitm.pdf` | Mudi et al., IITM 2026: PoS-wise ASR error analysis on SPRING-INX; confirms SPRING-INX licence = **CC BY 4.0** |
 | `speech processing ref and base paper/custom dataset/agriculture.pdf` | Dash et al. 2025, generative-AI multilingual ASR (related work only) |
 | `speech processing ref and base paper/custom dataset/Educational Technology ... nlp.pdf` | Bharathi et al. 2026, multitask Tamil ASR/TTS (related work only) |
-| `Datasets/SPRING_INX_Tamil_R1/` | SPRING-INX Tamil, already downloaded (about 30.5 GB). **Never commit to git** |
+| `Datasets/SPRING_INX_Tamil_R1.tar.gz` | SPRING-INX Tamil original download, kept **compressed** (20 GB; checked complete 2026-12-14, all 1,003 files match). The extracted WAV folder was removed to save space; the FLAC copy in `data/spring/flac/` is what we use. Old P8 scripts (`spring_prepare.py`, `spring_to_flac.py`, `spring_kaggle_package.py`, `smoke_test_whisper.py`) need it extracted first: `tar -xzf SPRING_INX_Tamil_R1.tar.gz` inside `Datasets/`. **Never commit to git** |
 
 Planned folders (created in Phase 0): `docs/`, `data/` (glossary, cards, manifests; audio stays out of git), `src/`, `notebooks/`, `results/`, `logs/`.
 
@@ -190,6 +190,8 @@ Legend: [ ] not started, [~] in progress, [x] done
 Scope cuts for 1 month: no DoRA, 1 seed (3 seeds only for model C if time), no LLM corrector; Path 1 only as a cheap inference-time glossary prompt if time is left.
 
 ## 13. Session log (newest first)
+
+- **2026-12-15 (noise plan, D-050):** Train/dev speakers record all 20 clips quiet; only test speakers do clips 14-20 with real noise in the same building (56 core clips). Other noise is added by software (train in Stage 2; test at 20/10/5 dB). Card lists, recorder, collection guide, analysis plan updated; cards and order unchanged. Owner: push + redeploy recorder, record background noise (guide section 5), separate files for train and test. P13 must include noise mixing.
 
 - **2026-12-14 (all-runs table):** `results/all_runs_summary.md` = every system and metric in one table; translit + lenient WER added for the three new models (R-020). Stage 1 GPU work complete except optional zero-shot Medium/Turbo on dev_heldout and the final test runs (end only).
 

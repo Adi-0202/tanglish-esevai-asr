@@ -78,7 +78,7 @@ From the **audio** (`.wav`):
 |---|---|
 | Total hours, clip length distribution, clips per speaker, per split / gender / room | what we built |
 | Speaking rate | speed differences between speakers |
-| Loudness and estimated **SNR**, quiet vs noisy clips | proves "noisy place" clips really are noisier |
+| Loudness and estimated **SNR**, quiet vs noisy clips (test speakers) | proves the real-noise clips really are noisier |
 | Recorder warnings (quiet, distorted, silence; "saved anyway") per split | audio quality summary |
 | Pitch range by gender (optional) | descriptive only |
 | Device type (phone / laptop) per split | recording-condition balance |
@@ -131,7 +131,8 @@ Raters score the meaning of model outputs 1-5 (`docs/rating_guide.md`). Sheet `s
 | Analysis | Question |
 |---|---|
 | **Seen vs unseen** civic words (30 unseen-word cards) | does it generalize to new schemes? |
-| **Quiet vs noisy** (13/7 clips per speaker) + synthetic noise on test at 20 / 10 / 5 dB | robustness |
+| **Added noise (main robustness test, D-050):** the quiet test clips, clean vs the same clips with test-only noise at 20 / 10 / 5 dB | robustness; same sentences, so the WER change comes from the noise alone |
+| **Real noise (small check):** test speakers' clips 14–20 vs their clips 1–13 (56 vs 104 clips, core) | does the added-noise result point the same way as real noise? Different sentences and few clips, so it is supporting evidence only |
 | Switch-point words, English + ending errors (same as A4) | Tanglish-specific failures |
 | By clip length, English share, presence of numbers | where it gets worse |
 | By device (phone/laptop), gender (descriptive, optional) | fairness / conditions |

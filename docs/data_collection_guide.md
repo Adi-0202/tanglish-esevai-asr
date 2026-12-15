@@ -24,7 +24,7 @@ Goal: **60 speakers** (target), **48 speakers minimum** (core). Each speaker = o
 | Friend records | 24 | 6 | 30 |
 
 - Per speaker: 2 practice clips (thrown away) + **20 real clips**, about 10 s each → **about 3.5 min of speech**, session **25–30 min**.
-- Clips 1–13 in a **quiet room**, clips 14–20 in a **noisy place** (corridor, canteen, fan, bus stop). This is printed on each card list.
+- **Train and dev speakers: all 20 clips in a quiet room. Test speakers only: clips 1–13 quiet, clips 14–20 with real noise in the same building** (fan on full, open window or door, corridor). Nobody travels to a far place. Noise for the other speakers is added later by software (D-050). This is printed on each card list and shown in the recorder.
 
 ## 3. Who is who
 
@@ -39,7 +39,7 @@ Goal: **60 speakers** (target), **48 speakers minimum** (core). Each speaker = o
 1. Pick the next free slot in your rows (lowest `record_order`). Match the gender.
 2. Book the person; book 20 % extra people, because some will not come.
 3. Open the speaker's card list: `data/cards/speakers/SPK_xxx.md` (or the recorder app, P5).
-4. Check: phone/laptop charged, recorder working, quiet room found, noisy place chosen.
+4. Check: phone/laptop charged, recorder working, quiet room found. Test speaker: also pick the noise for clips 14–20 (fan, open window, corridor).
 
 ## 5. The session, step by step (25–30 min)
 
@@ -48,9 +48,9 @@ Goal: **60 speakers** (target), **48 speakers minimum** (core). Each speaker = o
 | 1. Consent | 3 min | Read the consent text (section 6) aloud. The speaker ticks the boxes in the recorder. **No consent = no recording.** |
 | 2. Explain | 2 min | Say the instruction in section 7. Do **not** show example answers. |
 | 3. Practice | 3 min | 2 practice cards. Listen once; check volume (not too quiet, not distorted). Practice clips are not data. |
-| 4. Quiet clips 1–13 | 12 min | One card at a time: speaker reads silently, thinks 5–10 s, then speaks. Next card. |
-| 5. Move | 2 min | Walk to the noisy place. |
-| 6. Noisy clips 14–20 | 6 min | Same as above. |
+| 4. Quiet clips (1–20; test speakers 1–13) | 18 min (test: 12) | One card at a time: speaker reads silently, thinks 5–10 s, then speaks. Next card. |
+| 5. Test speakers only: add noise | 2 min | Turn the fan to full, open the window or door, or step into the corridor. |
+| 6. Test speakers only: noisy clips 14–20 | 6 min | Same as above. The speaker must still be clearly understandable. Write the noise used in the details form. |
 | 7. Finish | 2 min | Thank them. Fill the speaker sheet (section 9). |
 
 ### Rules during recording
@@ -80,6 +80,15 @@ Any natural way of saying a code is fine. The transcript is the same either way 
 - **The owner's own clips:** use your natural way, and vary it a little across clips (e.g. "one zero three" sometimes, "one-oh-three" other times).
 - Say letters clearly with a tiny gap ("R . E . V"), but not slowly like spelling. Say "C" in "7C" clearly, since "7C" and "70" can sound alike.
 - A Tamil ending after a code is fine: "REV-103 க்கு apply பண்ணணும்".
+
+### Background noise to record (collectors only, once)
+
+This is used to add noise to the quiet clips by software. No speaker is needed.
+
+- Record **3–5 minutes** of plain background sound in each of 4 or more places: canteen, corridor, bus stop or road, fan, and an e-Sevai centre if they allow it.
+- Do not talk, and stay away from anyone whose words can be made out. If a conversation is clear, record again.
+- Make **two separate recordings per kind of place** (different day or different spot): one is only for training, the other only for testing. Never use the same recording for both.
+- Name them like `noise_canteen_train.wav` and `noise_canteen_test.wav`, and keep them in `data/private/noise/` (not in git).
 
 ## 6. Consent text (read aloud; the speaker ticks)
 
@@ -114,7 +123,7 @@ The recorder app saves all of this automatically (details form + clips). The own
 | age_band | `18-20`, `21-23`, `24+` |
 | home_district | `Madurai` (district only) |
 | phone_model | device used for recording, e.g. `laptop mic`, `Redmi Note 12` |
-| quiet_room / noisy_place | `hostel room` / `canteen` |
+| quiet_room / noisy_place | `hostel room` / `fan on full` (noise used; test speakers only) |
 | notes | anything unusual |
 
 Then run the check (it prints counts per split and any problem):

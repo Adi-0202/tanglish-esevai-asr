@@ -15,7 +15,7 @@ How it works (simple version):
 
 Outputs (all in git; no private data):
     data/cards/cards.tsv            every card
-    data/cards/assignment.csv       speaker_id, clip_no (1-20), card_id, room (quiet 1-13, noisy 14-20)
+    data/cards/assignment.csv       speaker_id, clip_no (1-20), card_id, room (all quiet; test speakers 14-20 noisy, D-050)
     data/cards/review/<pool>.md     for the owner to read and fix templates
     data/cards/speakers/SPK_xxx.md  printable card list per speaker (backup if the recorder fails)
     results/card_checks.md          check report
@@ -275,7 +275,7 @@ def assign(cards, speakers, rng):
             rng.shuffle(order)
             for i, c in enumerate(order, 1):
                 rows.append(dict(speaker_id=sid, split=split, tier=s["tier"], clip_no=i, card_id=c["card_id"],
-                                 pool=c["pool"], room="quiet" if i <= 13 else "noisy"))
+                                 pool=c["pool"], room="noisy" if split == "test" and i > 13 else "quiet"))
     return rows
 
 

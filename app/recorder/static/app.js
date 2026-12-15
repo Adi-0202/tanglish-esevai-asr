@@ -367,6 +367,7 @@ async function viewSlot(spk, edit) {
   }
 
   const dv = det || {};
+  const noisySlot = d.cards.some(c => c.room === "noisy");   // test speakers only (D-050)
   app.innerHTML = head + `
   <form id="detForm" autocomplete="off">
     <div class="panel">
@@ -384,11 +385,11 @@ async function viewSlot(spk, edit) {
         <div class="seg" id="ageSeg">${S.meta.age_bands.map(a => `<button type="button" data-v="${a}" class="${a === dv.age_band ? "on" : ""}">${a}</button>`).join("")}</div></div>
     </div>
     <div class="panel">
-      <h2>Session</h2><p class="sub">Half the clips are recorded in a quiet room and half in a noisy place.</p>
+      <h2>Session</h2><p class="sub">${noisySlot ? "Test speaker: clips 1–13 in a quiet room, clips 14–20 with real noise in the same building." : "All 20 clips are recorded in a quiet room."}</p>
       <div class="grid2">
         <div class="field"><label>Recording device <span class="req">*</span></label><input type="text" name="phone_model" value="${esc(dv.phone_model || guessDevice())}" placeholder="e.g. Redmi Note 12, iPhone 13, laptop mic"></div>
         <div class="field"><label>Quiet room</label><input type="text" name="quiet_room" value="${esc(dv.quiet_room)}" placeholder="e.g. hostel room"></div>
-        <div class="field"><label>Noisy place</label><input type="text" name="noisy_place" value="${esc(dv.noisy_place)}" placeholder="e.g. canteen, corridor"></div>
+        ${noisySlot || dv.noisy_place ? `<div class="field"><label>Noise used</label><input type="text" name="noisy_place" value="${esc(dv.noisy_place)}" placeholder="e.g. fan on full, corridor"></div>` : ""}
         <div class="field"><label>Notes</label><input type="text" name="notes" value="${esc(dv.notes)}" placeholder="anything unusual (cold, fast speaker…)"></div>
       </div>
     </div>
@@ -643,7 +644,7 @@ function drawRec(spk, n) {
     <div class="strip" id="strip">${d.cards.map(x => `<a class="dot ${x.saved ? (x.warnings.length ? "warned" : "saved") : ""} ${x.clip_no === n ? "cur" : ""}" href="#/rec/${spk}/${x.clip_no}">${x.clip_no}</a>`).join("")}</div>
     <div class="rec-layout">
       <div class="prompt">
-        <div class="room-banner ${c.room}">${quiet ? "🔇 Quiet room" : "🔊 Noisy place: corridor, canteen, fan, road"}</div>
+        <div class="room-banner ${c.room}">${quiet ? "🔇 Quiet room" : "🔊 Real noise, same building: fan on full, open window or corridor"}</div>
         <div class="ph"><b>${esc(c.topic)}</b><span class="cid">${c.card_id}${c.saved ? ` · ✔ saved${c.take > 1 ? ` (take ${c.take})` : ""}` : ""}</span></div>
         <div class="pb">
           <p class="lbl">Words to use</p>

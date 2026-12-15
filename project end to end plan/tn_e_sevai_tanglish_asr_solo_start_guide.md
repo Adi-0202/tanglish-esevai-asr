@@ -684,7 +684,7 @@ After Stage 2, check general Tamil on the SPRING-INX held-out set (did it get wo
 ## Appendix A: One-page sheet for recording helpers
 
 1. Each speaker is a college student who agreed to take part. Read the consent text aloud; they must tick the box on the recorder page.
-2. Session: 2 practice clips, then 20 real clips (13 in a quiet room, 7 in a noisy place such as corridor, canteen, fan, bus stop).
+2. Session: 2 practice clips, then 20 real clips in a quiet room (test speakers only: last 7 with real noise in the same building, D-050).
 3. Show only the card on the screen. **Do not read it out and do not tell them what to say.** Ask: "Say it in your own words, the way you talk to a friend. Use all the English words on the card."
 4. Hesitations and small mistakes are fine. Re-record only if there is a loud noise, silence, or the speaker used the wrong card.
 5. Speakers must **not** say real names, Aadhaar, CAN or phone numbers. Use only the numbers on the card.
