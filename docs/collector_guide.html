@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<!-- Collector edition of data_collection_guide.md (A5, for phones). Rebuild the PDF:
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer --print-to-pdf=docs/Data_Collection_Guide.pdf docs/collector_guide.html -->
+<html lang="en"><head><meta charset="utf-8"><title>Data Collection Guide for Collectors</title>
+<style>
+@page{size:148mm 210mm;margin:13mm 12mm 14mm;@bottom-center{content:counter(page) " / " counter(pages);font:9pt "Helvetica Neue",Arial;color:#666}}
+*{box-sizing:border-box}
+body{font:11.5pt/1.5 "Helvetica Neue",Arial,"Tamil Sangam MN",sans-serif;color:#1b1b1f;margin:0;-webkit-print-color-adjust:exact}
+h1{font-size:23pt;line-height:1.15;margin:0 0 4pt;color:#23235b}
+.sub{color:#555;margin:0 0 12pt}
+h2{font-size:15.5pt;line-height:1.25;color:#23235b;margin:20pt 0 6pt;break-after:avoid}
+h3{font-size:12.5pt;margin:13pt 0 4pt;break-after:avoid}
+p{margin:0 0 7pt} ul,ol{margin:0 0 8pt;padding-left:17pt} li{margin-bottom:4.5pt;break-inside:avoid}
+table{width:100%;border-collapse:collapse;margin:5pt 0 10pt;font-size:10.5pt;line-height:1.4}
+th{text-align:left;background:#23235b;color:#fff;padding:5pt 6pt} td{padding:5pt 6pt;border-bottom:.7pt solid #cfcfdc;vertical-align:top}
+tr{break-inside:avoid} thead{display:table-header-group}
+.box{border:1pt solid #b9b9d6;background:#f4f4fb;border-radius:5pt;padding:8pt 10pt;margin:6pt 0 10pt;break-inside:avoid}
+.box p:last-child{margin:0}.ta{line-height:1.75}.nw{white-space:nowrap}.pb{break-before:page}
+a{color:#23235b}
+</style></head><body>
+<h1>Data Collection Guide</h1>
+<p class="sub">Tanglish e-Sevai speech project · for collectors (Aditya, Ashwin, Divya, Vivethasri) · 15 December 2026</p>
+
+<div class="box"><p><b>The session in short</b></p>
+<ol><li>One speaker = 2 practice clips + <b>20 real clips</b>, about 25–30 minutes.</li>
+<li><b>Consent first.</b> No consent, no recording.</li>
+<li>Record in a <b>quiet room</b>. Only <b>test</b> speakers do clips 14–20 with real noise.</li>
+<li>The speaker talks in their <b>own words</b>. They never read the card aloud.</li>
+<li>No real names, phone numbers or Aadhaar numbers in the audio.</li></ol></div>
+<p><b>Recorder:</b> <a href="https://tanglish-recorder.onrender.com">tanglish-recorder.onrender.com</a><br>Open it a few minutes early. It can take about a minute to wake up.</p>
+<p>Please read this once fully before your first session. It is only for collectors, so do not forward it to speakers.</p>
+
+<h2>1. Why we do it this way</h2>
+<ul><li><b>Every speaker belongs to one group: train, dev or test.</b> If a voice is in both training and testing, the score is fake. Never change a speaker's group.</li>
+<li><b>We give situations, not sentences.</b> Reading aloud sounds robotic. A situation with some English words gives natural Tanglish.</li>
+<li><b>Test cards have special words</b> that the model never sees in training. Keep the cards private.</li></ul>
+
+<h2>2. How many speakers</h2>
+<table><thead><tr><th>Group</th><th>Must have</th><th>Extra</th><th>Total</th></tr></thead>
+<tr><td>Train</td><td>32 (16 M, 16 F)</td><td>8</td><td>40</td></tr><tr><td>Dev</td><td>8 (4 M, 4 F)</td><td>2</td><td>10</td></tr>
+<tr><td>Test</td><td>8 (4 M, 4 F)</td><td>2</td><td>10</td></tr><tr><td><b>All</b></td><td><b>48</b></td><td><b>12</b></td><td><b>60</b></td></tr></table>
+<p><b>Recording order:</b> 5 pilot speakers (dev) → test → rest of dev → train → extra.</p>
+
+<h2>3. Who can be a speaker</h2>
+<ul><li>A college student, <b>18 or older</b>.</li><li>Speaks Tamil and uses English words naturally.</li><li>Each person records <b>only once</b>.</li><li>Not one of the four collectors, because we know the cards.</li></ul>
+
+<h2>4. Before the session</h2>
+<ol><li>Log in and pick the <b>next free slot</b> in the list. Any collector can take any free slot.</li>
+<li><b>Match the gender.</b> For example, <span class="nw">“SPK_003 · test · F”</span> needs a female speaker.</li>
+<li>Book the person. Book about 20% extra people, because some will not come.</li>
+<li>Check that the phone or laptop is charged, the recorder works and the room is quiet.</li>
+<li><b>Test speaker:</b> also decide the noise for clips 14–20: fan on full, open window or door, or corridor.</li></ol>
+<p>Once you save a speaker's details, that slot is yours. If the person never comes, book someone else of the same gender for the <b>same slot</b>.</p>
+
+<h2>5. The session, step by step</h2>
+<table><thead><tr><th style="width:27%">Step</th><th style="width:17%">Time</th><th>What you do</th></tr></thead>
+<tr><td><b>1. Consent</b></td><td>3 min</td><td>Fill in the details form. Read the consent text (section 8) aloud, then tick what the speaker agrees to.</td></tr>
+<tr><td><b>2. Explain</b></td><td>2 min</td><td>Say the instruction in section 7.</td></tr>
+<tr><td><b>3. Practice</b></td><td>3 min</td><td>Do 2 practice cards. Listen once and check that it is not too quiet or distorted.</td></tr>
+<tr><td><b>4. Quiet clips</b></td><td>18 min<br>(test: 12)</td><td><b>Train and dev: clips 1–20.<br>Test: clips 1–13.</b><br>The speaker reads the card silently, thinks for 5–10 seconds, then speaks.</td></tr>
+<tr><td><b>5. Add noise</b><br>(test only)</td><td>2 min</td><td>Fan on full, open the window or door, or step into the corridor. Stay in the same building.</td></tr>
+<tr><td><b>6. Noisy clips</b><br>(test only)</td><td>6 min</td><td><b>Clips 14–20.</b> The speech must still be clear. Write the noise you used in “Noise used” in the details form.</td></tr>
+<tr><td><b>7. Finish</b></td><td>2 min</td><td>Check that all 20 clips are saved. Thank the speaker.</td></tr></table>
+
+<h2>6. Rules during recording</h2>
+<h3>Do</h3>
+<ul><li>Aim for clips of <b>5–15 seconds</b>.</li><li>Make sure they say everything under <b>“Must say”</b> (code, number or fee) correctly.</li>
+<li>Accept hesitations, “ம்ம்” and small mistakes. Real people talk like this.</li>
+<li>If the speaker is stuck, open <b>“Need an idea?”</b>. They must then say it in their own way, not read it out.</li></ul>
+<h3>Don't</h3>
+<ul><li>Don't read the card aloud or tell them what to say.</li><li>Don't correct their Tamil or English.</li><li>Don't show the example unless they are stuck.</li></ul>
+<h3>Record the clip again only if</h3>
+<ul><li>loud noise covers the speech, or there is a long silence</li><li>they read the card word by word, or used the wrong card</li><li>the code or number is wrong</li><li>the audio is cut off</li><li>it is under 2 seconds or over 30 seconds</li><li>they said a real name, phone number or Aadhaar number</li></ul>
+
+<h3>How people may say codes</h3>
+<p>Any natural way is fine. Don't coach them.</p>
+<table><thead><tr><th style="width:32%">On the card</th><th>They may say</th></tr></thead>
+<tr><td>TANGEDCO</td><td>“tan-jed-co”, or letter by letter</td></tr>
+<tr><td>REV-103</td><td>“R E V one zero three”, “one-oh-three” or “hundred and three”</td></tr>
+<tr><td>TNPDS, OTP, CAN, VAO, CSC</td><td>letter by letter</td></tr>
+<tr><td>PAN card</td><td>“pan card”</td></tr>
+<tr><td>DOB</td><td>“D O B” or “date of birth”</td></tr>
+<tr><td>RI</td><td>“R I” or “revenue inspector”</td></tr>
+<tr><td>371/7C</td><td>“three seventy-one <b>by</b> seven C”. “Slash”, “bar” or Tamil numbers are also fine. The “C” must be clear.</td></tr></table>
+
+<h2>7. What to say to the speaker</h2>
+<div class="box ta"><p>“ஒவ்வொரு card லயும் ஒரு situation இருக்கும். அதை மனசுக்குள்ள படிச்சுட்டு, நீங்க உங்க friend கிட்ட பேசுற மாதிரி சொல்லுங்க. card ல இருக்குற English words எல்லாம் use பண்ணுங்க. ‘Must say’ ல இருக்குற number, code ஐ அப்படியே சொல்லுங்க. தப்பா பேசுனாலும் பரவால்ல, natural ஆ இருந்தா போதும்.”</p></div>
+<p>During the recording, say only this if they need a reminder:</p>
+<div class="box ta"><p>“உங்க சொந்த வார்த்தைகள்ல, friend கிட்ட பேசுற மாதிரி சொல்லுங்க. card ல இருக்குற English words எல்லாம் use பண்ணுங்க.”</p></div>
+
+<h2>8. Consent text (read this aloud)</h2>
+<div class="box ta"><p><b>Tamil</b></p><p>இது ஒரு college project. Tamil உம் English உம் கலந்து பேசுறத (Tanglish) புரிஞ்சுக்குற ஒரு speech recognition system உருவாக்குறோம். நீங்க 20 சின்ன situation களுக்கு உங்க சொந்த வார்த்தைகள்ல பேசுவீங்க, அது record ஆகும். உங்க பேரு, phone number எதுவும் data ல இருக்காது; ஒரு number (SPK_xxx) மட்டும் தான். உங்க real Aadhaar, phone number, பேரு எதுவும் சொல்லாதீங்க; card ல இருக்குற dummy number மட்டும் சொல்லுங்க. எப்போ வேணாலும் நிறுத்தலாம், உங்க recording ஐ delete பண்ண சொல்லலாம்.</p></div>
+<div class="box"><p><b>English</b></p><p>This is a college research project on recognising Tamil-English (Tanglish) speech. You will answer 20 short situations in your own words, and your voice will be recorded. Your name and phone number are never stored with the audio; only an ID (SPK_xxx). Do not say any real Aadhaar, phone number or name; use only the dummy numbers on the cards. You can stop at any time and ask us to delete your recordings.</p></div>
+<div class="box"><p>☐ <b>Required:</b> I agree that my recordings are used for this research project and its paper.</p><p>☐ <b>Optional:</b> I agree that my recordings may be shared publicly as part of a research dataset (anonymous).</p></div>
+<p>If the speaker says no to the optional one, leave it unticked. You can still record them.</p>
+
+<h2>9. Privacy: never break these</h2>
+<ul><li>If a speaker says a real name, Aadhaar, CAN or phone number, <b>record that clip again</b>.</li>
+<li>Type the speaker's name and phone number <b>only in the recorder's details form</b>. Never write them anywhere else.</li>
+<li><b>Never share recordings on WhatsApp</b> or social media. The recorder saves them for us.</li></ul>
+
+<h2>10. Background noise (once, no speaker needed)</h2>
+<p>We add this noise to the quiet clips later by software.</p>
+<ul><li>Record <b>3–5 minutes</b> in each of at least 4 places: canteen, corridor, bus stop or road, near a fan, and an e-Sevai centre if they allow it.</li>
+<li>Don't talk. If someone's conversation can be understood, record again.</li>
+<li>Make <b>two separate recordings</b> for each kind of place, on a different day or at a different spot: one for training, one for testing.</li>
+<li>Name them clearly, like <span class="nw">noise_canteen_train</span> and <span class="nw">noise_canteen_test</span>, and give them to Aditya by cable or private drive, not WhatsApp.</li></ul>
+
+<div class="box"><p><b>Last check before the speaker leaves</b></p><p>☐ Consent ticked<br>☐ All 20 clips saved<br>☐ No real name or number in any clip<br>☐ Test speaker: clips 14–20 recorded with noise, and “Noise used” filled in</p></div>
+</body></html>

@@ -1,6 +1,7 @@
 # Data collection guide (P3) — for the owner and the friend
 
 Read this once fully before your first session. Keep it open during sessions.
+Short version for collectors (phone-friendly PDF): `docs/collector_guide.html` → `docs/Data_Collection_Guide.pdf` (PDF not in git; the rebuild command is at the top of the HTML file). Change both when a rule changes.
 Goal: **60 speakers** (target), **48 speakers minimum** (core). Each speaker = one session of 25–30 minutes, 20 clips.
 
 ---
@@ -46,7 +47,7 @@ Goal: **60 speakers** (target), **48 speakers minimum** (core). Each speaker = o
 | Step | Time | What you do |
 |---|---|---|
 | 1. Consent | 3 min | Read the consent text (section 6) aloud. The speaker ticks the boxes in the recorder. **No consent = no recording.** |
-| 2. Explain | 2 min | Say the instruction in section 7. Do **not** show example answers. |
+| 2. Explain | 2 min | Say the instruction in section 7. Do **not** show example answers, unless the speaker is stuck: then open "Need an idea?" and ask them to say it their own way (D-042). |
 | 3. Practice | 3 min | 2 practice cards. Listen once; check volume (not too quiet, not distorted). Practice clips are not data. |
 | 4. Quiet clips (1–20; test speakers 1–13) | 18 min (test: 12) | One card at a time: speaker reads silently, thinks 5–10 s, then speaks. Next card. |
 | 5. Test speakers only: add noise | 2 min | Turn the fan to full, open the window or door, or step into the corridor. |
