@@ -1,0 +1,54 @@
+{
+ "rules": "D-056",
+ "spring_dev_heldout": {
+  "A_whisper_small": {
+   "utts": 2029,
+   "changed_utts": 0,
+   "helped": 0,
+   "hurt": 0,
+   "same": 0
+  },
+  "B_s1_train_10h_single_3ep": {
+   "utts": 2029,
+   "changed_utts": 0,
+   "helped": 0,
+   "hurt": 0,
+   "same": 0
+  },
+  "B_s1_train_full_single": {
+   "utts": 2029,
+   "changed_utts": 0,
+   "helped": 0,
+   "hurt": 0,
+   "same": 0
+  },
+  "S1_s1_train_full_single_fullft": {
+   "utts": 2029,
+   "changed_utts": 0,
+   "helped": 0,
+   "hurt": 0,
+   "same": 0
+  },
+  "S1_s1_train_full_single_medium_lr1e-4": {
+   "utts": 2029,
+   "changed_utts": 0,
+   "helped": 0,
+   "hurt": 0,
+   "same": 0
+  },
+  "S1_s1_train_full_single_turbo": {
+   "utts": 2029,
+   "changed_utts": 0,
+   "helped": 0,
+   "hurt": 0,
+   "same": 0
+  }
+ },
+ "p6_drafts_train_dev": {
+  "drafts": 325,
+  "changes": 79,
+  "code_changes": 27,
+  "word_changes": 52,
+  "note": "no human reference yet: fix/harm rate on e-Sevai dev comes after P6 typing"
+ }
+}

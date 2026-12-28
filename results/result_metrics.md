@@ -41,6 +41,7 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 
 | ID | Date | Experiment | Data | Key number | Tag |
 |---|---|---|---|---|---|
+| R-031 | 2026-12-28 | **Glossary spelling-fixer checks** (P14, D-056): harm on general Tanglish + what it would change in the drafts | SPRING dev_heldout outputs of 6 systems (2,029 utts each); 325 model-B drafts (train/dev) | SPRING: 0 changes in 12,174 utterances (before the single-word 0.90 rule: 1 change on B, `tension` -> `pension`, hurt); drafts: 79 changes (27 codes, 52 words) | CHECK |
 | R-030 | 2026-12-27 | **Check of SPK_033** (train) + voice comparison of all 16 speakers | 20 clips, 4.5 min | 20/20 usable, right cards, must-say right in 10/10, no held-out word heard; no two speaker numbers sound like the same person | CHECK |
 | R-029 | 2026-12-27 | **Check of SPK_016** (dev), **021, 024** (train) and the rest of **031** (train) | 80 clips, 18.3 min | 80/80 usable and on the right card after SPK_016 clip 20 and SPK_021 clip 8 were re-recorded; must-say confirmed in 38/40, 2 more to listen to (024 clips 5 and 6); no held-out word in the train speakers | CHECK |
 | R-028 | 2026-12-27 | **Check of SPK_023** (train, MacBook): audio quality, card match, must-say values, held-out words | 20 clips, 4.3 min | 20/20 on the right card, no held-out word heard; must-say right in 10/10 after clip 17 was re-recorded (13 and 14 redone too); speech is soft (-28.2 to -34.7 dB) | CHECK |
@@ -73,6 +74,14 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 | R-000 | 2026-12-02 | SPRING cleaning and splits (P8) | SPRING-INX Tamil R1 | 222.1 h kept of 225.7 h | DATA |
 
 ---
+
+## R-031 · Glossary spelling-fixer checks (P14) · CHECK
+- **Date:** 2026-12-28 · **Where:** Mac, no GPU; `src/glossary_fix.py` (rules D-056), tests `src/test_glossary_fix.py` (14 fixes, 17 must-not-change cases, all OK).
+- **What it is:** after a model writes its text, the fixer puts near-miss civic words and service codes back into their glossary spelling (`PDF 502` -> `PDS-502`, `RIV 108` -> `REV-108`, `EW certificate` -> `EWS certificate`, `free receipt` -> `fee receipt`). It never adds a missing word or ending (`approve`, `district`, `transaction` stay).
+- **Harm check (SPRING dev_heldout, 6 systems: zero-shot Small, 10 h, B, Small full FT, Medium, Turbo; 2,029 utterances each):** **0 utterances changed** with the final rules. Before the single-word rule was tightened to 0.90, it changed 1 utterance on model B (`tension` -> `pension`), which made it worse; the rule was changed because of that dev result. Meaning: on everyday Tanglish (where civic words are rare) the fixer does not invent civic words.
+- **Drafts (325 model-B drafts of train/dev clips, no human reference yet):** 79 proposed changes, 27 codes and 52 words. Read by eye: almost all look right; known doubtful ones: `heat certificate` -> `death certificate` (speaker said "bonafide certificate"), `CIN number` -> `CAN number`. While building, `fee 120` -> `REV-120` was caught and blocked (D-056).
+- **Not yet known:** the real fix rate and harm rate on e-Sevai speech. That needs typed dev transcripts (P6); then run `src/glossary_fix.py --hyp <B on esevai dev> --out ... --ref <esevai dev manifest>` and score both files with `src/score.py` (civic-word error, unseen-term error, WER).
+- **Files:** `results/glossary_fix/summary.json`; fixed hypotheses `results/hyp/spring_dev_heldout__*__fix.tsv` (not in git).
 
 ## R-030 · Check of SPK_033 (train) and voice comparison · CHECK
 - **Date:** 2026-12-27 · **Where:** Mac; `src/check_speaker.py` (recorder's audio check, model B beam 5, IndicConformer RNNT) on all 20 clips. No human transcripts yet, so no WER.
