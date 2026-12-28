@@ -46,6 +46,7 @@ from peft import LoraConfig, PeftModel, get_peft_model
 from torch.utils.data import DataLoader, Dataset
 from transformers import WhisperForConditionalGeneration, WhisperProcessor, get_linear_schedule_with_warmup
 
+from noise_mix import load_noise, mix_noise
 from spring_dataset import SR, load_clip, load_manifest
 from text_norm import normalize
 
@@ -74,37 +75,6 @@ def make_items(rows, pack):
     if cur:
         items.append(cur)
     return items
-
-
-def load_noise(noise_dir):
-    """All noise files below noise_dir as 16 kHz mono float32 arrays (kept in memory; a few minutes of audio)."""
-    import soundfile as sf
-    out = []
-    for p in sorted(Path(noise_dir).rglob("*")):
-        if p.suffix.lower() not in (".wav", ".flac"):
-            continue
-        x, sr = sf.read(p, dtype="float32", always_2d=True)
-        x = x.mean(axis=1)
-        if sr != SR:
-            import soxr
-            x = soxr.resample(x, sr, SR).astype(np.float32)
-        if len(x) >= SR and np.sqrt(np.mean(x ** 2)) > 1e-4:          # skip files shorter than 1 s or silent
-            out.append(x)
-    assert out, f"no usable noise files (wav/flac, >= 1 s) under {noise_dir}"
-    return out
-
-
-def mix_noise(speech, noise, snr_db, rng):
-    """Add a random stretch of `noise` to `speech` at snr_db (speech power / noise power, whole clip)."""
-    if len(noise) < len(speech):
-        noise = np.tile(noise, len(speech) // len(noise) + 1)
-    k = rng.integers(0, len(noise) - len(speech) + 1)
-    n = noise[k:k + len(speech)]
-    ps, pn = np.mean(speech ** 2), np.mean(n ** 2)
-    if ps < 1e-10 or pn < 1e-10:
-        return speech
-    out = speech + n * np.sqrt(ps / (pn * 10 ** (snr_db / 10)))
-    return np.clip(out, -1.0, 1.0).astype(np.float32)
 
 
 class SpringSet(Dataset):

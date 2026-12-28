@@ -136,7 +136,7 @@ record -> P6 transcribe -> P7 freeze -> P12 baselines (dev) -> P13 Stage 2 (trai
 | ✅ `notebooks/p13_stage2.ipynb` + Stage 2 options in the trainer (start from a Stage 1 adapter, noise mixing, one dev check per epoch) + `src/p13_prepare.py` (Kaggle data folder) | P13 | built 2026-12-28 (D-055); Kaggle dry run next |
 | ✅ Glossary spelling-fixer `src/glossary_fix.py` (D-056, R-031) | P14 | built 2026-12-28; fix/harm on e-Sevai dev after P6 |
 | ✅ P12 baselines notebook `notebooks/p12_esevai_baselines.ipynb` (zero-shot + Stage 1 on our dev, with and without fixer) | P12 | built 2026-12-28; runs after the 48 speakers + freeze |
-| Noisy copies of the test clips (20 / 10 / 5 dB) | P15 | after the test noise is recorded |
+| ✅ Noisy copies of the test clips (20 / 10 / 5 dB): `src/p15_noisy_test.py` + `src/test_p15.py` (D-057) | P15 | built 2026-12-28; run once at P15, after the lock and the test-noise recording |
 | Demo page | P17 | after P13 |
 
 ### P12 Baselines on our data
@@ -171,6 +171,7 @@ Learning rate about 2e-4 or lower, up to about 15 epochs, dev check every epoch,
 **Why the fixer matters:** 17 words are kept out of training on purpose (D-022: TANGEDCO, EMIS, PDS-502, a-register, unemployment certificate in dev; 12 others in test). Stage 2 never sees them, so new schemes and codes need the glossary, not only more training.
 
 ### P15 Final test (once)
+**Test package:** `.venv/bin/python src/p15_noisy_test.py --noise <TEST noise folder>` (after the lock) builds `data/private/p15_upload/`: all test clips, quiet clips clean and with test noise at 20 / 10 / 5 dB (one fixed noise stretch per clip, same at every level), and the real-noise clips; upload as a private Kaggle dataset only then (D-057).
 | Test set | Systems |
 |---|---|
 | Our test, all clips | A, Medium, Turbo, IndicConformer, B, Turbo+SPRING, C-small, C-turbo, D, best extra from P14 |
