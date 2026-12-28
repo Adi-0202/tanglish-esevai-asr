@@ -91,6 +91,9 @@ def prep(text):
 
 
 _HEAD_RELAX = None
+_NUM_WORDS = set("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+                 "seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand "
+                 "lakh lakhs".split())
 
 
 def fair_tokens(toks, words=True):
@@ -104,6 +107,12 @@ def fair_tokens(toks, words=True):
     if _HEAD_RELAX is None:     # code prefixes spelled in Tamil letters (டி என் -> tn); fair view only
         _HEAD_RELAX = Relaxer({h.upper() for h in CODE_HEADS}, word_map={})
     toks = _HEAD_RELAX([TA_NUM_EN.get(t, t) if words else t for t in toks])[0]
+    # D-065: "forty-five" -> "forty five", so it becomes digits exactly like the unhyphenated spelling
+    split = []
+    for t in toks:
+        parts = t.split("-")
+        split.extend(parts if len(parts) > 1 and all(p in _NUM_WORDS for p in parts) else [t])
+    toks = split
     pre, i = [], 0
     while i < len(toks):              # "rev 103" -> "rev-103" first, so a following number is not glued onto it
         if toks[i] in CODE_HEADS - {"tn"} and i + 1 < len(toks) and re.fullmatch(r"\d{3}", toks[i + 1]):
@@ -199,7 +208,9 @@ class Relaxer:
     def __init__(self, acronyms, word_map=None):
         self.word_map = load_relaxed_map() if word_map is None else word_map
         self.glued, self.spaced = {}, {}
-        for a in acronyms:
+        # sorted (D-065): two acronyms can share a Tamil spelling (ஐடி = ID or IT); setdefault keeps the first one,
+        # so a plain set order made the relaxed score change between runs. Alphabetical = same result every run.
+        for a in sorted(acronyms):
             for sp in tamil_spellings(a):
                 self.glued.setdefault("".join(sp), a)
                 if len(sp) > 1:

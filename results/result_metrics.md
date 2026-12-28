@@ -41,6 +41,7 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 
 | ID | Date | Experiment | Data | Key number | Tag |
 |---|---|---|---|---|---|
+| R-035 | 2026-12-28 | **Re-score of all SPRING dev outputs with the new metrics** (WER_fair, fair number/code exact, civic core; D-061/D-062) + R-019 comparisons with the exact p (D-065 scorer fixes) | SPRING dev_heldout, 11 systems, saved outputs (no new decoding) | all old numbers unchanged except IndicConformer CTC relaxed (62.08 -> 62.09, a run-to-run wobble now fixed); WER_fair: B 35.87, Turbo 33.71; only Turbo beats B (exact p 0.0004, Holm 0.0021) under WER and WER_fair | DEV |
 | R-034 | 2026-12-28 | **Decoding-cap check** (audit Group 4, D-064) | SPRING dev_heldout (4 systems) + test_heldout (A), saved outputs | refs over 225 tokens: dev 12, test 40; outputs at the cap: A 24.2 % dev / 24.5 % test (runaway loops), B 10 h 1.6 %, B 0.8 %, Turbo+SPRING 0.8 % | CHECK |
 | R-033 | 2026-12-28 | **SPRING held-out: possible speaker overlap** (audit Group 4) | SPRING dev_heldout, 15 groups, saved scores of 4 systems | no speaker labels in SPRING; 10 of 11 SHA1P groups share an s-id with train; trained models only 2-5 points better on them and only 1 group is not shared: no clear sign; say "recording-disjoint, not proven speaker-disjoint" | CHECK |
 | R-032 | 2026-12-28 | **Check of SPK_034** (train) + voice comparison of all 17 speakers | 20 clips, 4.3 min | 20/20 usable, right cards, must-say right in 10/10, no held-out word heard; no two speaker numbers sound like the same person (closest: 018 and 034, 2.76) | CHECK |
@@ -77,6 +78,47 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 | R-000 | 2026-12-02 | SPRING cleaning and splits (P8) | SPRING-INX Tamil R1 | 222.1 h kept of 225.7 h | DATA |
 
 ---
+
+## R-035 · Re-score of all SPRING dev outputs with the new metrics + exact-p comparisons · DEV
+
+- **Date:** 2026-12-28 · **Where:** Mac CPU, about 1 min per system. `src/score.py` on the saved outputs `results/hyp/spring_dev_heldout__*.tsv` (11 systems, 2,029 utts each); comparisons with `src/bootstrap.py` `compare()` (10,000 draws, seed 0, exact sign-flip p, Holm over the same 6 pairs as R-019). No model was run, nothing on Kaggle. **Dev only; the SPRING test file (A) was not re-scored** (that waits for the final test run, rule 7).
+- **Why:** the D-061/D-062 metrics (WER_fair, fair number/code exact, civic core) existed only in code; old score files did not have them.
+- **Check first:** re-scored into a trial folder and compared every old number and every old per-clip cell with the saved files. 10 of 11 systems were identical. IndicConformer CTC differed on 4 clips: two acronyms share a Tamil spelling (ஐடி = ID or IT) and the code picked whichever came first in a Python set, so the result changed between runs. **Fixed (D-065):** acronyms are now read in alphabetical order; three runs with different hash seeds now give identical files.
+- **Second fix found (D-065):** the fair view turned "two forty-five" into `2 fortyfive` but "two forty five" into `245`. Hyphenated English number words are now split first, so both give `245`.
+- **Old numbers that changed (CTC only, R-016 table):** relaxed WER 62.08 -> **62.09**, English in Tamil letters 0.69 -> **0.63** %, acronym in any script 22.22 -> **16.67** % (1 of about 18 acronyms). Everything else in R-001 to R-034 is unchanged.
+
+| System | WER | WER_fair | number/code exact, fair % |
+|---|---|---|---|
+| A, Whisper-Small zero-shot | 111.92 | 111.41 | 28.8 |
+| B 10 h (3 ep) | 51.07 | 51.26 | 72.27 |
+| B 25 h | 47.89 | 48.10 | 78.40 |
+| B 50 h | 41.78 | 41.82 | 80.00 |
+| B 100 h | 38.87 | 38.80 | 84.80 |
+| **B, Small + LoRA 208 h** | **35.79** | **35.87** | 85.60 |
+| Small full fine-tune | 35.63 | 35.72 | 86.40 |
+| Medium + LoRA | 34.35 | 34.48 | 89.33 |
+| **Turbo + LoRA** | **33.65** | **33.71** | 85.87 |
+| IndicConformer RNNT | 60.61 | 60.32 | 0.0 |
+| IndicConformer CTC | 62.25 | 62.00 | 0.27 |
+
+Comparisons (B - A, negative = second system better; 15 recording groups; Holm over the 6 pairs):
+
+| Pair | WER diff [95 % range] | exact p / Holm | WER_fair diff [95 % range] | exact p / Holm |
+|---|---|---|---|---|
+| B -> Small full FT | -0.16 [-0.64, +0.47] | 0.6368 / 0.6368 | -0.15 [-0.69, +0.54] | 0.6942 / 0.6942 |
+| B -> Medium | -1.44 [-2.43, -0.17] | 0.0664 / 0.2656 | -1.39 [-2.43, -0.07] | 0.0826 / 0.3306 |
+| **B -> Turbo** | **-2.14 [-2.81, -1.42]** | **0.0004 / 0.0021** | **-2.17 [-2.84, -1.43]** | **0.0004 / 0.0021** |
+| Medium -> Turbo | -0.70 [-1.80, +0.19] | 0.1722 / 0.3968 | -0.78 [-1.87, +0.14] | 0.1389 / 0.4166 |
+| Small full FT -> Medium | -1.27 [-2.51, +0.16] | 0.1323 / 0.3968 | -1.24 [-2.51, +0.24] | 0.1517 / 0.4166 |
+| **Small full FT -> Turbo** | **-1.97 [-3.12, -1.14]** | **0.0002 / 0.0011** | **-2.01 [-3.19, -1.14]** | **0.0002 / 0.0011** |
+
+**What it means (plain words):**
+- **R-019's conclusions stand under both metrics:** only Turbo is surely better than B (and than the Small full fine-tune). Medium vs B: the range excludes 0, but the exact p after Holm is 0.27, so it is not a sure difference (R-019 said the same with the old p).
+- **WER_fair hardly moves on SPRING (within ±0.5 points).** It makes fewer errors (B: 9,517 vs 9,581) but also has fewer words, because spoken numbers merge into one token ("two forty five" -> `245`), so the percentage can go up a little. The 12 B clips that got worse are real model mistakes where neighbouring numbers join differently (e.g. "four to" heard as "four two" -> `42`).
+- **Fair number/code exact is the useful new number:** B gets 85.6 % of the reference's numbers right in some written form, Turbo 85.9, Medium 89.3; IndicConformer almost 0 (it writes numbers in Tamil words that our fair view does not map, e.g. நானூத்தி). Strict number/code exact stays empty on SPRING (its references have no codes).
+- **Civic core is meaningless on SPRING:** only 1 core glossary term occurs in all 2,029 clips. These columns are for the e-Sevai recordings.
+- Old exact-p note: R-019 printed the bootstrap p (e.g. 0.0 for B -> Turbo); the exact p is 0.0004. Ranges and WERs are the same.
+- **Files:** `results/scores/spring_dev_heldout__*.summary.json` (in git) and `.utts.tsv` (not in git), now with the new columns; comparisons `results/model_comparison/bootstrap_dev_heldout_exact.json` (the R-019 file `bootstrap_dev_heldout.json` is kept as it was).
 
 ## R-034 · Decoding-cap check (audit Group 4, D-064) · CHECK
 - **Date:** 2026-12-28 · **Where:** Mac, no model run; `src/cap_check.py` (Whisper tokenizer) on saved outputs in `results/hyp/`.
@@ -332,6 +374,8 @@ Full fine-tune dev checks (all saved): 43.04, 39.10, 38.60, 36.62, 36.17, **35.0
 | non-switch word error | 80.55 | 43.54 | 45.35 | 31.82 |
 | Tamil ending after English, error | 99.67 | 99.89 | 99.78 | 32.93 |
 | loop % | 16.17 | 0.15 | 0.15 | 0.59 |
+
+_Note (2026-12-28, R-035 / D-065): after the scorer stopped depending on set order, CTC's relaxed WER is 62.09, English in Tamil letters 0.63 % and acronym-any-script 16.67 %; all other numbers in this table are unchanged._
 
 Paired bootstrap over recording groups (15 units, `src/bootstrap.py`): IndicConformer RNNT vs Whisper-Small zero-shot −51.31 WER [−65.84, −39.37], p < 0.001; model B vs IndicConformer RNNT −24.82 [−36.52, −11.44], p < 0.001.
 Error types (`src/error_analysis.py`, R-015 rules), RNNT: deleted 39.1 % of errors, wrong language 18.6 %, close spelling 12.4 %, English 11.4 %, other 14.9 %; WER 52.31 with spacing and close spellings forgiven.

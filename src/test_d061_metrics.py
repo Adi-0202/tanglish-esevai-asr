@@ -44,4 +44,10 @@ assert min_p(0) == 1.0
 for ref in ("rev 103 போடுங்க", "TN 72024 13304 வந்துச்சு", "REV-103 க்கு token 12", "survey 53/6A"):
     r = sc.utterance(ref, ref)
     assert r["f_num_hit"] == r["f_n_num"] > 0 and r["f_word_err"] == 0, (ref, r)
+# 11. D-065: "forty-five" and "forty five" give the same fair form
+r = sc.utterance("afternoon two forty-five க்கு bus", "afternoon two forty five க்கு bus")
+assert r["f_word_err"] == 0, r
+# 12. D-065: the relaxed score does not depend on the order of a set (ஐடி = ID or IT)
+from asr_metrics import Relaxer
+assert Relaxer({"IT", "ID"}, word_map={})(["ஐடி"])[0] == Relaxer({"ID", "IT"}, word_map={})(["ஐடி"])[0] == ["id"]
 print("ALL OK")

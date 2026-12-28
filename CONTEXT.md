@@ -7,7 +7,7 @@
 > 4. Any decision (what, why, date) also goes into `docs/decision_log.md`.
 > 5. Git: commits are made by the owner only. **Never add Claude/AI as author or co-author** (no `Co-Authored-By` lines).
 
-Last updated: 2026-12-28 late (audit fixes D-061 to D-064, not committed; 17 of 48 speakers recorded)
+Last updated: 2026-12-28 night (audit fixes committed as 4805575; SPRING dev re-scored with the new metrics, R-035 / D-065; 17 of 48 speakers recorded)
 
 > **New model?** Read `HANDOFF.md` first: the full guide to the project, rules, file map, progress and what is pending.
 
@@ -154,7 +154,7 @@ All tools below are **built and tested**; none has run on real e-Sevai data yet 
 
 ## 10. Current status
 
-**2026-12-28 (late): independent audit fixed (D-061 to D-064, R-033, R-034), not yet committed.** A read-only reviewer listed the project's flaws in 4 groups; each group was fixed and re-checked by a fresh read-only reviewer until it came back solved. All 15 test suites pass. The recorder change goes live only after commit + push (Render redeploys).
+**2026-12-28 (late): independent audit fixed (D-061 to D-064, R-033, R-034), committed as 4805575 (owner to push).** All SPRING dev score files now also carry the new columns (R-035); two small scorer fixes (D-065). A read-only reviewer listed the project's flaws in 4 groups; each group was fixed and re-checked by a fresh read-only reviewer until it came back solved. All 15 test suites pass. The recorder change goes live only after commit + push (Render redeploys).
 
 **2026-12-28 (end of day):** **All code for P6-P17 is built, tested and pushed** (last commit `69271ad`). What is left needs the data or is the paper. Stage 1 finished (B = Small+LoRA, dev_heldout WER 35.79; Turbo+LoRA 33.65). Recordings: 17 of 48 core speakers done and checked (dev 7/8: SPK_012-018; train 10/32: 021-024, 029-034; **test 0/8**). Transcripts typed: 0 (345 model-B drafts ready). No Kaggle runs until 48 core speakers (owner rule). Older status below is history.
 
@@ -170,7 +170,7 @@ All tools below are **built and tested**; none has run on real e-Sevai data yet 
 
 **After the audit (2026-12-28, late), do these first:**
 - Owner: commit + push the audit fixes (Render then redeploys the safer recorder with the v2 consent text).
-- Owner: ask sir about ethics clearance; decide whether to message the speakers who saw the old consent wording (open questions).
+- Owner: ask sir about ethics clearance (left for later). Done 2026-12-28: corrected-consent message sent to the 24 speakers who saw the old wording.
 - Collectors: record the remaining **train** speakers on **phones** where possible (D-061: P7 warns if fewer than 1 in 3 train speakers used a phone).
 - Friend (never saw the dev cards or drafts): after test typing, do the **Blind dev check** on the typing page (about 40 dev clips), then `src/blind_dev_check.py` -> CHECK entry.
 - The typing page now backs itself up (local + private HF dataset) on start, every 30 min and on exit.
@@ -223,6 +223,8 @@ The dates below have passed; the live plan is "Next actions" above and `ROADMAP.
 Scope cuts for 1 month: no DoRA, 1 seed (3 seeds only for model C if time), no LLM corrector; Path 1 only as a cheap inference-time glossary prompt if time is left.
 
 ## 13. Session log (newest first)
+
+- **2026-12-28 (night, re-score R-035 / D-065):** owner sent a corrected-consent message to the 24 earlier speakers (ethics question left for later). Re-scored all 11 SPRING dev outputs on the Mac with the new metrics (no model run, test not touched): every old number identical except IndicConformer CTC relaxed (a run-to-run wobble from set order, ஐடி = ID/IT; fixed, D-065); fair view now splits `forty-five` before digits (D-065). R-019 comparisons redone with the exact p: only Turbo beats B (p 0.0004, Holm 0.0021) under WER and WER_fair. Tests: all suites pass.
 
 - **2026-12-28 (independent audit + fixes, D-061 to D-064):** owner asked for a read-only subagent with no project background to list the project's mistakes; it found 17 confirmed + 9 suspected issues. Fixed in 4 groups, each re-checked by a fresh read-only reviewer: (1) recorder can no longer overwrite its online tables (restore-or-refuse, merge before every upload, deletes pushed at once; `app/recorder/test_restore.py`) and transcripts are backed up (`src/backup_transcripts.py`); (2) format-fair WER / number / civic-core scores, civic core as the headline, exact sign-flip test with a fixed 3-test family, seed mean, blind dev check (friend only, no card hints), agreement from text saved before "final" opened the clip, C-small-nonoise required, device-mix warning; (3) consent wording v2 + `consent_version`, freeze with `dropped` / `partial` speakers, SpecAugment docs corrected, grad-accumulation leftover dropped (+ guard), training noise seeded, fixer knows only seen words (`--scope all` = labelled upper bound), requirements + lock; (4) SPRING speaker-overlap check (R-033: no clear sign; "recording-disjoint, not proven speaker-disjoint"), decoding-cap check (R-034), written limitations. Nothing committed yet.
 
