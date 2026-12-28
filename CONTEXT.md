@@ -7,7 +7,7 @@
 > 4. Any decision (what, why, date) also goes into `docs/decision_log.md`.
 > 5. Git: commits are made by the owner only. **Never add Claude/AI as author or co-author** (no `Co-Authored-By` lines).
 
-Last updated: 2026-12-28 night (audit fixes + R-035 re-score committed and pushed, last code commit addc34b; 17 of 48 speakers recorded; next = recording)
+Last updated: 2026-12-28 night (audit fixes + R-035 re-score committed and pushed, last code commit addc34b; 18 of 48 speakers recorded; next = recording)
 
 > **New model?** Read `HANDOFF.md` first: the full guide to the project, rules, file map, progress and what is pending.
 
@@ -133,7 +133,7 @@ Legend: [ ] not started, [~] in progress, [x] done
 - [x] **P2 Glossary** (Step 3): 150 to 300 civic words with source + date; pick 12 `test_unseen` + 5 `dev_unseen`; freeze
 - [x] **P3 Dataset design** (Step 4): 60 slots (48 core minimum) in `data/speaker_sheet.csv`; `docs/data_collection_guide.md` (D-027)
 - [x] **P4 Cards** (Step 5): 600 cards, leak checks pass (`results/card_checks.md`, D-028/029); in use since recording started
-- [~] **P5 Recorder + collection** (Step 6): recorder live on Render (D-032, D-033); **17 of 48 core speakers recorded and checked** (dev 7/8, train 10/32, test 0/8); background noise files not recorded yet
+- [~] **P5 Recorder + collection** (Step 6): recorder live on Render (D-032, D-033); **18 of 48 core speakers recorded and checked** (dev 7/8, train 11/32, test 0/8; SPK_045 added 2026-12-28, R-036); background noise files not recorded yet
 - [~] **P6 Transcription** (Step 11): typing page + model-B drafts built (`src/transcribe_app.py`, `src/p6_prepare.py`); 345 drafts ready, **0 typed**; test typed by ear by owner and friend separately
 - [~] **P7 Freeze data** (Step 12): script built (`src/p7_freeze.py`); runs after typing
 
@@ -223,6 +223,8 @@ The dates below have passed; the live plan is "Next actions" above and `ROADMAP.
 Scope cuts for 1 month: no DoRA, 1 seed (3 seeds only for model C if time), no LLM corrector; Path 1 only as a cheap inference-time glossary prompt if time is left.
 
 ## 13. Session log (newest first)
+
+- **2026-12-28 (late night, SPK_045 checked, R-036):** 20/20 usable, all must-say values right, nothing to redo; first speaker on consent v2. Speaker read the example sentences almost word for word (mean similarity 0.76): collectors should tell speakers to rephrase. Closest voice SPK_018 (2.48) but different collector, district and device. Example sentences written for SPK_025 (`data/cards/examples/SPK_025_examples.md`). 18 of 48 done; still no test speaker.
 
 - **2026-12-28 (night, wrap-up):** committed `addc34b` and pushed both commits (the saved GitHub login on the Mac is expired; the owner pushed `4805575`, the model pushed `addc34b` with a token the owner gave once, not stored). CONTEXT / HANDOFF updated so Claude or Codex can continue: next = recording (test speakers first).
 - **2026-12-28 (night, re-score R-035 / D-065):** owner sent a corrected-consent message to the 24 earlier speakers (ethics question left for later). Re-scored all 11 SPRING dev outputs on the Mac with the new metrics (no model run, test not touched): every old number identical except IndicConformer CTC relaxed (a run-to-run wobble from set order, ஐடி = ID/IT; fixed, D-065); fair view now splits `forty-five` before digits (D-065). R-019 comparisons redone with the exact p: only Turbo beats B (p 0.0004, Holm 0.0021) under WER and WER_fair. Tests: all suites pass.

@@ -17,7 +17,7 @@ Snapshot date of this handoff: **2026-12-28**. Owner works in T3 Code and switch
 | 2 | `CONTEXT.md` section 11 "Next actions" + section 13 "Session log" (top 5 entries) | what happened last and what is next |
 | 3 | `docs/decision_log.md` (D-001 … D-057) | every decision with its reason; never contradict one without writing a new D-entry |
 | 4 | `ROADMAP.md` P12–P17 | the plan from finished dataset to end of project |
-| 5 | `results/result_metrics.md` index (top table) | every number we have, R-000 … R-035 |
+| 5 | `results/result_metrics.md` index (top table) | every number we have, R-000 … R-036 |
 | 6 | only when the task needs it: `docs/transcription_guide.md` (writing rules), `docs/analysis_plan.md` (all paper analyses), `docs/data_collection_guide.md`, `docs/recorder_deploy.md` | details |
 
 Then say to the owner, in 3–5 lines: where we are, what you propose to do next, and why. Wait for an OK on anything big.
@@ -95,7 +95,7 @@ These come from `CLAUDE.md` (Claude reads it), `AGENTS.md` (Codex reads it) and 
 | `CONTEXT.md` | live status, phase checklist, next actions, open questions, session log (newest first) |
 | `ROADMAP.md` | step-by-step guide for every phase P0–P17 (what / how / output / done-when) |
 | `docs/decision_log.md` | D-001 … D-057 |
-| `results/result_metrics.md` | every number, R-000 … R-035 |
+| `results/result_metrics.md` | every number, R-000 … R-036 |
 | `results/all_runs_summary.md` | one table with every Stage 1 system × every metric (SPRING dev) |
 | `results/scores/*.summary.json` | the saved score files the numbers are copied from |
 | `logs/test_access_log.md` | every test-split run |
@@ -307,7 +307,7 @@ train/dev.
    section 12 open questions, and add a **Session log** entry at the top of section 13 (date, what was done, which R/D IDs).
 2. `ROADMAP.md`: update status marks (✅ 🔄 ⬜) and the recordings line.
 3. `docs/decision_log.md`: any new decision (next ID D-066).
-4. `results/result_metrics.md`: any new number (next ID R-036), with the index line.
+4. `results/result_metrics.md`: any new number (next ID R-037), with the index line.
 5. `logs/test_access_log.md`: any test-split run.
 6. Update section 6 ("Where we are right now") and 7 of **this file** if the big picture changed.
 7. Tell the owner what to commit (suggested message, no AI attribution) and what they must do next.

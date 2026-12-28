@@ -41,6 +41,7 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 
 | ID | Date | Experiment | Data | Key number | Tag |
 |---|---|---|---|---|---|
+| R-036 | 2026-12-28 | **Check of SPK_045** (train, Android phone, collector vivethasri) + voice comparison of all 18 speakers | 20 clips, 5.5 min | 20/20 usable, right cards, must-say right in 10/10, no held-out word heard; nothing to redo. Speaker read the example sentences almost word for word (mean similarity 0.76). Closest voice: SPK_018 (dev), 2.48, but different collector, district and device | CHECK |
 | R-035 | 2026-12-28 | **Re-score of all SPRING dev outputs with the new metrics** (WER_fair, fair number/code exact, civic core; D-061/D-062) + R-019 comparisons with the exact p (D-065 scorer fixes) | SPRING dev_heldout, 11 systems, saved outputs (no new decoding) | all old numbers unchanged except IndicConformer CTC relaxed (62.08 -> 62.09, a run-to-run wobble now fixed); WER_fair: B 35.87, Turbo 33.71; only Turbo beats B (exact p 0.0004, Holm 0.0021) under WER and WER_fair | DEV |
 | R-034 | 2026-12-28 | **Decoding-cap check** (audit Group 4, D-064) | SPRING dev_heldout (4 systems) + test_heldout (A), saved outputs | refs over 225 tokens: dev 12, test 40; outputs at the cap: A 24.2 % dev / 24.5 % test (runaway loops), B 10 h 1.6 %, B 0.8 %, Turbo+SPRING 0.8 % | CHECK |
 | R-033 | 2026-12-28 | **SPRING held-out: possible speaker overlap** (audit Group 4) | SPRING dev_heldout, 15 groups, saved scores of 4 systems | no speaker labels in SPRING; 10 of 11 SHA1P groups share an s-id with train; trained models only 2-5 points better on them and only 1 group is not shared: no clear sign; say "recording-disjoint, not proven speaker-disjoint" | CHECK |
@@ -78,6 +79,17 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 | R-000 | 2026-12-02 | SPRING cleaning and splits (P8) | SPRING-INX Tamil R1 | 222.1 h kept of 225.7 h | DATA |
 
 ---
+
+## R-036 · Check of SPK_045 (train) + voice comparison of all 18 speakers · CHECK
+
+- **Date:** 2026-12-28 · **Where:** Mac. `src/p6_prepare.py` (fetch + model-B drafts), `src/check_speaker.py SPK_045`, `--pieces SPK_045_15`, `--voices`. Recorded 2026-12-28 by collector vivethasri on an Android phone, quiet room, consent version 2 (first speaker on the new consent text).
+- **Audio:** 20 clips, 327.9 s; loudness -22.5 to -17.2 dB (good, louder than most speakers); "hi" -24 to -20 (normal, no narrow phone/Bluetooth sound, unlike vivethasri's earlier speakers 014/022/031). Clip 07 is take 2.
+- **Cards:** card_ok in 20/20. No held-out (dev/test unseen) word heard.
+- **Must-say values (10 clips):** all right. Clip 02: service number 6698916156 and TEB-601; 03: token 47, EMP-504; 05: fee 200, service charge 60; 06: year 2004; 07: COT-602, fee 60; 08: REV-106, fee 60; 13: COC-401, 4550 ரூபா; 14: REV-205, 5 மாசம்; 15: REV-101 and TN-77081-52588 (B heard one "eight" too many; IndicConformer and the short-piece check hear 7 7 0 8 1 5 2 5 8 8 = right); 18: 1000 ரூபா. Card codes not on the must-say list are also said (REV-103, REV-201, REV-205, REV-119).
+- **Example copying:** word-level similarity between model B's output and the example sentence of each clip (`data/cards/examples/SPK_045_examples.md`): mean **0.76**, 19 of 20 clips >= 0.6 (B's own errors pull this down, so the real overlap is higher): the speaker read the examples almost word for word, though the helper says "say it your own way". Train speaker, so no test leak; the speech is less spontaneous. Keep the clips; tell collectors to let speakers rephrase.
+- **Voices (`--voices`, 18 speakers):** own halves 0.26; nearest SPK_018 (dev) 2.48, just under the rough 2.5 line, then SPK_032 3.82. Not the same person by the records: SPK_018 = collector divya, Coimbatore, Windows laptop (2026-12-24); SPK_045 = collector vivethasri, outside TN, Android phone (2026-12-28); both female with high pitch (250 / 274 Hz). Owner may confirm with the collectors. Distances shift as speakers are added (018-034 was 2.76 in R-032, 2.44 now).
+- **Result:** 20/20 usable, nothing to redo.
+- **Files:** recordings and drafts in `data/private/` (not in git).
 
 ## R-035 · Re-score of all SPRING dev outputs with the new metrics + exact-p comparisons · DEV
 
