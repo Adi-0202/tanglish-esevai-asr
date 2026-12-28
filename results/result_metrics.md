@@ -41,6 +41,9 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 
 | ID | Date | Experiment | Data | Key number | Tag |
 |---|---|---|---|---|---|
+| R-034 | 2026-12-28 | **Decoding-cap check** (audit Group 4, D-064) | SPRING dev_heldout (4 systems) + test_heldout (A), saved outputs | refs over 225 tokens: dev 12, test 40; outputs at the cap: A 24.2 % dev / 24.5 % test (runaway loops), B 10 h 1.6 %, B 0.8 %, Turbo+SPRING 0.8 % | CHECK |
+| R-033 | 2026-12-28 | **SPRING held-out: possible speaker overlap** (audit Group 4) | SPRING dev_heldout, 15 groups, saved scores of 4 systems | no speaker labels in SPRING; 10 of 11 SHA1P groups share an s-id with train; trained models only 2-5 points better on them and only 1 group is not shared: no clear sign; say "recording-disjoint, not proven speaker-disjoint" | CHECK |
+| R-032 | 2026-12-28 | **Check of SPK_034** (train) + voice comparison of all 17 speakers | 20 clips, 4.3 min | 20/20 usable, right cards, must-say right in 10/10, no held-out word heard; no two speaker numbers sound like the same person (closest: 018 and 034, 2.76) | CHECK |
 | R-031 | 2026-12-28 | **Glossary spelling-fixer checks** (P14, D-056): harm on general Tanglish + what it would change in the drafts | SPRING dev_heldout outputs of 6 systems (2,029 utts each); 325 model-B drafts (train/dev) | SPRING: 0 changes in 12,174 utterances (before the single-word 0.90 rule: 1 change on B, `tension` -> `pension`, hurt); drafts: 79 changes (27 codes, 52 words) | CHECK |
 | R-030 | 2026-12-27 | **Check of SPK_033** (train) + voice comparison of all 16 speakers | 20 clips, 4.5 min | 20/20 usable, right cards, must-say right in 10/10, no held-out word heard; no two speaker numbers sound like the same person | CHECK |
 | R-029 | 2026-12-27 | **Check of SPK_016** (dev), **021, 024** (train) and the rest of **031** (train) | 80 clips, 18.3 min | 80/80 usable and on the right card after SPK_016 clip 20 and SPK_021 clip 8 were re-recorded; must-say confirmed in 38/40, 2 more to listen to (024 clips 5 and 6); no held-out word in the train speakers | CHECK |
@@ -75,6 +78,31 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 
 ---
 
+## R-034 · Decoding-cap check (audit Group 4, D-064) · CHECK
+- **Date:** 2026-12-28 · **Where:** Mac, no model run; `src/cap_check.py` (Whisper tokenizer) on saved outputs in `results/hyp/`.
+- **Why:** frozen decoding (D-035) stops after 225 new tokens; a longer reference can never be fully right, and outputs that reach the cap are cut or runaway.
+- **References longer than 225 tokens:** SPRING dev_heldout 12 of 2,029 (max 255); test_heldout 40 of 2,368 (max 277). Their end is cut for every system (some deletions always).
+- **Outputs that reached the cap (>= 220 tokens):** dev_heldout: A zero-shot 491 (24.2 %), B 10 h 32 (1.6 %), B full 17 (0.8 %), Turbo + SPRING 16 (0.8 %). test_heldout: A 580 (24.5 %).
+- **What it means:** the cap matters mainly for zero-shot A, whose runaway loops it cuts (already counted as loop/runaway); for trained models it touches under 2 % of clips. State the 12/40 long references in Limitations. Our e-Sevai clips are short (<= 30 s); P7 lists any reference over 200 tokens.
+- **Files:** `results/cap_check__spring_dev_heldout.md/.json`, `results/cap_check__spring_test_heldout.md/.json`.
+
+## R-033 · SPRING held-out: possible speaker overlap (audit Group 4) · CHECK
+- **Date:** 2026-12-28 · **Where:** Mac, no model run; `src/spring_overlap_check.py` on saved per-clip scores (`results/scores/spring_dev_heldout__*.utts.tsv`). Second version after review: s-ids compared as numbers, table split by sub-corpus.
+- **Why:** SPRING-INX's `utt2spk` maps each utterance to itself, so the corpus has no speaker labels. Our held-out sets (D-025) are disjoint by recording; names look like `<kind>_r<NNN>_s<NNN>`. If `s<NNN>` is a person, held-out speakers may also be in train. (s-ids repeat across many r-sessions, so they may be session numbers instead.)
+- **Groups:** dev_heldout 15 = SHA1P shared 10, SHA1P not shared 1, CRESC not shared 1, IN (no s-id) 3. test_heldout 24 = SHA1P shared 17, SHA1P not shared 3, CRESC not shared 1, IN 3.
+- **WER on dev_heldout, SHA1P shared / SHA1P not shared (1 group):** A zero-shot 103.89 / 70.25 · B 10 h 45.91 / 50.88 · B full 30.55 / 32.29 · Turbo + SPRING 28.63 / 30.53. (CRESC 1 group: A 138.72, B 66.85; IN 3 groups: A 138.16, B 47.03.)
+- **What it means:** compare the trained models with themselves (A's shared-group WER is inflated by its runaway loops, R-034, so "gain over A" misleads): B full 30.55 vs 32.29, Turbo + SPRING 28.63 vs 30.53, B 10 h 45.91 vs 50.88: only 2-5 points better on the possibly shared groups, and the not-shared side is ONE group. No clear sign either way. Paper: the SPRING held-out sets are recording-disjoint, not proven speaker-disjoint; the main claims rest on our own speaker-disjoint test.
+- **Files:** `results/spring_overlap_check__spring_dev_heldout.md/.json`, `results/spring_overlap_check__spring_test_heldout.md/.json` (group counts; only A has saved test scores).
+
+## R-032 · Check of SPK_034 (train) and voice comparison · CHECK
+- **Date:** 2026-12-28 · **Where:** Mac; `src/check_speaker.py` (recorder's audio check, model B beam 5, IndicConformer RNNT) on all 20 clips; clips 1, 8 and 19 heard again in short pieces with IndicConformer (its full text was empty for 8 and 19). No human transcripts yet, so no WER.
+- **Audio:** 259.7 s, all labelled quiet, no warnings. Speech -24.7 to -30.3 dB. 4-5.5 kHz at -17 to -28 dB relative to 300-3000 Hz, so not a Bluetooth-type sound.
+- **Content:** all 20 clips on their planned cards. Must-say values agree with at least one model in 10/10 clips that have one; in clip 1 the "E" of TEB-601 is weak (heard "T B six not one"). No held-out word found.
+- **Small differences from the card:** clip 7 "deserted women pension"; clip 19 sounds like "certificate for loss of education", without "records".
+- **Voice comparison (`--voices`, all 17 speakers):** two halves of one speaker differ by 0.21-0.72; the closest two speaker numbers are SPK_018 (dev) and SPK_034 (train), 2.76, pitch 250 and 232 Hz; next 013 and 018, 2.82. Rough check, not a speaker-recognition model.
+- **What it means:** all 20 clips can be kept for training; nothing to redo.
+- **Files:** audio in `data/private/recordings/` (not in git).
+
 ## R-031 · Glossary spelling-fixer checks (P14) · CHECK
 - **Date:** 2026-12-28 · **Where:** Mac, no GPU; `src/glossary_fix.py` (rules D-056), tests `src/test_glossary_fix.py` (14 fixes, 17 must-not-change cases, all OK).
 - **What it is:** after a model writes its text, the fixer puts near-miss civic words and service codes back into their glossary spelling (`PDF 502` -> `PDS-502`, `RIV 108` -> `REV-108`, `EW certificate` -> `EWS certificate`, `free receipt` -> `fee receipt`). It never adds a missing word or ending (`approve`, `district`, `transaction` stay).
@@ -82,6 +110,7 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 - **Drafts (325 model-B drafts of train/dev clips, no human reference yet):** 79 proposed changes, 27 codes and 52 words. Read by eye: almost all look right; known doubtful ones: `heat certificate` -> `death certificate` (speaker said "bonafide certificate"), `CIN number` -> `CAN number`. While building, `fee 120` -> `REV-120` was caught and blocked (D-056).
 - **Not yet known:** the real fix rate and harm rate on e-Sevai speech. That needs typed dev transcripts (P6); then run `src/glossary_fix.py --hyp <B on esevai dev> --out ... --ref <esevai dev manifest>` and score both files with `src/score.py` (civic-word error, unseen-term error, WER).
 - **Files:** `results/glossary_fix/summary.json`; fixed hypotheses `results/hyp/spring_dev_heldout__*__fix.tsv` (not in git).
+- **Update 2026-12-28 (D-063, fixer now knows only `seen` glossary words + train-card codes):** re-run on the same 6 SPRING dev_heldout systems: still **0 of 2,029 utterances changed** for each. Drafts (now 345, more speakers than above, so not comparable): 82 proposed changes, 25 codes and 57 words. The example `PDF 502 -> PDS-502` above no longer happens (PDS-502 is held out); `PDF 501 -> PDS-501` is the current example.
 
 ## R-030 · Check of SPK_033 (train) and voice comparison · CHECK
 - **Date:** 2026-12-27 · **Where:** Mac; `src/check_speaker.py` (recorder's audio check, model B beam 5, IndicConformer RNNT) on all 20 clips. No human transcripts yet, so no WER.

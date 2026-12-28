@@ -7,7 +7,7 @@
 > 4. Any decision (what, why, date) also goes into `docs/decision_log.md`.
 > 5. Git: commits are made by the owner only. **Never add Claude/AI as author or co-author** (no `Co-Authored-By` lines).
 
-Last updated: 2026-12-28 (all code built; waiting for recordings)
+Last updated: 2026-12-28 late (audit fixes D-061 to D-064, not committed; 17 of 48 speakers recorded)
 
 > **New model?** Read `HANDOFF.md` first: the full guide to the project, rules, file map, progress and what is pending.
 
@@ -76,6 +76,7 @@ Planned folders (created in Phase 0): `docs/`, `data/` (glossary, cards, manifes
 5. Owner transcribes everything; friend independently transcribes the **test** clips (human agreement number). Test clips are typed by hand (no Whisper draft). Train/dev: correct a Whisper draft (3 to 4 times faster).
 6. All collectors (4 logins, D-032) record speakers in **every** split (train, dev, test) with the same recorder and cards, so recorder and gender are not mixed up.
 7. Git: owner's own GitHub account; Claude is never a contributor.
+8. **Audit fixes (2026-12-28, D-061 to D-063, fixed before any e-Sevai result):** recorder never overwrites its online tables; typing files backed up; format-fair WER and civic core (headline) next to strict scores; exact per-speaker sign-flip test with a fixed 3-test confirmatory family (B vs C-small, A vs B, D vs C-small; WER); blind dev check typed by the friend; agreement from text saved before "final" opened the clip; C-small-nonoise required; record more train speakers on phones; fixer knows only seen words; consent text now matches storage (v2); SpecAugment not used.
 
 ## 6. Evaluation plan (the main results table)
 
@@ -132,8 +133,8 @@ Legend: [ ] not started, [~] in progress, [x] done
 - [x] **P2 Glossary** (Step 3): 150 to 300 civic words with source + date; pick 12 `test_unseen` + 5 `dev_unseen`; freeze
 - [x] **P3 Dataset design** (Step 4): 60 slots (48 core minimum) in `data/speaker_sheet.csv`; `docs/data_collection_guide.md` (D-027)
 - [x] **P4 Cards** (Step 5): 600 cards, leak checks pass (`results/card_checks.md`, D-028/029); in use since recording started
-- [~] **P5 Recorder + collection** (Step 6): recorder live on Render (D-032, D-033); **16 of 48 core speakers recorded and checked** (dev 7/8, train 9/32, test 0/8); background noise files not recorded yet
-- [~] **P6 Transcription** (Step 11): typing page + model-B drafts built (`src/transcribe_app.py`, `src/p6_prepare.py`); 325 drafts ready, **0 typed**; test typed by ear by owner and friend separately
+- [~] **P5 Recorder + collection** (Step 6): recorder live on Render (D-032, D-033); **17 of 48 core speakers recorded and checked** (dev 7/8, train 10/32, test 0/8); background noise files not recorded yet
+- [~] **P6 Transcription** (Step 11): typing page + model-B drafts built (`src/transcribe_app.py`, `src/p6_prepare.py`); 345 drafts ready, **0 typed**; test typed by ear by owner and friend separately
 - [~] **P7 Freeze data** (Step 12): script built (`src/p7_freeze.py`); runs after typing
 
 **Lane B: models (runs in parallel with Lane A)**
@@ -153,7 +154,9 @@ All tools below are **built and tested**; none has run on real e-Sevai data yet 
 
 ## 10. Current status
 
-**2026-12-28 (end of day):** **All code for P6-P17 is built, tested and pushed** (last commit `69271ad`). What is left needs the data or is the paper. Stage 1 finished (B = Small+LoRA, dev_heldout WER 35.79; Turbo+LoRA 33.65). Recordings: 16 of 48 core speakers done and checked (dev 7/8: SPK_012-018; train 9/32: 021-024, 029-033; **test 0/8**). Transcripts typed: 0 (325 model-B drafts ready). No Kaggle runs until 48 core speakers (owner rule). Older status below is history.
+**2026-12-28 (late): independent audit fixed (D-061 to D-064, R-033, R-034), not yet committed.** A read-only reviewer listed the project's flaws in 4 groups; each group was fixed and re-checked by a fresh read-only reviewer until it came back solved. All 15 test suites pass. The recorder change goes live only after commit + push (Render redeploys).
+
+**2026-12-28 (end of day):** **All code for P6-P17 is built, tested and pushed** (last commit `69271ad`). What is left needs the data or is the paper. Stage 1 finished (B = Small+LoRA, dev_heldout WER 35.79; Turbo+LoRA 33.65). Recordings: 17 of 48 core speakers done and checked (dev 7/8: SPK_012-018; train 10/32: 021-024, 029-034; **test 0/8**). Transcripts typed: 0 (345 model-B drafts ready). No Kaggle runs until 48 core speakers (owner rule). Older status below is history.
 
 **P0, P1, P2 done** (guide v1.0, glossary v1 + unseen words frozen, commit `9c81d49`). **P8 done: SPRING on Kaggle (`adityasuresh1010/spring-inx-tamil-flac`).** `ROADMAP.md` = step-by-step guide for the whole project.
 
@@ -165,8 +168,15 @@ All tools below are **built and tested**; none has run on real e-Sevai data yet 
 
 ## 11. Next actions (in order)
 
+**After the audit (2026-12-28, late), do these first:**
+- Owner: commit + push the audit fixes (Render then redeploys the safer recorder with the v2 consent text).
+- Owner: ask sir about ethics clearance; decide whether to message the speakers who saw the old consent wording (open questions).
+- Collectors: record the remaining **train** speakers on **phones** where possible (D-061: P7 warns if fewer than 1 in 3 train speakers used a phone).
+- Friend (never saw the dev cards or drafts): after test typing, do the **Blind dev check** on the typing page (about 40 dev clips), then `src/blind_dev_check.py` -> CHECK entry.
+- The typing page now backs itself up (local + private HF dataset) on start, every 30 min and on exit.
+
 **Now (2026-12-28, end of day), in order — all code is built, only data work is left:**
-1. Owner + collectors: record the **8 test speakers** first (phones; clips 14-20 in real noise), then SPK_011, then the remaining train speakers (23 more to reach 32).
+1. Owner + collectors: record the **8 test speakers** first (phones; clips 14-20 in real noise), then SPK_011, then the remaining train speakers (22 more to reach 32).
 2. Owner: record background noise files, separate sets for training and for test (D-050, `docs/data_collection_guide.md` section 5).
 3. Model, after each new train/dev speaker: `src/p6_prepare.py` then `src/check_speaker.py SPK_xxx` -> CHECK entry in `results/result_metrics.md` (never for test speakers).
 4. Owner types train/dev daily in the typing page (`src/transcribe_app.py`); owner and friend type test clips separately by ear.
@@ -189,6 +199,8 @@ All tools below are **built and tested**; none has run on real e-Sevai data yet 
 4. ✅ **P11 done (R-011).** Was: on Kaggle set `MODE="train"`, `TRAIN_SET="train_full.tsv"`, `PACK=False`, `EPOCHS=3` (D-041, ~10.8 h; if PAUSED, re-run cell 4 to resume), send `p11_results.zip`; then `MODE="evaluate"` (beam-5 on dev_heldout) -> model B. Earlier: owner commits + pushes; on Kaggle: add secret `HF_TOKEN` (HF write token), attach SPRING datasets, GPU T4, Internet on; run notebook with `MODE = "speedtest"` (~15 min), send `p11_results.zip`. Then choose train size + packing, run `MODE = "train"` (re-run to resume), then `MODE = "evaluate"` (dev only).
 
 ## 12. Open questions for the owner
+- **Ethics clearance (D-063):** does the college need an ethics / IRB approval for recording people? Ask sir now, before more speakers; note the answer in the paper.
+- **Consent wording (D-063):** speakers recorded before 2026-12-28 saw the old line "name and phone never stored with the audio" (they are stored in a separate private file). Suggested: send them one short message with the corrected wording and the offer to delete; or move `private/personal.jsonl` to a separate private repo (your choice; it deletes data online).
 - Licence for the public dataset and adapters (needed only at P17 release): e.g. CC BY 4.0 (anyone, with credit) or CC BY-NC 4.0 (no commercial use). Ask sir if the college has a rule.
 - SLT-Eval 2027 (deadline 2027-01-22): main target or backup? (ask sir)
 - **Parked (do last, only if time):** Stage 2 ablation with weighted loss on English / switch points / Tamil endings (D-037, `docs/literature_check_novelty.md`). Cite as extension of arXiv 2510.18724 + 2606.06985.
@@ -197,7 +209,9 @@ All tools below are **built and tested**; none has run on real e-Sevai data yet 
 - Friend agrees to type the test clips independently (200 clips ≈ 6 h at 60 speakers; 160 ≈ 5 h at 48)?
 - Owner review of card templates: any Tamil that sounds unnatural? (`data/cards/review/*.md`)
 
-## 12b. One-month schedule (minimum-to-recommended size, core scope)
+## 12b. One-month schedule (minimum-to-recommended size, core scope): ORIGINAL PLAN, kept as history
+
+The dates below have passed; the live plan is "Next actions" above and `ROADMAP.md`.
 
 | Week | Lane A (dataset) | Lane B (models) |
 |---|---|---|
@@ -209,6 +223,10 @@ All tools below are **built and tested**; none has run on real e-Sevai data yet 
 Scope cuts for 1 month: no DoRA, 1 seed (3 seeds only for model C if time), no LLM corrector; Path 1 only as a cheap inference-time glossary prompt if time is left.
 
 ## 13. Session log (newest first)
+
+- **2026-12-28 (independent audit + fixes, D-061 to D-064):** owner asked for a read-only subagent with no project background to list the project's mistakes; it found 17 confirmed + 9 suspected issues. Fixed in 4 groups, each re-checked by a fresh read-only reviewer: (1) recorder can no longer overwrite its online tables (restore-or-refuse, merge before every upload, deletes pushed at once; `app/recorder/test_restore.py`) and transcripts are backed up (`src/backup_transcripts.py`); (2) format-fair WER / number / civic-core scores, civic core as the headline, exact sign-flip test with a fixed 3-test family, seed mean, blind dev check (friend only, no card hints), agreement from text saved before "final" opened the clip, C-small-nonoise required, device-mix warning; (3) consent wording v2 + `consent_version`, freeze with `dropped` / `partial` speakers, SpecAugment docs corrected, grad-accumulation leftover dropped (+ guard), training noise seeded, fixer knows only seen words (`--scope all` = labelled upper bound), requirements + lock; (4) SPRING speaker-overlap check (R-033: no clear sign; "recording-disjoint, not proven speaker-disjoint"), decoding-cap check (R-034), written limitations. Nothing committed yet.
+
+- **2026-12-28 (SPK_034 checked, R-032):** 20/20 usable, nothing to redo. `src/check_speaker.py --voices` added (does one person appear under two numbers?): none found in 17 speakers. 17 of 48 done; still no test speaker. Not committed. Example sentences written for SPK_035, SPK_036 and SPK_045 (`data/cards/examples/`).
 
 - **2026-12-28 (wrap-up of the build day):** everything built today is committed and pushed: P13 notebook (6d16806), glossary fixer (83acde8), P12 notebook (82313b6), P15 noisy test copies (9d61939), P16 analysis scripts (862f918), demo page (85b2ab7), glossary prompt + release package (69271ad). Phase checklist and next actions rewritten: **no code is left to build before the data**; next is recording (test speakers first), noise files, typing, freeze, then Kaggle. No new results.
 

@@ -7,8 +7,9 @@ const app = $("#app");
 const S = { me: null, slots: [], filter: { split: "all", gender: "all", status: "all" } };
 const MAX_SEC = 30;
 
-const CONSENT_TA = "இது ஒரு college project. Tamil உம் English உம் கலந்து பேசுறத (Tanglish) புரிஞ்சுக்குற speech recognition system உருவாக்குறோம். நீங்க 20 சின்ன situation களுக்கு உங்க சொந்த வார்த்தைகள்ல பேசுவீங்க, அது record ஆகும். உங்க பேரு, phone number எதுவும் data ல இருக்காது; ஒரு number (SPK_xxx) மட்டும் தான். உங்க real Aadhaar, phone number, பேரு எதுவும் சொல்லாதீங்க; card ல இருக்குற dummy number மட்டும் சொல்லுங்க. எப்போ வேணாலும் நிறுத்தலாம், உங்க recording ஐ delete பண்ண சொல்லலாம்.";
-const CONSENT_EN = "This is a college research project on recognising Tamil-English (Tanglish) speech. You will answer 20 short situations in your own words, and your voice will be recorded. Your name and phone number are never stored with the audio; only an ID (SPK_xxx). Do not say any real Aadhaar, phone number or name; use only the dummy numbers on the cards. You can stop at any time and ask us to delete your recordings.";
+const CONSENT_VERSION = 2;   // bump with any change to CONSENT_TA / CONSENT_EN (D-063)
+const CONSENT_TA = "இது ஒரு college project. Tamil உம் English உம் கலந்து பேசுறத (Tanglish) புரிஞ்சுக்குற speech recognition system உருவாக்குறோம். நீங்க 20 சின்ன situation களுக்கு உங்க சொந்த வார்த்தைகள்ல பேசுவீங்க, அது record ஆகும். உங்க பேரு, phone number தனியா ஒரு private file ல மட்டும் இருக்கும் (project team மட்டும் பார்க்க முடியும், யாருக்கும் share பண்ண மாட்டோம்); recording கூட ஒரு number (SPK_xxx) மட்டும் தான் இருக்கும். உங்க real Aadhaar, phone number, பேரு எதுவும் சொல்லாதீங்க; card ல இருக்குற dummy number மட்டும் சொல்லுங்க. எப்போ வேணாலும் நிறுத்தலாம், உங்க recording ஐ delete பண்ண சொல்லலாம்.";
+const CONSENT_EN = "This is a college research project on recognising Tamil-English (Tanglish) speech. You will answer 20 short situations in your own words, and your voice will be recorded. Your name and phone number are kept in a separate private file that only the project team can open and that is never published or shared; the recordings carry only an ID (SPK_xxx). Do not say any real Aadhaar, phone number or name; use only the dummy numbers on the cards. You can stop at any time and ask us to delete your recordings.";
 
 /* ------------------------------------------------------------ helpers */
 function esc(s) {
@@ -419,6 +420,7 @@ async function viewSlot(spk, edit) {
     const body = Object.fromEntries(fd.entries());
     body.age_band = age;
     ["gender_ok", "consent_research", "consent_release"].forEach(k => (body[k] = fd.has(k)));
+    body.consent_version = CONSENT_VERSION;   // the wording this page showed (an old cached page sends nothing = v1)
     try {
       await api(`/api/slot/${spk}/details`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       toast("Details saved", "ok");

@@ -3,10 +3,12 @@
 Run src/p6_prepare.py first, then:
   .venv/bin/python src/check_speaker.py SPK_033            all clips: card, loudness, sound, what two models hear
   .venv/bin/python src/check_speaker.py --pieces SPK_033_08 SPK_033_11    hear doubtful clips again in short pieces
+  .venv/bin/python src/check_speaker.py --voices           does any person appear under two speaker numbers? (rough)
 
 "hi" = 4-5.5 kHz relative to 300-3000 Hz: about -10 to -33 is normal, -45 or lower is a phone/Bluetooth-type sound.
 The models make mistakes, so a doubtful code still needs a human ear. Test speakers are refused.
 """
+import collections
 import sys
 
 import numpy as np
@@ -32,7 +34,50 @@ def high_sound(x, sr, k=1024):
     return round(band(4000, 5500) - band(300, 3000))
 
 
+def voice_shape(x, sr, n=512, width=400, step=160):
+    """MFCC 1-16 (100-3600 Hz, so narrow microphones compare too) and pitch of the louder 40 % of frames."""
+    mel, hz = lambda f: 2595 * np.log10(1 + f / 700), lambda m: 700 * (10 ** (m / 2595) - 1)
+    pts, fr = hz(np.linspace(mel(100), mel(3600), 32)), np.fft.rfftfreq(n, 1 / sr)
+    bank = np.array([np.clip(np.minimum((fr - a) / (b - a), (c - fr) / (c - b)), 0, None) for a, b, c in zip(pts, pts[1:], pts[2:])])
+    dct = np.array([np.cos(np.pi * q * (np.arange(30) + .5) / 30) for q in range(1, 17)])
+    long = np.array([x[a:a + 640] for a in range(0, len(x) - 640, step)])
+    energy = (long[:, :width] ** 2).mean(1)
+    long = long[energy > np.quantile(energy, .6)]
+    mfcc = np.log(np.abs(np.fft.rfft(long[:, :width] * np.hamming(width), n)) ** 2 @ bank.T + 1e-10) @ dct.T
+    auto = lambda y: np.fft.irfft(np.abs(np.fft.rfft(y, 2048)) ** 2)[..., :400]
+    window = auto(np.ones(640))
+    ac = auto(long - long.mean(1, keepdims=True))
+    r = (ac / (ac[:, :1] + 1e-12) / (window / window[0]))[:, 40:229]
+    best = r.max(1)
+    lag = np.array([np.argmax(row >= .93 * m) for row, m in zip(r, best)]) + 40
+    pitch = (sr / lag)[best > .7]
+    return mfcc, np.median(pitch) if len(pitch) else np.nan
+
+
+def voices():
+    shapes, pitch = collections.defaultdict(list), collections.defaultdict(list)
+    for _, c in sorted(p.load_clips().items()):
+        m, f = voice_shape(*sf.read(c["wav"], dtype="float32"))
+        shapes[c["speaker"]].append(m)
+        pitch[c["speaker"]].append(f)
+    model = lambda parts: (np.concatenate(parts).mean(0), np.cov(np.concatenate(parts).T))
+
+    def far(a, b):
+        (m, s), (n, t) = a, b
+        si, ti, q = np.linalg.inv(s), np.linalg.inv(t), m - n
+        return float((np.trace(ti @ s) + np.trace(si @ t) - 2 * len(m) + q @ (si + ti) @ q) / 4)
+
+    full = {s: model(v) for s, v in shapes.items()}
+    print("distance: two halves of one person are usually under 1; two people are usually above 2.5")
+    for s in full:
+        near = sorted((round(far(full[s], full[t]), 2), t) for t in full if t != s)[:3]
+        halves = round(far(model(shapes[s][::2]), model(shapes[s][1::2])), 2) if len(shapes[s]) > 1 else "-"
+        print(s, f"pitch {np.nanmedian(pitch[s]):.0f} Hz, own halves {halves}, nearest", near)
+
+
 def main(args):
+    if args == ["--voices"]:
+        return voices()
     pieces = args[:1] == ["--pieces"]
     names = args[1:] if pieces else args
     if not names:

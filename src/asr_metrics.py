@@ -25,7 +25,21 @@ Definitions (logged as D-035 in docs/decision_log.md; do not change after the fi
   hallucination      other_script = share of letters in the RAW hypothesis that are neither Tamil nor Latin;
                  loop = a 1-4 word sequence repeated >= 4 times in a row; runaway = hyp words > 2 * ref words + 5.
   WER_no_loop    DIAGNOSTIC (D-036): WER over utterances with neither loop nor runaway; never replaces WER.
+
+Added by D-061 (secondary scores, before any e-Sevai test run; the scores above are unchanged):
+  format-fair    relaxed tokens, then on BOTH sides: Tamil and English number words -> digits (p6_prepare.tidy_draft
+                 rules), hyphens removed from Latin tokens, "/" removed inside numbers, and a number or code prefix
+                 followed by digits joined into one token (TN-72024-13304 = tn 72024 13304 = tn7202413304).
+                 WER_fair and number_code_exact_fair show what is left once writing STYLE is ignored, so a gain is
+                 not just "learned our format". WER_fair has its own word count (joined codes are one word), so
+                 compare WER_fair only with WER_fair. number_code_exact_fair: each fair reference token with a
+                 real digit (a joined code = one unit) must appear in the fair hypothesis (order not checked). civic_core_err_fair: core codes the same way,
+                 other core terms by relaxed hits.
+  civic core     civic words whose glossary type is code, acronym, certificate, scheme or tamil_word (not the
+                 everyday portal_word list). civic_core_err is the headline civic number; civic_err stays as the
+                 full list.
 """
+import collections
 import csv
 import itertools
 import re
@@ -41,6 +55,16 @@ GLOSSARY = ROOT / "data/glossary/glossary_v1.csv"
 RELAXED_MAP = ROOT / "data/glossary/relaxed_map.tsv"
 
 # English letter names as Whisper writes them in Tamil script (variants kept small on purpose)
+CORE_TYPES = {"code", "acronym", "certificate", "scheme", "tamil_word"}
+# Tamil number words -> English number words, so p6_prepare's number rules can turn them into digits
+TA_NUM_EN = {"ஒன்னு": "one", "ஒன்று": "one", "ரெண்டு": "two", "இரண்டு": "two", "மூணு": "three", "மூன்று": "three",
+             "நாலு": "four", "நான்கு": "four", "அஞ்சு": "five", "ஐந்து": "five", "ஆறு": "six", "ஏழு": "seven",
+             "எட்டு": "eight", "ஒம்பது": "nine", "ஒன்பது": "nine", "பத்து": "ten", "இருபது": "twenty",
+             "முப்பது": "thirty", "நாப்பது": "forty", "ஐம்பது": "fifty", "அம்பது": "fifty", "அறுபது": "sixty",
+             "எழுபது": "seventy", "எம்பது": "eighty", "தொண்ணூறு": "ninety", "நூறு": "hundred", "ஆயிரம்": "thousand",
+             "லட்சம்": "lakh", "சைபர்": "zero", "ஜீரோ": "zero"}
+CODE_HEADS = {"rev", "igr", "pds", "emp", "csc", "css", "coc", "cot", "teb", "dph", "tn"}
+
 LETTER_TA = {
     "A": ["ஏ"], "B": ["பி"], "C": ["சி"], "D": ["டி"], "E": ["ஈ", "இ"], "F": ["எஃப்", "எப்"], "G": ["ஜி"],
     "H": ["ஹெச்", "எச்"], "I": ["ஐ"], "J": ["ஜே"], "K": ["கே"], "L": ["எல்"], "M": ["எம்"], "N": ["என்"],
@@ -66,15 +90,69 @@ def prep(text):
     return [t for t in normalize(text).split() if t != "<unk>"]
 
 
+_HEAD_RELAX = None
+
+
+def fair_tokens(toks, words=True):
+    """Format-fair view of relaxed tokens (D-061): same digits/codes/case whatever the writing style.
+    words=False keeps Tamil number words as words (used to find the reference's real numbers: ஒன்னு can mean
+    "something")."""
+    from p6_prepare import tidy_draft
+    global _HEAD_RELAX
+    if not toks:
+        return []
+    if _HEAD_RELAX is None:     # code prefixes spelled in Tamil letters (டி என் -> tn); fair view only
+        _HEAD_RELAX = Relaxer({h.upper() for h in CODE_HEADS}, word_map={})
+    toks = _HEAD_RELAX([TA_NUM_EN.get(t, t) if words else t for t in toks])[0]
+    pre, i = [], 0
+    while i < len(toks):              # "rev 103" -> "rev-103" first, so a following number is not glued onto it
+        if toks[i] in CODE_HEADS - {"tn"} and i + 1 < len(toks) and re.fullmatch(r"\d{3}", toks[i + 1]):
+            pre.append(f"{toks[i]}-{toks[i + 1]}")
+            i += 2
+        else:
+            pre.append(toks[i])
+            i += 1
+    toks = tidy_draft(" ".join(pre)).lower().split()
+    out = []
+    for i, t in enumerate(toks):
+        if t == "0" and toks[i + 1:i + 2] == ["balance"]:          # "zero balance account" is a name, not a number
+            t = "zero"
+        if re.search(r"[a-z0-9]", t) and not re.search(r"[\u0B80-\u0BFF]", t):
+            t = t.replace("-", "")                                 # "/" stays: 5/36a and 53/6a are different
+        if not t:
+            continue
+        # join "tn 72024 13304" and "72024 13304"; never glue a number onto a finished code (rev103 5 stays apart)
+        if out and t.isdigit() and (out[-1] in CODE_HEADS or out[-1].isdigit()):
+            out[-1] += t
+        else:
+            out.append(t)
+    return out
+
+
+def _found(wanted, pool):
+    """How many of the wanted tokens occur in pool (a Counter, used up as they are found)."""
+    hit = 0
+    for t in wanted:
+        if pool[t] > 0:
+            pool[t] -= 1
+            hit += 1
+    return hit
+
+
 # ------------------------------------------------------------------ glossary
 
 
 class Glossary:
-    def __init__(self, path=GLOSSARY):
+    def __init__(self, path=GLOSSARY, roles=None):
+        """roles: keep only rows with these roles (e.g. {"seen"}); None = all rows (scoring always uses all)."""
         self.pat = {}            # tuple(tokens) -> (gid, role)   strict
         self.pat_low = {}        # same, lower-cased (relaxed)
         self.acronyms = set()
+        self.types = {}          # gid -> glossary type (code, acronym, certificate, scheme, tamil_word, portal_word)
         for r in csv.DictReader(open(path, encoding="utf-8")):
+            if roles is not None and r["role"] not in roles:
+                continue
+            self.types[r["id"]] = r["type"]
             forms = [r["word"]] + [x for x in r["other_spellings"].split(";") if x.strip()]
             for f in forms:
                 toks = tuple(prep(f))
@@ -215,6 +293,10 @@ class Scorer:
         rS, rD, rI, rhits = align_words(rref, rhyp)
         rce, rcn = char_errors(rref, rhyp)
         row.update(r_n_words=len(rref), r_word_err=rS + rD + rI, r_n_chars=rcn, r_char_err=rce)
+        # format-fair (D-061)
+        fref, fhyp = fair_tokens(rref), fair_tokens(rhyp)
+        fS, fD, fI, _ = align_words(fref, fhyp)
+        row.update(f_n_words=len(fref), f_word_err=fS + fD + fI)
         relaxed_hit = [False] * len(ref)       # relaxed hit mapped back to strict reference positions
         for k, i in enumerate(rsrc):
             relaxed_hit[i] = rhits[k]
@@ -226,6 +308,11 @@ class Scorer:
         sw = switch_flags(ref)
         endf = ending_flags(ref)
         lang = [i for i, g in enumerate(tags) if g in ("ta", "en")]
+        # format-fair numbers/codes (D-061): the reference's fair tokens that hold a real digit (a joined code such as
+        # tn7202413304 is one unit, as in WER_fair); each must appear in the fair hypothesis (order not checked)
+        want = [t for t in fair_tokens(rref, words=False) if re.search(r"\d", t)]
+        row["f_n_num"] = len(want)
+        row["f_num_hit"] = _found(want, collections.Counter(fhyp))
         row.update(
             n_en=len(en), en_hit=sum(hits[i] for i in en),
             en_tamil_letters=sum(relaxed_hit[i] and not hits[i] for i in en),
@@ -242,6 +329,18 @@ class Scorer:
             occ = [t for t in terms_ref if role == "all" or t[3] == role]
             row[f"civic_{role}_n"] = len(occ)
             row[f"civic_{role}_err"] = sum(not all(hits[s:e]) for s, e, _, _ in occ)
+        core = [t for t in terms_ref if self.g.types.get(t[2]) in CORE_TYPES]
+        row["civic_core_n"] = len(core)
+        row["civic_core_err"] = sum(not all(hits[s:e]) for s, e, _, _ in core)
+        # format-fair civic core (D-061): codes must appear in the fair hyp; other terms use relaxed hits
+        pool, bad = collections.Counter(fhyp), 0
+        for s_, e_, gid, _ in core:
+            if self.g.types.get(gid) == "code":
+                want = fair_tokens([t.lower() for t in ref[s_:e_]])
+                bad += _found(want, pool) != len(want)
+            else:
+                bad += not all(relaxed_hit[s_:e_])
+        row["civic_core_fair_err"] = bad
         r_terms = self.g.find(rref, relaxed=True)
         row["civic_all_r_err"] = sum(not all(rhits[s:e]) for s, e, _, _ in r_terms)
         # false insertions: glossary terms more often in hyp than in ref
@@ -281,6 +380,11 @@ def summarize(rows):
         "ending_err": pct(s("ending_err"), s("n_endings")),
         "ending_err_stem_ok": pct(s("ending_err_stem_ok"), s("n_endings")),
         "civic_err": pct(s("civic_all_err"), s("civic_all_n")),
+        "civic_core_err": pct(s("civic_core_err"), s("civic_core_n")),
+        "civic_core_n": s("civic_core_n"),
+        "civic_core_err_fair": pct(s("civic_core_fair_err"), s("civic_core_n")),
+        "WER_fair": pct(s("f_word_err"), s("f_n_words")),
+        "number_code_exact_fair": pct(s("f_num_hit"), s("f_n_num")),
         "civic_err_relaxed": pct(s("civic_all_r_err"), s("civic_all_n")),
         "civic_seen_err": pct(s("civic_seen_err"), s("civic_seen_n")),
         "civic_unseen_err": pct(s("civic_test_unseen_err") + s("civic_dev_unseen_err"),

@@ -78,9 +78,10 @@ def make_items(rows, pack):
 
 
 class SpringSet(Dataset):
-    def __init__(self, items, audio_dir, proc, noise=None, noise_prob=0.0, snr=(5.0, 20.0)):
+    def __init__(self, items, audio_dir, proc, noise=None, noise_prob=0.0, snr=(5.0, 20.0), seed=0):
         self.items, self.audio_dir, self.proc = items, str(audio_dir), proc
         self.noise, self.noise_prob, self.snr = noise or [], noise_prob, snr
+        self.seed, self.epoch = seed, 0          # epoch is set by the training loop before each pass
 
     def __len__(self):
         return len(self.items)
@@ -95,7 +96,9 @@ class SpringSet(Dataset):
             parts.append(load_clip(r, self.audio_dir))
         audio = np.concatenate(parts)[: int(MAX_SEC * SR)]
         if self.noise and self.noise_prob > 0:
-            rng = np.random.default_rng()               # fresh randomness per call, also inside DataLoader workers
+            # D-063: noise depends only on (seed, epoch, clip), so a run can be repeated exactly, with any number of
+            # DataLoader workers; a new epoch gives the clip new noise
+            rng = np.random.default_rng([self.seed, self.epoch, i])
             if rng.random() < self.noise_prob:
                 audio = mix_noise(audio, self.noise[rng.integers(len(self.noise))], rng.uniform(*self.snr), rng)
         feats = self.proc.feature_extractor(audio, sampling_rate=SR, return_tensors="np").input_features[0]
@@ -247,12 +250,16 @@ def main():
     if noise:
         print(f"noise mixing: {len(noise)} files, {sum(map(len, noise)) / SR / 60:.1f} min, "
               f"{100 * a.noise_prob:.0f} % of train clips at {a.snr_min:g}-{a.snr_max:g} dB SNR (dev stays clean)")
-    data = SpringSet(items, a.audio_dir, proc, noise, a.noise_prob, (a.snr_min, a.snr_max))
+    data = SpringSet(items, a.audio_dir, proc, noise, a.noise_prob, (a.snr_min, a.snr_max), seed=a.seed)
     dev_rows = [r for r in load_manifest(a.dev) if not r.get("drop_reason")]
     if a.eval_limit:
         dev_rows = dev_rows[: a.eval_limit]
     hours = sum(float(r["dur"]) for it in items for r in it) / 3600
-    steps_per_epoch = math.ceil(len(items) / (a.batch * a.accum))
+    # optimizer steps in one pass: micro-batches // accum (a leftover partial step is dropped at the epoch end, D-063)
+    if math.ceil(len(items) / a.batch) < a.accum:     # a pass would make 0 optimizer steps: it would loop forever
+        raise SystemExit(f"only {math.ceil(len(items) / a.batch)} micro-batches per pass but --accum {a.accum}: "
+                         "use a smaller --accum or --batch (or more clips)")
+    steps_per_epoch = math.ceil(len(items) / a.batch) // a.accum
     total = a.max_steps or math.ceil(a.epochs * steps_per_epoch)
     if a.speedtest:
         total = a.speedtest
@@ -320,6 +327,7 @@ def main():
     high = 0
     while state["step"] < total and not stop:
         g = torch.Generator().manual_seed(a.seed + state["epoch"])
+        data.epoch = state["epoch"]                 # workers are created per epoch, so they see the new value
         perm = torch.randperm(len(data), generator=g).tolist()[state["pos"]:]
         loader = DataLoader(torch.utils.data.Subset(data, perm), batch_size=a.batch, shuffle=False,
                             num_workers=a.workers, collate_fn=collate, pin_memory=dev == "cuda",
@@ -399,6 +407,8 @@ def main():
                     break
             t_wait = time.time()
         else:
+            if micro % a.accum:                             # leftover micro-batches (< accum): drop, never carry over
+                opt.zero_grad(set_to_none=True)
             state["epoch"] += 1; state["pos"] = 0          # finished a full pass over the data
             if not a.speedtest:
                 checkpoint("last")

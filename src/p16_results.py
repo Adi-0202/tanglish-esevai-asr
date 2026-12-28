@@ -4,8 +4,10 @@ Reads results/scores/<set>__<system>.utts.tsv (written by src/score.py). No mode
 
   table     main table (WER, CER, civic seen/unseen, codes/numbers, acronyms, false insertions, loops) + task view
             .venv/bin/python src/p16_results.py table --set esevai_dev --systems A_whisper_small B C-small_seed0
-  compare   planned comparisons: paired speaker bootstrap (10,000 draws) + Holm over all pairs given
-            .venv/bin/python src/p16_results.py compare --set esevai_test --pairs B:C-small_seed0 A_whisper_small:B --metrics wer civic
+  compare   paired speaker bootstrap range (10,000 draws) + exact sign-flip p + Holm over the tests in THIS call (D-061)
+            confirmatory family (one call, WER only; 'C-small_seed*' = mean of all seeds):
+            .venv/bin/python src/p16_results.py compare --set esevai_test --pairs 'B:C-small_seed*' A_whisper_small:B 'D_seed0:C-small_seed*' --metrics wer
+            anything else is exploratory, e.g. --metrics wer_fair civic_core
   breakdown WER (and civic error) by speaker, gender, device, room, clip length, English share, numbers, example copying
             .venv/bin/python src/p16_results.py breakdown --set esevai_dev --systems B C-small_seed0 [--info data/private/p16/clip_info.tsv]
   fixed     what Stage 2 changed, word by word: right in C but wrong in B ("fixed") and the reverse ("broken"), by word type
@@ -23,7 +25,7 @@ import sys
 from pathlib import Path
 
 from asr_metrics import Glossary, align_words, is_acronym
-from bootstrap import holm, paired_bootstrap
+from bootstrap import holm, min_p, paired_bootstrap, sign_flip_p
 from tanglish_tags import ending_flags, tag
 
 csv.field_size_limit(sys.maxsize)
@@ -39,6 +41,12 @@ METRICS = {
     "cer": (lambda r: I(r["char_err"]), lambda r: I(r["n_chars"])),
     "wer_relaxed": (lambda r: I(r["r_word_err"]), lambda r: I(r["r_n_words"])),
     "civic": (lambda r: I(r["civic_all_err"]), lambda r: I(r["civic_all_n"])),
+    # D-061: headline civic number (codes, acronyms, certificates, schemes, Tamil civic words; not portal words)
+    "civic_core": (lambda r: I(r.get("civic_core_err") or 0), lambda r: I(r.get("civic_core_n") or 0)),
+    "civic_core_fair": (lambda r: I(r.get("civic_core_fair_err") or 0), lambda r: I(r.get("civic_core_n") or 0)),
+    # D-061: format-fair view (digits, code separators and case ignored on both sides)
+    "wer_fair": (lambda r: I(r.get("f_word_err") or 0), lambda r: I(r.get("f_n_words") or 0)),
+    "number_fair": (lambda r: I(r.get("f_n_num") or 0) - I(r.get("f_num_hit") or 0), lambda r: I(r.get("f_n_num") or 0)),
     "civic_seen": (lambda r: I(r["civic_seen_err"]), lambda r: I(r["civic_seen_n"])),
     "civic_unseen": (lambda r: I(r["civic_dev_unseen_err"]) + I(r["civic_test_unseen_err"]),
                      lambda r: I(r["civic_dev_unseen_n"]) + I(r["civic_test_unseen_n"])),
@@ -56,6 +64,33 @@ def load(set_, system):
         sys.exit(f"missing {p}: score that system first (src/score.py)")
     with open(p, encoding="utf-8") as f:
         return list(csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE))
+
+
+def load_runs(set_, system):
+    """One system, or several seeds: 'C-small_seed*' -> every matching score file (D-061: mean of the seeds)."""
+    if "*" not in system:
+        return [load(set_, system)]
+    import re
+    pat = re.compile(re.escape(f"{set_}__{system}").replace(r"\*", r"\d+") + r"\.utts\.tsv$")
+    paths = sorted(p for p in SCORES.glob(f"{set_}__{system}.utts.tsv") if pat.fullmatch(p.name))   # seed0, not seed0_x
+    if not paths:
+        sys.exit(f"no score files match {set_}__{system}.utts.tsv")
+    runs = []
+    for p in paths:
+        with open(p, encoding="utf-8") as f:
+            runs.append(list(csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE)))
+    if any(sorted(r["id"] for r in x) != sorted(r["id"] for r in runs[0]) for x in runs):
+        sys.exit(f"the seeds of {system} were not scored on the same clips")
+    print(f"{system}: mean of {len(runs)} seed(s): " + ", ".join(p.name.split("__")[1][:-9] for p in paths))
+    return runs
+
+
+def mean_units(runs, metric):
+    """speaker -> [mean errors over the runs, size]"""
+    us = [per_unit(r, metric) for r in runs]
+    if any(u.keys() != us[0].keys() or any(u[k][1] != us[0][k][1] for k in u) for u in us):
+        sys.exit("the seeds were scored on different reference text (word counts differ); re-score them together")
+    return {k: [sum(u[k][0] for u in us) / len(us), us[0][k][1]] for k in us[0]}
 
 
 def rate(rows, metric):
@@ -91,24 +126,28 @@ def task_view(rows):
 
 
 def cmd_table(a):
-    cols = ["WER", "CER", "civic err", "civic seen err", "civic unseen err", "number/code err", "acronym err",
+    cols = ["WER", "WER fair", "CER", "civic core err", "civic core err fair", "civic err", "civic seen err", "civic unseen err", "number/code err", "number/code err fair", "acronym err",
             "English word err", "switch-point err", "ending err", "false ins /100", "loop %", "all codes right %", "all civic right %", "codes + civic right %"]
     L = [f"## Main table: {a.set}", "", "| System | Clips | " + " | ".join(cols) + " |", "|---|---|" + "---|" * len(cols)]
     data = {}
     for s in a.systems:
         rows = load(a.set, s)
         tv = task_view(rows)
-        d = {"clips": len(rows), "WER": rate(rows, "wer"), "CER": rate(rows, "cer"), "civic": rate(rows, "civic"),
+        d = {"clips": len(rows), "WER": rate(rows, "wer"), "WER_fair": rate(rows, "wer_fair"), "CER": rate(rows, "cer"),
+             "civic_core": rate(rows, "civic_core"), "civic_core_fair": rate(rows, "civic_core_fair"), "civic": rate(rows, "civic"),
              "civic_seen": rate(rows, "civic_seen"), "civic_unseen": rate(rows, "civic_unseen"),
-             "number": rate(rows, "number"), "acronym": rate(rows, "acronym"),
+             "number": rate(rows, "number"), "number_fair": rate(rows, "number_fair"), "acronym": rate(rows, "acronym"),
              "english": rate(rows, "english"), "switch": rate(rows, "switch"), "ending": rate(rows, "ending"),
              "false_ins_per_100": round(100 * sum(I(r["false_ins"]) for r in rows) / len(rows), 2),
              "loop_%": round(100 * sum(I(r["loop"]) for r in rows) / len(rows), 2), **tv}
         data[s] = d
         L.append(f"| {s} | {d['clips']} | " + " | ".join(fmt(d[k]) for k in
-                 ["WER", "CER", "civic", "civic_seen", "civic_unseen", "number", "acronym", "english", "switch", "ending", "false_ins_per_100", "loop_%",
+                 ["WER", "WER_fair", "CER", "civic_core", "civic_core_fair", "civic", "civic_seen", "civic_unseen", "number", "number_fair", "acronym", "english", "switch", "ending", "false_ins_per_100", "loop_%",
                   "all_numbers_right_%", "all_civic_right_%", "all_numbers_and_civic_right_%"]) + " |")
-    L += ["", "Errors are % (lower is better); the last three columns are % of clips that contain such words (higher is better)."]
+    L += ["", "Errors are % (lower is better); the last three columns are % of clips that contain such words (higher is better).",
+          "'fair' = digits, code separators and upper/lower case ignored on both sides (D-061): the gain left once writing "
+          "style is set aside. WER fair has its own word count (a joined code is one word): compare it only with WER fair. "
+          "'civic core' = codes, acronyms, certificates, schemes, Tamil civic words (the headline)."]
     write(f"table__{a.set}", L, data)
 
 
@@ -126,26 +165,35 @@ def cmd_compare(a):
     tests = []
     for pair in a.pairs:
         x, y = pair.split(":")
-        rx, ry = load(a.set, x), load(a.set, y)
-        if sorted(r["id"] for r in rx) != sorted(r["id"] for r in ry):
+        rx, ry = load_runs(a.set, x), load_runs(a.set, y)
+        if sorted(r["id"] for r in rx[0]) != sorted(r["id"] for r in ry[0]):
             sys.exit(f"{x} and {y} were not scored on the same clips")
         for m in a.metrics:
-            ux, uy = per_unit(rx, m), per_unit(ry, m)
+            ux, uy = mean_units(rx, m), mean_units(ry, m)
             keys = sorted(k for k in ux if ux[k][1])
             if not keys:
                 continue
-            res = paired_bootstrap([ux[k][0] for k in keys], [uy[k][0] for k in keys], [ux[k][1] for k in keys],
-                                   draws=a.draws)
-            tests.append({"a": x, "b": y, "metric": m, **{k: (round(float(v), 4) if k != "units" else v) for k, v in res.items()}})
+            ex, ey = [ux[k][0] for k in keys], [uy[k][0] for k in keys]
+            res = paired_bootstrap(ex, ey, [ux[k][1] for k in keys], draws=a.draws)
+            res["p_boot"], res["p"] = res["p"], sign_flip_p(ex, ey)
+            res["units_differ"] = sum(abs(p - q) > 1e-9 for p, q in zip(ex, ey))
+            tests.append({"a": x, "b": y, "metric": m, **{k: (round(float(v), 4) if k not in ("units", "units_differ") else v)
+                                                          for k, v in res.items()}})
     for t, adj in zip(tests, holm([t["p"] for t in tests])):
         t["p_holm"] = round(adj, 4)
         t["real"] = bool(t["lo"] > 0 or t["hi"] < 0) and adj < 0.05
-    L = [f"## Planned comparisons: {a.set} (paired speaker bootstrap, {a.draws} draws, Holm over {len(tests)} tests)", "",
-         "| A | B | Metric | A % | B % | B - A [95 % range] | p | p (Holm) | Speakers | Real? |", "|---|---|---|---|---|---|---|---|---|---|"]
+    m = len(tests)
+    L = [f"## Comparisons: {a.set} (speaker bootstrap range, {a.draws} draws; exact sign-flip p; Holm over these {m} tests)", "",
+         "| A | B | Metric | A % | B % | B - A [95 % range] | p (exact) | p (Holm) | Speakers | Real? |", "|---|---|---|---|---|---|---|---|---|---|"]
     for t in tests:
         L.append(f"| {t['a']} | {t['b']} | {t['metric']} | {t['A']:.2f} | {t['B']:.2f} | {t['diff']:+.2f} [{t['lo']:+.2f}, {t['hi']:+.2f}] | "
                  f"{t['p']:.4f} | {t['p_holm']:.4f} | {t['units']} | {'yes' if t['real'] else 'no'} |")
-    L += ["", "Negative B - A = B makes fewer errors. 'Real' = the 95 % range excludes 0 and Holm p < 0.05."]
+    L += ["", "Negative B - A = B makes fewer errors. 'Real' = the 95 % range excludes 0 and the Holm-adjusted exact p < 0.05.",
+          "Only the planned family in docs/analysis_plan.md Part C (one call, WER) is confirmatory; any other call is exploratory."]
+    for t in tests:      # speakers with no difference cannot help: the smallest p depends on the others only
+        if min_p(t["units_differ"]) * m > 0.05:
+            L.append(f"WARNING ({t['a']} vs {t['b']}, {t['metric']}): only {t['units_differ']} speakers differ, so the smallest "
+                     f"exact p is {min_p(t['units_differ']):.4f}; over {m} tests Holm cannot reach 0.05.")
     write(f"compare__{a.set}", L, tests)
 
 
@@ -272,7 +320,7 @@ def cmd_fixed(a):
 def cmd_noise(a):
     clean_set, noisy = a.sets[0], a.sets[1:]
     clean = load(clean_set, a.system)
-    L = [f"## Noise: {a.system} (paired speaker bootstrap vs {clean_set}, {a.draws} draws, Holm)", "",
+    L = [f"## Noise: {a.system} (speaker bootstrap range vs {clean_set}, {a.draws} draws; exact sign-flip p, Holm)", "",
          "| Condition | Clips | WER | CER | civic err | number/code err | WER change vs clean [95 % range] | p (Holm) |",
          "|---|---|---|---|---|---|---|---|"]
     res, tests = [], []
@@ -283,7 +331,9 @@ def cmd_noise(a):
         if paired:
             uc, un = per_unit(clean, "wer"), per_unit(rows, "wer")
             keys = sorted(uc)
-            t = paired_bootstrap([uc[k][0] for k in keys], [un[k][0] for k in keys], [uc[k][1] for k in keys], draws=a.draws)
+            ec, en_ = [uc[k][0] for k in keys], [un[k][0] for k in keys]
+            t = paired_bootstrap(ec, en_, [uc[k][1] for k in keys], draws=a.draws)
+            t["p_boot"], t["p"] = t["p"], sign_flip_p(ec, en_)
             tests.append(t)
         res.append((s, rows, t))
     adj = iter(holm([t["p"] for t in tests]))

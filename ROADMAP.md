@@ -104,12 +104,12 @@ Full list of analyses for the paper: `docs/analysis_plan.md`.
 
 ## P10 Zero-shot baselines ✅ (2026-12-07, R-005 dev, R-007 test)
 - Notebook: `notebooks/p10_zero_shot_baselines.ipynb` (Small on full dev/test_heldout; Medium + Large-v3-Turbo on dev_300 / fixed test_300 from `src/make_subset.py`). Dev first; test only after logging.
-- Whisper-Small / Medium / Large-v3-Turbo, language `ta`, beam 5, repetition guard. Small on full test_heldout; Medium/Turbo on 500 utterances. Log every test run in `logs/test_access_log.md`.
+- Whisper-Small / Medium / Large-v3-Turbo, language `ta`, beam 5, repetition guard. Small on full test_heldout; Medium/Turbo on the fixed 300-utterance subsets (dev_300 / test_300). Log every test run in `logs/test_access_log.md`.
 
 ## P11 Stage 1 training (model B) ✅ (2026-12-08, R-010 train, R-011 dev: WER 111.9 -> 35.8)
-- Whisper-Small + LoRA (r 32, q/k/v/out_proj), fp16, SpecAugment, checkpoint every 500 steps, resume script.
-- **Speed test first on train_10h** (also packed vs unpacked: packing several clips into one 30 s window makes each step use the full 30 s Whisper input, about 3× faster per hour of audio).
-- **Plan (D-024): use as much SPRING as the GPU budget allows, ideally train_full (208 h).** Train on 25 h too if time allows → "how much Stage 1 data" curve.
+- Whisper-Small + LoRA (r 32, q/k/v/out_proj), fp16, checkpoint every 500 steps, resume script. (No SpecAugment: it was planned but never switched on; D-063.)
+- Speed test on train_10h (packed vs unpacked) was done; the full run used **single clips, no packing** (D-040).
+- **Done (D-024, D-040, D-041): train_full (208 h), batch 8 × 2, 3 epochs** = model B; also 10 / 25 / 50 / 100 h points for the "how much Stage 1 data" curve.
 - Select checkpoints on dev_heldout only.
 
 ## P12–P17: from the finished dataset to the end of the project ⬜
@@ -160,24 +160,24 @@ Learning rate about 2e-4 or lower, up to about 15 epochs, dev check every epoch,
 | **C-turbo** | Turbo + SPRING | all | does the gain hold for a stronger model? |
 | **D** | raw Whisper-Small | all | was SPRING training needed? |
 | C-small 25 % and 50 % | B | part of the speakers | would more recordings still help? |
-| C-small without noise mixing **(proposed)** | B | all | does the added noise help? |
+| C-small without noise mixing **(required, D-061)** | B | all | separates the data effect (B → C-nonoise) from the added-noise effect (C-nonoise → C) |
 
 - **Forgetting check:** each chosen C model on SPRING `dev_heldout` against its Stage 1 parent.
 - **If C forgets SPRING (proposed):** mix some SPRING clips into Stage 2, or average the weights of B and C. Pick on dev.
 - **GPU guess:** 640 train clips are about 40 steps per epoch, so roughly 1 h per Small run and 2-4 h for Turbo. Confirm with a speed test.
 
 ### P14 Extras (pick on dev; drop first if time is short)
-1. **Glossary spelling-fixer (do this one first):** replaces near-miss words with the closest glossary term, e.g. `PDF 502` -> `PDS-502`. No GPU. Report the fix rate **and** the harm rate.
+1. **Glossary spelling-fixer (do this one first):** replaces near-miss words with the closest glossary term, e.g. `PDF 501` -> `PDS-501`. No GPU. Report the fix rate **and** the harm rate.
 2. **Glossary prompt:** give the model 10-15 likely words before it listens. Report false insertions.
 3. The AI corrector and DoRA stay cut (one-month scope).
 
-**Why the fixer matters:** 17 words are kept out of training on purpose (D-022: TANGEDCO, EMIS, PDS-502, a-register, unemployment certificate in dev; 12 others in test). Stage 2 never sees them, so new schemes and codes need the glossary, not only more training.
+**Why the fixer matters (D-063):** 17 words are kept out of training on purpose (D-022). The default fixer knows only **seen** words (and train-card codes), so it fixes spelling slips of words the model heard in training, and the unseen words show what training alone gives. A second, clearly labelled run `--scope all` also knows the held-out glossary words: the gap between the two = what a glossary that lists new schemes could add (an upper bound, since our glossary was built knowing the held-out words).
 
 ### P15 Final test (once)
 **Test package:** `.venv/bin/python src/p15_noisy_test.py --noise <TEST noise folder>` (after the lock) builds `data/private/p15_upload/`: all test clips, quiet clips clean and with test noise at 20 / 10 / 5 dB (one fixed noise stretch per clip, same at every level), and the real-noise clips; upload as a private Kaggle dataset only then (D-057).
 | Test set | Systems |
 |---|---|
-| Our test, all clips | A, Medium, Turbo, IndicConformer, B, Turbo+SPRING, C-small, C-turbo, D, best extra from P14 |
+| Our test, all clips | A, Medium, Turbo, IndicConformer, B, Turbo+SPRING, C-small, C-small-nonoise, C-turbo, D, best extra from P14 |
 | Our quiet test clips + noise at 20 / 10 / 5 dB | A, B, C-small, C-turbo |
 | SPRING `test_heldout` | B, Turbo+SPRING, C-small, C-turbo (A is done, R-007) |
 
@@ -241,7 +241,7 @@ room, clip length, English share, example copying), `fixed --before B --after C`
 | Filter empty / too short / misaligned / too many tokens | `spring_prepare.py` | bad labels teach wrong things; Whisper max 448 tokens |
 | Recording-disjoint held-out dev/test | `spring_prepare.py` | honest test (official split shares voices) |
 | Lossless FLAC packaging | `spring_to_flac.py` | half the upload size, no quality loss |
-| SpecAugment (time/frequency masking) | training (P11, P13) | standard, cheap regularizer for ASR fine-tuning |
+| ~~SpecAugment (time/frequency masking)~~ **not used (D-063)** | training (P11, P13) | model B was trained without it; Stage 2 keeps the same recipe so B → C changes one thing. Added noise (D-050) is the only augmentation |
 | Packing short clips into 30 s windows | training (P11), test it first | Whisper always pads to 30 s; packing wastes less GPU |
 | Speed perturbation 0.9/1.1; background-noise mixing (D-050: now the only noise in training) | Stage 2; speed perturbation only if time | our data is small; makes it robust to fan/corridor noise |
 | Not done: silence trimming, loudness normalization, denoising | | Whisper's log-mel features are normalized already; denoising can remove speech detail |

@@ -1,0 +1,11 @@
+{
+ "refs": 2368,
+ "refs_over_cap": 40,
+ "ref_max_tokens": 277,
+ "systems": {
+  "spring_test_heldout__A_whisper_small": {
+   "outputs": 2368,
+   "at_cap": 580
+  }
+ }
+}

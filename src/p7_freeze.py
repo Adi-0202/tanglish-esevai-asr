@@ -13,6 +13,9 @@ Frozen data (private): data/private/frozen/{train,dev,test}.tsv + audio/*.flac, 
 src/train_stage1.py and src/transcribe.py can read them.   Public summary (no transcripts): results/dataset_freeze.md
 
 To leave a clip out on purpose: add a line "SPK_021_07<TAB>reason" to data/private/transcripts/excluded.tsv
+A speaker who will not finish (D-063): set status in data/speaker_sheet.csv to
+  dropped  -> no longer required; any clips they made are left out (listed in the report)
+  partial  -> the clips they recorded are kept; the missing clips no longer block the freeze
 Test answer key: the text saved by "final"; if nobody disagreed, the text both typists wrote.
 """
 import argparse
@@ -41,6 +44,7 @@ SPLITS = ("train", "dev", "test")
 # Read by hand: ordinary words that only look like a held-out word. அடங்கலைன்னா = "if it does not subside" (verb).
 NOT_THE_WORD = {"அடங்கலைன்னா"}
 SIMILAR, MAX_SEC, MAX_TOK = 0.80, 30.0, 440
+DECODE_WARN = 200            # D-064: frozen decoding stops at 225 new tokens
 CLIPS_PER_SPEAKER = 20
 COLS = ["utt_id", "wav_id", "start", "end", "dur", "n_tokens", "drop_reason", "text", "raw_text", "split", "speaker",
         "card_id", "pool", "room", "gender", "device", "terms"]
@@ -151,6 +155,9 @@ def check_text(clips):
             stop.append(f"{c['id']}: nothing is left after cleaning the text")
         if c["dur"] > MAX_SEC or c["n_tokens"] > MAX_TOK:
             stop.append(f"{c['id']}: too long for Whisper ({c['dur']:.1f} s, {c['n_tokens']} tokens)")
+        elif c["n_tokens"] > DECODE_WARN:
+            look.append(f"{c['id']}: {c['n_tokens']} reference tokens, close to the 225-token decoding cap (D-035); "
+                        "a model output this long would be cut, counted as deletions (D-064)")
         look += [f"{c['id']}: {p}" for p in check_rules(c["raw_text"])]
         for part in filter(None, (x.strip() for x in c["must_say"].split("|"))):
             v = part.split()[-1]
@@ -209,8 +216,11 @@ def collect():
     unknown = set(skip) - set(clips)
     if unknown:
         sys.exit(f"excluded.tsv has unknown clips: {sorted(unknown)}")
+    status = {spk: r.get("status", "") for spk, r in sheet.items()}
     for c in clips.values():
         count[c["speaker"]] += 1
+        if status.get(c["speaker"]) == "dropped":
+            skip.setdefault(c["id"], "speaker dropped (speaker_sheet status)")
         if c["id"] in skip:
             continue
         raw, why = pick_text(c["split"], typed.get((c["id"], c["rec"]), {}))
@@ -226,12 +236,58 @@ def collect():
         ready.append(c)
     todo = [f"{s} {spk}: {n} clips {why}" for (s, spk, why), n in collections.Counter(todo).items()]
     for spk, r in sheet.items():
+        if status[spk] in ("dropped", "partial"):
+            continue
         if r["tier"] == "core" and not count[spk]:
-            todo.append(f"{r['split']} {spk}: not recorded")
+            todo.append(f"{r['split']} {spk}: not recorded (or set status dropped / partial in speaker_sheet.csv)")
         elif 0 < count[spk] < CLIPS_PER_SPEAKER:
-            todo.append(f"{r['split']} {spk}: only {count[spk]} of {CLIPS_PER_SPEAKER} clips recorded")
+            todo.append(f"{r['split']} {spk}: only {count[spk]} of {CLIPS_PER_SPEAKER} clips recorded "
+                        "(or set status partial in speaker_sheet.csv)")
     consent = {s: p.get("consent_research") for s, p in people.items()}
     return ready, sorted(todo), consent, skip
+
+
+def check_devices(clips):
+    """D-061: test speakers record on phones (laptops remove background noise). If train is mostly laptops, B -> C
+    also changes the device, so the gain could partly be the device. LOOK item, not a STOP."""
+    spk = {}
+    for c in clips:
+        spk[c["speaker"]] = (c["split"], c["device"])
+    share = lambda split: [d == "phone" for s, d in spk.values() if s == split]   # noqa: E731
+    test, train = share("test"), share("train")
+    if test and train and sum(test) / len(test) >= 0.5 and sum(train) / len(train) < 1 / 3:
+        return [f"device mix: {sum(train)} of {len(train)} train speakers used a phone, but test is on phones. "
+                "Record more train speakers on phones (D-061: at least 1 in 3), or say so in Limitations."]
+    return []
+
+
+def check_balance(clips, sheet_path=None, unseen=None, need=5):
+    """D-063: after dropping speakers, say how many speakers each split really has, and whether every test_unseen
+    word is still SPOKEN by >= need test speakers (D-028), since dropped/partial speakers may miss those cards (LOOK)."""
+    sheet = p6._csv(sheet_path or ROOT / "data/speaker_sheet.csv")
+    out = []
+    for split in SPLITS:
+        planned = [r for r in sheet if r["split"] == split and r["tier"] == "core"]
+        have = {c["speaker"] for c in clips if c["split"] == split}
+        dropped = [r["speaker_id"] for r in planned if r.get("status") in ("dropped", "partial")]
+        if dropped:
+            out.append(f"{split}: {len(have)} speakers in the data; dropped or partial: {', '.join(dropped)} "
+                       "(say so in the Dataset section)")
+    if 0 < len({c["speaker"] for c in clips if c["split"] == "test"}) < 8:
+        out.append("test has fewer than 8 speakers: the exact test (D-061) gets weaker; record a reserve test speaker")
+    if unseen is not None and any(r.get("status") in ("dropped", "partial") for r in sheet):
+        reach = collections.defaultdict(set)
+        for c in clips:
+            if c["split"] == "test":
+                for word, role in unseen.find(c["text"]):
+                    if role == "test_unseen":
+                        reach[word].add(c["speaker"])
+        words = {r["word"] for r in p6._csv(GLOSS) if r["role"] == "test_unseen"}
+        low = sorted(f"{w} ({len(reach[w])})" for w in words if len(reach[w]) < need)
+        if low:
+            out.append(f"after dropped/partial speakers these held-out test words are spoken by fewer than {need} test "
+                       f"speakers: {', '.join(low)} (report it; the unseen-word numbers get noisier)")
+    return out
 
 
 def run_checks(ready, consent):
@@ -242,7 +298,7 @@ def run_checks(ready, consent):
     stop = check_speakers_and_cards(ready, consent) + check_same_audio(ready) + check_unseen(ready, unseen, spring)
     if not spring:
         stop.append(f"{SPRING.relative_to(ROOT)} is missing, so held-out words could not be checked in SPRING")
-    return stop + s1 + s2, l1 + l2
+    return stop + s1 + s2, l1 + l2 + check_devices(ready) + check_balance(ready, unseen=unseen)
 
 
 def stats_table(ready):

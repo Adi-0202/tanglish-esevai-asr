@@ -1,0 +1,36 @@
+{
+ "set": "spring_dev_heldout",
+ "groups": 15,
+ "groups_possible_overlap": 10,
+ "groups_without_s_id": 3,
+ "systems": {
+  "A_whisper_small": {
+   "all": 111.92,
+   "SHA1P shared": 103.89,
+   "SHA1P not shared": 70.25,
+   "CRESC not shared": 138.72,
+   "IN (no s-id)": 138.16
+  },
+  "B_s1_train_10h_single_3ep": {
+   "all": 51.07,
+   "SHA1P shared": 45.91,
+   "SHA1P not shared": 50.88,
+   "CRESC not shared": 76.52,
+   "IN (no s-id)": 63.23
+  },
+  "B_s1_train_full_single": {
+   "all": 35.79,
+   "SHA1P shared": 30.55,
+   "SHA1P not shared": 32.29,
+   "CRESC not shared": 66.85,
+   "IN (no s-id)": 47.03
+  },
+  "S1_s1_train_full_single_turbo": {
+   "all": 33.65,
+   "SHA1P shared": 28.63,
+   "SHA1P not shared": 30.53,
+   "CRESC not shared": 64.67,
+   "IN (no s-id)": 44.1
+  }
+ }
+}

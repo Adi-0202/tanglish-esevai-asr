@@ -371,8 +371,8 @@ def check(cards, rows, speakers, gloss):
             rs = [r for r in rows if r["tier"] in tiers and rx.search(full[r["card_id"]])]
             res += [len(rs), len({r["speaker_id"] for r in rs})]
         line(f"| {w} | {g['role']} | {res[0]} | {res[1]} | {res[2]} | {res[3]} |")
-        if g["role"] == "test_unseen" and res[1] < 4:
-            fail(f"`{w}` reaches only {res[1]} core test speakers (need >= 4)")
+        if g["role"] == "test_unseen" and res[1] < 5:
+            fail(f"`{w}` reaches only {res[1]} core test speakers (need >= 5, D-028)")
 
     line("\n## Speech-pattern targets (share of clips, all 60)")
     acr = [w for w, g in gloss.items() if g["type"] in ("acronym", "code")]

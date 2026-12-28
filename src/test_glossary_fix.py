@@ -5,13 +5,13 @@ from glossary_fix import Fixer, edits, sim
 fx = Fixer()
 
 FIX = {   # model text -> fixed text
-    "code PDF 502 ல": "code PDS-502 ல",
+    "code PDF 501 ல": "code PDS-501 ல",
     "RIV 108 க்கு apply": "REV-108 க்கு apply",
     "வந்து rv 109 என்னோட": "வந்து REV-109 என்னோட",
     "REB 120 token": "REV-120 token",
     "code EMT 504": "code EMP-504",
     "court CSSE 701 token": "court CSS-701 token",
-    "code PDS502 ல": "code PDS-502 ல",
+    "code PDS501 ல": "code PDS-501 ல",
     "EW certificate க்கு apply": "EWS certificate க்கு apply",
     "free receipt உம் வேணும்": "fee receipt உம் வேணும்",
     "legal hair certificate": "legal heir certificate",
@@ -21,6 +21,8 @@ FIX = {   # model text -> fixed text
     "IMSC code மாறிருக்கு": "IFSC code மாறிருக்கு",
 }
 KEEP = [  # must not change
+    "code PDF 502 ல",                            # PDS-502 is a held-out (dev_unseen) code: the fixer never knows it
+    "RIV 107 க்கு apply",                         # REV-107 is held out for test (test_unseen)
     "approve ஆயிடுச்சா",                       # people say "approve": only an ending differs
     "e district ல login",                       # spaced form is fine for the scorer; nothing to fix here
     "district office ல",                        # "district" is not "e-district"
@@ -52,8 +54,16 @@ def main():
         got, ch = fx.fix(src)
         if ch:
             bad.append(f"KEEP {src!r}: changed {ch}")
-    # known codes come only from the glossary and train/dev cards: a code seen only on test cards is unknown
+    # known codes come only from "seen" glossary codes and TRAIN cards (D-063): held-out and dev/test-only codes are unknown
     assert "COT" in fx.codes["602"] and "CSS" in fx.codes["701"]
+    assert "PDS" not in fx.codes.get("502", []) and "REV" not in fx.codes.get("107", []) + fx.codes.get("118", [])
+    import csv
+    from glossary_fix import GLOSS, key
+    held = [r["word"] for r in csv.DictReader(open(GLOSS, encoding="utf-8")) if r["role"] != "seen"]
+    assert not [w for w in held if key(w) in fx.terms], "the fixer knows a held-out glossary word"
+    assert not any(r != "seen" for r in {v[1] for v in fx.gl.pat.values()}), "held-out words protected by default"
+    fa = Fixer(scope="all")                       # labelled upper-bound variant knows them
+    assert fa.fix("code PDF 502 ல")[0] == "code PDS-502 ல" and "PDS" in fa.codes["502"]
     print("\n".join(bad) if bad else f"ALL OK ({len(FIX)} fixes, {len(KEEP)} keeps)")
     raise SystemExit(1 if bad else 0)
 

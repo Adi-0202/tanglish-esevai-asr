@@ -1,0 +1,15 @@
+{
+ "set": "spring_test_heldout",
+ "groups": 24,
+ "groups_possible_overlap": 17,
+ "groups_without_s_id": 3,
+ "systems": {
+  "A_whisper_small": {
+   "all": 101.32,
+   "SHA1P shared": 94.71,
+   "SHA1P not shared": 79.97,
+   "CRESC not shared": 156.22,
+   "IN (no s-id)": 127.05
+  }
+ }
+}

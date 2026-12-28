@@ -1,0 +1,23 @@
+{
+ "refs": 2029,
+ "refs_over_cap": 12,
+ "ref_max_tokens": 255,
+ "systems": {
+  "spring_dev_heldout__A_whisper_small": {
+   "outputs": 2029,
+   "at_cap": 491
+  },
+  "spring_dev_heldout__B_s1_train_10h_single_3ep": {
+   "outputs": 2029,
+   "at_cap": 32
+  },
+  "spring_dev_heldout__B_s1_train_full_single": {
+   "outputs": 2029,
+   "at_cap": 17
+  },
+  "spring_dev_heldout__S1_s1_train_full_single_turbo": {
+   "outputs": 2029,
+   "at_cap": 16
+  }
+ }
+}

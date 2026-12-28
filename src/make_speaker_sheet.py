@@ -23,7 +23,7 @@ PRIVATE = ROOT / "data" / "private" / "speakers.csv"
 COLS = ["speaker_id", "tier", "split", "collector", "gender", "pilot", "record_order", "status", "consent_research",
         "consent_release", "session_date", "age_band", "home_district", "phone_model", "quiet_room", "noisy_place",
         "notes"]
-STATUSES = {"planned", "booked", "recorded", "checked", "dropped"}
+STATUSES = {"planned", "booked", "recorded", "checked", "partial", "dropped"}   # partial / dropped: see p7_freeze (D-063)
 
 # (split, tier, collector, genders in ID order). Owner and friend each record 2M+2F in every block,
 # so collector and gender are balanced inside every split (D-007).
@@ -73,7 +73,7 @@ def check(rows):
     for r in rows:
         if r["status"] not in STATUSES:
             bad(f"{r['speaker_id']}: status '{r['status']}' not in {sorted(STATUSES)}")
-        if r["status"] in {"recorded", "checked"} and r["consent_research"] != "yes":
+        if r["status"] in {"recorded", "checked", "partial"} and r["consent_research"] != "yes":
             bad(f"{r['speaker_id']}: recorded without consent_research=yes")
     live = [r for r in rows if r["status"] != "dropped"]
     print(f"{'split':6} {'tier':8} {'M':>3} {'F':>3} {'owner':>6} {'friend':>6}  recorded")

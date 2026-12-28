@@ -17,7 +17,7 @@ Snapshot date of this handoff: **2026-12-28**. Owner works in T3 Code and switch
 | 2 | `CONTEXT.md` section 11 "Next actions" + section 13 "Session log" (top 5 entries) | what happened last and what is next |
 | 3 | `docs/decision_log.md` (D-001 … D-057) | every decision with its reason; never contradict one without writing a new D-entry |
 | 4 | `ROADMAP.md` P12–P17 | the plan from finished dataset to end of project |
-| 5 | `results/result_metrics.md` index (top table) | every number we have, R-000 … R-030 |
+| 5 | `results/result_metrics.md` index (top table) | every number we have, R-000 … R-034 |
 | 6 | only when the task needs it: `docs/transcription_guide.md` (writing rules), `docs/analysis_plan.md` (all paper analyses), `docs/data_collection_guide.md`, `docs/recorder_deploy.md` | details |
 
 Then say to the owner, in 3–5 lines: where we are, what you propose to do next, and why. Wait for an OK on anything big.
@@ -69,7 +69,7 @@ These come from `CLAUDE.md` (Claude reads it), `AGENTS.md` (Codex reads it) and 
 5. **Record every result** in `results/result_metrics.md`: new entry R-xxx (newest first) + one line in its index table:
    what was run, on which data, the numbers, what they mean in plain words, where raw files are, and a tag
    (REPORTABLE / DEV / CHECK / DATA). **Copy numbers from saved files only, never from memory.**
-6. **Decisions** go in `docs/decision_log.md` (next free ID: **D-061**). Never delete an entry; a change is a new entry that refers to the old one.
+6. **Decisions** go in `docs/decision_log.md` (next free ID: **D-065**). Never delete an entry; a change is a new entry that refers to the old one.
 7. **Frozen things — do not change:** writing rules v1.0 (`docs/transcription_guide.md`, D-021), glossary v1 + the 17
    unseen words (D-022), metric definitions and decoding (D-035: language `ta`, beam 5, max 225 tokens), cards of
    already-recorded speakers (D-028).
@@ -95,7 +95,7 @@ These come from `CLAUDE.md` (Claude reads it), `AGENTS.md` (Codex reads it) and 
 | `CONTEXT.md` | live status, phase checklist, next actions, open questions, session log (newest first) |
 | `ROADMAP.md` | step-by-step guide for every phase P0–P17 (what / how / output / done-when) |
 | `docs/decision_log.md` | D-001 … D-057 |
-| `results/result_metrics.md` | every number, R-000 … R-030 |
+| `results/result_metrics.md` | every number, R-000 … R-034 |
 | `results/all_runs_summary.md` | one table with every Stage 1 system × every metric (SPRING dev) |
 | `results/scores/*.summary.json` | the saved score files the numbers are copied from |
 | `logs/test_access_log.md` | every test-split run |
@@ -129,16 +129,24 @@ These come from `CLAUDE.md` (Claude reads it), `AGENTS.md` (Codex reads it) and 
 ### 3.3 Code map (`src/`, one line each; run from repo root with `.venv/bin/python src/<file>.py`)
 
 - **Text + metrics (P1, P9):** `text_norm.py` (normalize + rule check, used everywhere), `asr_metrics.py` + `score.py`
-  (WER/CER strict+relaxed, civic, acronym, number/code, switch, ending, loop), `bootstrap.py` (speaker-resampling 95 % + Holm),
+  (WER/CER strict+relaxed, civic, acronym, number/code, switch, ending, loop; D-061: WER_fair, number fair, civic core
+  + civic core fair), `bootstrap.py` (speaker-resampling 95 % range + exact sign-flip p + Holm, D-061),
   `tanglish_tags.py`, `translit_match.py` + `score_translit.py` (WER_translit), `error_analysis.py`, `compare_transcripts.py`.
 - **SPRING (P8):** `spring_prepare.py`, `spring_to_flac.py`, `spring_dataset.py` (read clip by offset), `spring_kaggle_package.py`,
-  `spring_corpus_stats.py`, `make_subset.py`, `kaggle_upload_parts.py`, `kaggle_upload_progress.py`.
+  `spring_corpus_stats.py`, `make_subset.py`, `kaggle_upload_parts.py`, `kaggle_upload_progress.py`,
+  `spring_overlap_check.py` (possible speaker overlap in the held-out sets, D-064, R-033), `cap_check.py` (references /
+  outputs at the 225-token decoding cap, D-064, R-034).
 - **Models:** `transcribe.py` (frozen decoding, any Whisper/adapter), `transcribe_indicconformer.py`, `train_stage1.py`
   (LoRA or full FT, `--model`, resume from HF, divergence guard), `export_merged.py`, `smoke_test_whisper.py`.
 - **Our dataset:** `make_speaker_sheet.py`, `make_cards.py`, `make_examples.py`, `build_recorder.py`, `glossary_coverage.py`,
   `check_speaker.py` (listen-free check of one speaker's clips), `p6_prepare.py` (fetch recordings + model-B drafts),
   `p13_prepare.py` (Stage 2 data folder for Kaggle; `--dryrun` = draft labels),
-  `transcribe_app.py` + `transcribe_app.html` (typing page, http://127.0.0.1:8765), `p7_freeze.py` (leak checks + freeze).
+  `transcribe_app.py` + `transcribe_app.html` (typing page, http://127.0.0.1:8765; "Blind dev check" for the friend,
+  agreement = text from before "final" opened the clip, D-061/D-062), `blind_dev_check.py` (how much dev references lean
+  toward B), `backup_transcripts.py` (local + private-HF backup of the typing files; runs by itself from the typing page),
+  `p7_freeze.py` (leak checks + freeze; speaker status `dropped` / `partial`, device-mix and balance warnings, D-063).
+- **Recorder (`app/recorder/`):** refuses to start if its tables cannot be restored, merges online rows before every
+  upload (D-061); test `app/recorder/test_restore.py`.
 - **P15:** `p15_noisy_test.py` (test package + noisy copies at 20/10/5 dB, D-057; mixing in `noise_mix.py`), test `test_p15.py`.
 - **P16:** `p16_dataset.py` (dataset description; `--preview` on recordings so far), `p16_results.py` (table / compare / breakdown / fixed / noise from `results/scores/*.utts.tsv` -> `results/p16/`), `p16_error_sheet.py` (blind error sheet, tally, worked examples; D-058), test `test_p16.py`.
 - **P14 prompt:** `glossary_prompt.py` (15 civic words from frozen train transcripts -> `data/glossary/prompt_v1.txt`; `--preview` from cards, D-059), used by `transcribe.py --prompt-file`; test `test_glossary_prompt.py`.
@@ -146,7 +154,9 @@ These come from `CLAUDE.md` (Claude reads it), `AGENTS.md` (Codex reads it) and 
 - **P17:** `demo_app.py` + `demo_app.html` (local demo, http://127.0.0.1:8770; systems A, B, C by default, `--systems A B T` etc.; only dev clips offered), test `test_demo_app.py`.
 - **P14 extras:** `glossary_fix.py` (glossary spelling-fixer, D-056; `--ref` gives helped/hurt), test `test_glossary_fix.py`.
 - **Rating study (optional):** `rating_sheet.py`, `metric_agreement.py`.
-- **Tests:** `test_p9.py`, `test_p6.py`, `test_p6_app.py`, `test_p7.py` — run them after touching the related code.
+- **Tests:** `test_p9.py`, `test_p6.py`, `test_p6_app.py`, `test_p6_blind.py`, `test_p7.py`, `test_p7_dropped.py`,
+  `test_d061_metrics.py`, `test_backup_transcripts.py`, `app/recorder/test_restore.py` (+ the P14-P17 tests above) — run them
+  after touching the related code.
 
 ---
 
@@ -171,7 +181,7 @@ Phases: Lane A = our dataset, Lane B = models. ✅ done · 🔄 in progress · �
 | P3 Dataset design | ✅ 12-03 | 60 slots, minimum 48 core (32/8/8, M/F balanced) (D-027) |
 | P4 Cards | ✅ in use | 600 cards, leak checks pass (D-028, D-029, D-039); example sentence per card (D-042). Owner's template review was never formally closed, but recording has started, so cards of recorded speakers are effectively frozen |
 | P5 Recorder + collection | 🔄 | recorder on Render, 4 logins (D-032, D-033). Noise plan: train/dev all quiet; test clips 14–20 in real noise (D-050) |
-| P6 Transcription | 🔄 tool ready | typing page + model-B drafts built (D-051, D-053). **No transcript typed yet.** 325 drafts made |
+| P6 Transcription | 🔄 tool ready | typing page + model-B drafts built (D-051, D-053). **No transcript typed yet.** 345 drafts made |
 | P7 Freeze | 🔄 script ready | `p7_freeze.py` (D-052); last run: STOP 0, everything else TO DO |
 | P8 SPRING prep | ✅ 12-03 | found official splits share recordings → own recording-disjoint dev_heldout (3.7 h) / test_heldout (5.5 h); cleaned 208 h train; FLAC on Kaggle (D-024…D-026) |
 | P9 Scoring tools | ✅ 12-06 | metrics frozen before any test run (D-034, D-035, D-036) |
@@ -179,15 +189,15 @@ Phases: Lane A = our dataset, Lane B = models. ✅ done · 🔄 in progress · �
 | P11 Stage 1 = model B | ✅ 12-08 | Small+LoRA on 208 h, 3 epochs: dev_heldout WER **111.92 → 35.79**, CER 86.74 → 15.56 (R-010, R-011) |
 | Stage 1 extras | ✅ 12-14 | data curve 10/25/50/100/208 h = 51.1/47.9/41.8/38.9/35.8 (R-014); comparison on 208 h: **Turbo+LoRA 33.65** (only one clearly better than B), Medium+LoRA 34.35, Small full FT 35.63 = same as LoRA (R-018, R-019, D-043, D-044); IndicConformer zero-shot 60.61 (R-016); error analysis (R-015); WER_translit (R-017, D-047); rating-study tools (D-045, D-046) |
 | Decision for Stage 2 | ✅ 12-14 | Stage 2 starts from **both B and Turbo+LoRA** → C-small and C-turbo (D-049) |
-| Speaker checks | ✅ ongoing | every finished speaker checked with `check_speaker.py` before typing (R-021 … R-030) |
+| Speaker checks | ✅ ongoing | every finished speaker checked with `check_speaker.py` before typing (R-021 … R-030, R-032) |
 
 ---
 
 ## 6. Where we are right now (2026-12-28)
 
-**Recordings (core 48):** **16 of 48 done**, each with 20 clips, all checked usable.
+**Recordings (core 48):** **17 of 48 done**, each with 20 clips, all checked usable.
 - dev 7 / 8: SPK_012–018 done; **SPK_011 not recorded**.
-- train 9 / 32: SPK_021, 022, 023, 024, 029, 030, 031, 032, 033.
+- train 10 / 32: SPK_021, 022, 023, 024, 029, 030, 031, 032, 033, 034.
 - **test 0 / 8: SPK_001–008 not recorded** ← most important gap (the test set sets the floor of the whole study).
 - Known audio issue: collector *vivethasri*'s 3 speakers (014, 022, 031) have narrow, phone/Bluetooth-like sound (R-027). Before they record again: Bluetooth off, one test clip, check.
 
@@ -195,10 +205,7 @@ Phases: Lane A = our dataset, Lane B = models. ✅ done · 🔄 in progress · �
 
 **Models:** Stage 1 is finished (B and Turbo+LoRA on HF). Stage 2 code built and tested on the Mac (2026-12-28, D-055): `src/p13_prepare.py`, `notebooks/p13_stage2.ipynb`, Stage 2 options in `src/train_stage1.py`. Kaggle dry run not done yet.
 
-**Uncommitted work in git (owner should commit + push):** `src/check_speaker.py`, `src/glossary_coverage.py`,
-`src/p6_prepare.py`, `src/p7_freeze.py`, `src/transcribe_app.py/.html`, `src/test_p6.py`, `src/test_p6_app.py`,
-`src/test_p7.py`, `results/glossary_coverage.md`, 4 example files in `data/cards/examples/`, and edits to
-`CONTEXT.md`, `ROADMAP.md`, `docs/decision_log.md`, `results/result_metrics.md`, plus this `HANDOFF.md` and `AGENTS.md`.
+**Uncommitted work in git:** run `git status` (this file is not updated for every change).
 
 ---
 
@@ -252,7 +259,8 @@ record → P6 type → P7 freeze → P12 baselines on our dev → P13 Stage 2 (p
    double-typed test set with a human-agreement number, 17 held-out civic words, small real-noise test subset.
 2. **Models:** B (SPRING-only) → C (SPRING + our data) for Whisper-Small and Turbo, plus D. Expected: big drop in
    WER and civic-word error on our test from B → C; little change on SPRING test; data curve showing whether more
-   recordings would still help; honest numbers on unseen words (where the glossary fixer/prompt should matter).
+   recordings would still help; honest numbers on unseen words (the glossary fixer and prompt know only seen
+   words by design, D-059 / D-063, so unseen words show what training alone gives).
 3. **Evaluation contributions:** Tanglish-specific metrics (civic word, acronym in Latin, code/number exact, switch-point
    and Tamil-ending error, WER_translit), significance tests, optional human rating study.
 4. **Deliverables:** results table + analyses in `results/`, demo page, model + data cards, clean repo, then the paper.
@@ -296,8 +304,8 @@ train/dev.
 1. `CONTEXT.md`: update "Last updated", section 9 phase checklist, section 10 current status, section 11 next actions,
    section 12 open questions, and add a **Session log** entry at the top of section 13 (date, what was done, which R/D IDs).
 2. `ROADMAP.md`: update status marks (✅ 🔄 ⬜) and the recordings line.
-3. `docs/decision_log.md`: any new decision (next ID D-061).
-4. `results/result_metrics.md`: any new number (next ID R-032), with the index line.
+3. `docs/decision_log.md`: any new decision (next ID D-065).
+4. `results/result_metrics.md`: any new number (next ID R-035), with the index line.
 5. `logs/test_access_log.md`: any test-split run.
 6. Update section 6 ("Where we are right now") and 7 of **this file** if the big picture changed.
 7. Tell the owner what to commit (suggested message, no AI attribution) and what they must do next.

@@ -35,10 +35,11 @@
 const $=(s,e=document)=>e.querySelector(s),app=$("#app");
 const PEOPLE=[["aditya","Owner"],["friend","Types the test clips"],["ashwin","Collector"],["divya","Collector"],["vivethasri","Collector"],["final","Settle test differences"]];
 const SPLIT={test:"Test",dev:"Dev",train:"Train"},HOW={test:"Type by ear",dev:"Correct the draft",train:"Correct the draft"};
-let who="",list=[],cur=null,heard=false,dirty=false,timer=0,seen=0,busy=false;
+let who="",mode="",blindOK=[],list=[],cur=null,heard=false,dirty=false,timer=0,seen=0,busy=false;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let tt;function toast(m,k=""){const t=$("#toast");t.textContent=m;t.className="toast show "+k;clearTimeout(tt);tt=setTimeout(()=>t.className="toast",3200)}
 async function api(u,b){const r=await fetch(u,b?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}:{});const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.detail||"Error "+r.status);return j}
+const Q=()=>"?who="+who+(mode?"&mode="+mode:"");
 const isDone=c=>c.state==="done"||c.state==="unsure",open=c=>c.state==="todo"||c.state==="again";
 const leave=()=>!dirty||confirm("Leave this clip without saving?");
 const guard=f=>async(...a)=>{try{await f(...a)}catch(e){toast(e.message,"bad")}};
@@ -51,15 +52,16 @@ function login(){document.body.className="login";$("#topbar").hidden=true;cur=nu
 
 function frame(){document.body.className="";$("#topbar").hidden=false;$("#avatar").textContent=who[0];$("#whoName").textContent=who}
 
-async function home(){list=await api("/api/clips?who="+who);cur=null;dirty=false;frame();scrollTo(0,0);
+async function home(){list=await api("/api/clips"+Q());cur=null;dirty=false;frame();scrollTo(0,0);
  const n=list.filter(isDone).length,sec=list.filter(isDone).reduce((a,c)=>a+c.dur,0),by={};
  list.forEach(c=>(by[c.speaker]??=[]).push(c));const next=list.find(open);
  const stat=(k,v,s="")=>`<div class="stat"><div class="k">${k}</div><div class="v">${v} <small>${s}</small></div></div>`;
- app.innerHTML=`<div class="page-head"><div><h1>${who==="final"?"Settle test clips":"Transcripts"}</h1><p>${who==="final"?"Clips that two people have typed. Choose the correct text.":"Listen, type exactly what was said, save."}</p></div>
- ${next?`<button class="btn primary" id="go" type="button">${n?"Continue":"Start"} typing</button>`:""}</div>
+ app.innerHTML=`<div class="page-head"><div><h1>${who==="final"?"Settle test clips":mode?"Blind dev check":"Transcripts"}</h1><p>${who==="final"?"Clips that two people have typed. Choose the correct text.":mode?"Dev clips typed by ear, with no draft and no card. Only clips whose draft you have never opened.":"Listen, type exactly what was said, save."}</p></div>
+ <div class="tools">${blindOK.includes(who)||mode?`<button class="btn light" id="mode" type="button">${mode?"Back to normal typing":"Blind dev check"}</button>`:""}${next?`<button class="btn primary" id="go" type="button">${n?"Continue":"Start"} typing</button>`:""}</div></div>
  <div class="stats">${stat("Typed",n,"of "+list.length)}${stat("Minutes typed",(sec/60).toFixed(1))}${stat("Listen again",list.filter(c=>c.state==="unsure").length)}${stat("Recorded again",list.filter(c=>c.state==="again").length)}</div>
- ${["test","dev","train"].map(s=>{const sp=Object.entries(by).filter(([,c])=>c[0].split===s);return sp.length?`<div class="section-title">${SPLIT[s]} · ${HOW[s]}</div><div class="tiles">${sp.map(([id,c])=>{const d=c.filter(isDone).length;return`<button class="tile ${s} ${d===c.length?"done":""}" type="button" data-s="${id}"><span class="top"><span class="id">${id}</span><span class="badge ${s}">${SPLIT[s]}</span></span><span class="bar ${d===c.length?"ok":""}"><i style="width:${100*d/c.length}%"></i></span><span class="foot"><span class="status-pill ${d===c.length?"done":d?"recording":""}">${d===c.length?"Done":d?"Typing":"Not started"}</span><span>${d} / ${c.length}</span></span></button>`}).join("")}</div>`:""}).join("")}
- ${list.length?"":`<div class="empty-state">${who==="final"?"No test clip has been typed by two people yet.":"No recordings on this Mac yet. Run src/p6_prepare.py first."}</div>`}`;
+ ${["test","dev","train"].map(s=>{const sp=Object.entries(by).filter(([,c])=>c[0].split===s);return sp.length?`<div class="section-title">${SPLIT[s]} · ${mode?"Type by ear (blind check)":HOW[s]}</div><div class="tiles">${sp.map(([id,c])=>{const d=c.filter(isDone).length;return`<button class="tile ${s} ${d===c.length?"done":""}" type="button" data-s="${id}"><span class="top"><span class="id">${id}</span><span class="badge ${s}">${SPLIT[s]}</span></span><span class="bar ${d===c.length?"ok":""}"><i style="width:${100*d/c.length}%"></i></span><span class="foot"><span class="status-pill ${d===c.length?"done":d?"recording":""}">${d===c.length?"Done":d?"Typing":"Not started"}</span><span>${d} / ${c.length}</span></span></button>`}).join("")}</div>`:""}).join("")}
+ ${list.length?"":`<div class="empty-state">${who==="final"?"No test clip has been typed by two people yet.":mode?"No blind-check clips for you: you have already opened their drafts. Someone else should do this check.":"No recordings on this Mac yet. Run src/p6_prepare.py first."}</div>`}`;
+ if($("#mode"))$("#mode").onclick=guard(async()=>{mode=mode?"":"blind";await home()});
  if(next)$("#go").onclick=guard(()=>clip(next.id));
  app.querySelectorAll(".tile").forEach(t=>t.onclick=guard(()=>{const c=by[t.dataset.s];return clip((c.find(open)||c[0]).id)}))}
 
@@ -68,9 +70,9 @@ function marked(a,b){const x=a.split(" "),y=b.split(" "),L=Array.from({length:x.
  for(let i=x.length-1;i>=0;i--)for(let j=y.length-1;j>=0;j--)L[i][j]=x[i]===y[j]?1+L[i+1][j+1]:Math.max(L[i+1][j],L[i][j+1]);
  let i=0,j=0,o=[];while(i<x.length){if(j<y.length&&x[i]===y[j]){o.push(esc(x[i]));i++;j++}else if(j<y.length&&L[i][j+1]>=L[i+1][j])j++;else o.push(`<mark>${esc(x[i++])}</mark>`)}return o.join(" ")}
 
-async function clip(id){if(!leave())return;const c=await api("/api/clip/"+id+"?who="+who);clearTimeout(timer);cur=c;heard=!!c.saved_by;dirty=false;frame();
+async function clip(id){if(!leave())return;const c=await api("/api/clip/"+id+Q());clearTimeout(timer);cur=c;heard=!!c.saved_by;dirty=false;frame();
  const spk=id.slice(0,7),mine=list.filter(x=>x.speaker===spk),both=Object.entries(c.both||{});
- const info=c.locked?"Settled and locked":c.saved_by?"Typed by "+c.saved_by:c.both?"Listen, then choose or write the correct text":c.split==="test"?"No draft: type what you hear":c.has_draft?"Model draft: it has mistakes, check every word":"No draft yet";
+ const info=c.blind?(c.saved_by?"Blind check: typed by "+c.saved_by:"Blind check: no draft, type what you hear"):c.locked?"Settled and locked":c.saved_by?"Typed by "+c.saved_by:c.both?"Listen, then choose or write the correct text":c.split==="test"?"No draft: type what you hear":c.has_draft?"Model draft: it has mistakes, check every word":"No draft yet";
  app.innerHTML=`<button class="back" id="back" type="button">← All speakers</button>
  <div class="rec-head"><div class="t">${spk} <small>clip ${+id.slice(-2)}</small></div><span class="badge ${c.split}">${SPLIT[c.split]}</span></div>
  <div class="strip">${mine.map(x=>`<button type="button" class="dot ${{done:"saved",unsure:"warned",again:"again"}[x.state]||""} ${x.id===id?"cur":""}" data-c="${x.id}" title="${{todo:"Not typed",done:"Typed",unsure:"Listen again later",again:"Recorded again: type it again"}[x.state]}">${+x.id.slice(-2)}</button>`).join("")}</div>
@@ -89,26 +91,26 @@ async function clip(id){if(!leave())return;const c=await api("/api/clip/"+id+"?w
  $("#speed").onchange=()=>{a.playbackRate=+$("#speed").value;try{sessionStorage.speed=$("#speed").value}catch(_){}};
  $("#back").onclick=guard(async()=>{if(leave())await home()});$("#rew").onclick=rew;$("#unk").onclick=()=>insert("<unk> ");$("#save").onclick=save;
  $("#text").oninput=edited;$("#note").oninput=$("#unsure").onchange=()=>{dirty=true};
- $("#tidy").onclick=guard(async()=>{if(cur.locked)return;$("#text").value=(await api("/api/check",{id:cur.id,text:$("#text").value})).tidy;edited()});
+ $("#tidy").onclick=guard(async()=>{if(cur.locked)return;$("#text").value=(await api("/api/check",{id:cur.id,mode,text:$("#text").value})).tidy;edited()});
  app.querySelectorAll(".dot").forEach(d=>d.onclick=guard(()=>clip(d.dataset.c)));app.querySelectorAll(".use").forEach(b=>b.onclick=()=>{$("#text").value=both[b.dataset.i][1];edited()});
  $(".dot.cur")?.scrollIntoView({block:"nearest",inline:"center"});await check()}
 
-async function check(){const n=++seen,id=cur.id,text=$("#text").value;const r=await api("/api/check",{id,text});if(n!==seen||cur?.id!==id)return;
+async function check(){const n=++seen,id=cur.id,text=$("#text").value;const r=await api("/api/check",{id,mode,text});if(n!==seen||cur?.id!==id)return;
  const ul=(k,h,a)=>a.length?`<div class="result ${k}"><b>${h}</b><ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:"";
  $("#probs").innerHTML=!text.trim()?`<div class="result warn"><b>Nothing typed yet</b></div>`:ul("bad","Writing rules to fix",r.problems)+ul("warn","Check the card value",r.hints)||`<div class="result ok"><b>Writing rules look fine</b></div>`}
 function edited(){dirty=true;clearTimeout(timer);timer=setTimeout(guard(check),300)}
 function rew(){const a=$("#audio");a.currentTime=Math.max(0,a.currentTime-2)}
 function insert(t){if(cur.locked)return;const a=$("#text");a.focus();if(a.selectionStart&&!/\s/.test(a.value[a.selectionStart-1]))t=" "+t;a.setRangeText(t,a.selectionStart,a.selectionEnd,"end");edited()}
 async function save(){if(!cur||cur.locked||busy)return;if(!heard)return toast("Listen to the clip to the end first.","bad");busy=true;$("#save").disabled=true;
- try{const id=cur.id;await api("/api/save",{who,id,rec:cur.rec,text:$("#text").value,unsure:$("#unsure").checked,note:$("#note").value,listened:heard});dirty=false;
- list=await api("/api/clips?who="+who);const i=list.findIndex(c=>c.id===id),nx=[...list.slice(i+1),...list.slice(0,i)].find(open);
+ try{const id=cur.id;await api("/api/save",{who,mode,id,rec:cur.rec,text:$("#text").value,unsure:$("#unsure").checked,note:$("#note").value,listened:heard});dirty=false;
+ list=await api("/api/clips"+Q());const i=list.findIndex(c=>c.id===id),nx=[...list.slice(i+1),...list.slice(0,i)].find(open);
  if(nx)await clip(nx.id);else await home();toast(id+" saved","ok")}catch(e){toast(e.message,"bad")}finally{busy=false;if($("#save"))$("#save").disabled=!!cur?.locked}}
 $("#home").onclick=e=>{e.preventDefault();if(leave())guard(home)()};
-$("#switch").onclick=()=>{if(!leave())return;dirty=false;try{delete sessionStorage.who}catch(_){}login()};
+$("#switch").onclick=()=>{if(!leave())return;dirty=false;mode="";try{delete sessionStorage.who}catch(_){}login()};
 document.onkeydown=e=>{if(!e.ctrlKey||!cur)return;const f={Space:()=>{const a=$("#audio");a.paused?a.play():a.pause()},KeyJ:rew,KeyU:()=>insert("<unk> "),Enter:save}[e.code];if(f){e.preventDefault();f()}};
 onbeforeunload=e=>{if(dirty)e.preventDefault()};
 try{who=sessionStorage.who||""}catch(_){}
-PEOPLE.some(p=>p[0]===who)?guard(home)():login();
+api("/api/config").then(c=>{blindOK=c.blind_typists||[]}).catch(()=>{}).finally(()=>PEOPLE.some(p=>p[0]===who)?guard(home)():login());
 </script>
 </body>
 </html>

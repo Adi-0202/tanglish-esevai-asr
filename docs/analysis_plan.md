@@ -97,6 +97,16 @@ From the **transcripts**:
 ### B2. Human agreement ("floor")
 Owner and friend type the **test** clips independently → WER/CER between the two human transcripts.
 If humans disagree on X %, no model can be expected to be better than about X %.
+Each typist's text is the version saved **before "final" first opened the clip** (D-061), so no edit made after
+seeing the other text counts (`transcribe_app.py --export-test`).
+
+**Blind dev check (D-061):** train/dev references come from correcting model-B drafts, test references are typed by
+ear. About 1 in 4 dev clips are also typed by ear (no draft, no card, no card hints) by someone who never saw the
+dev cards or drafts (default: the friend, `BLIND_TYPISTS`); once that person opens a clip's draft, the blind text is
+locked and only versions saved before that count.
+`src/blind_dev_check.py` reports (a) agreement between the two versions and (b) how much lower B's WER is against the
+draft-based reference than against the by-ear one (= how much dev numbers favour B). Reported in the paper; it
+explains any gap between dev and test.
 
 ### B3. Baselines on our data (P12, Step 13)
 | System | Question |
@@ -111,6 +121,7 @@ If humans disagree on X %, no model can be expected to be better than about X %.
 | A → B (custom test) | how far SPRING alone gets on e-Sevai |
 | **B → C (custom test)** | **value of our dataset: the main claim** |
 | D = A + Stage 2 only (no SPRING) vs C | was Stage 1 needed? |
+| **C-small-nonoise (required, D-061)** vs B and vs C-small | B → C-nonoise = value of the data alone; C-nonoise → C = value of the added noise |
 | C vs B on SPRING `test_heldout` | forgetting check (A4) |
 | Data-size curve on our train set: 25 / 50 / 100 % of speakers | would more recording still help? |
 
@@ -118,7 +129,9 @@ If humans disagree on X %, no model can be expected to be better than about X %.
 | Metric | What it checks |
 |---|---|
 | WER, CER (strict + relaxed) | overall; CER is fairer for long Tamil words |
-| **Civic-word error rate** | OTP, CAN, Patta, scheme names right? |
+| **WER_fair, number/code exact fair (D-061)** | same after ignoring writing style on both sides (number words vs digits, code hyphens/spaces, case); shows how much of a gain is "learned our format" |
+| **Civic-word error rate: core (headline, D-061)** | codes, acronyms, certificates, schemes, Tamil civic words (glossary types code/acronym/certificate/scheme/tamil_word) right? |
+| Civic-word error rate, full list | also everyday portal words (upload, print, fee ...) |
 | **False insertions** | glossary word written but not spoken |
 | **Acronym kept in Latin** | `TNPDS`, not `டிஎன்பிடிஎஸ்` |
 | **Number / service-code exact match** | `REV-202`, token numbers, amounts |
@@ -135,7 +148,7 @@ Raters score the meaning of model outputs 1-5 (`docs/rating_guide.md`). Sheet `s
 | **Real noise (small check):** test speakers' clips 14–20 vs their clips 1–13 (56 vs 104 clips, core) | does the added-noise result point the same way as real noise? Different sentences and few clips, so it is supporting evidence only |
 | Switch-point words, English + ending errors (same as A4) | Tanglish-specific failures |
 | By clip length, English share, presence of numbers | where it gets worse |
-| By device (phone/laptop), gender (descriptive, optional) | fairness / conditions |
+| By device (phone/laptop), gender (descriptive, optional) | fairness / conditions; **on dev, by device is required (D-061, exploratory)**: B → C is partly a device change, since test is on phones |
 | **Manual error labels**: ~150 errors from 3 key systems (A, B, C) labelled as language boundary, civic word/acronym, English stem + ending, sound confusion, number/ID, invented text, "answer key wrong" | turns numbers into explanations |
 | 5–10 worked examples (reference vs A vs B vs C) | readable failure examples for the paper |
 
@@ -149,11 +162,24 @@ Trainable parameters (%), GPU memory, training time, decoding delay per clip.
 | Method | Why |
 |---|---|
 | **Speaker resampling (bootstrap)**: draw test speakers (or SPRING recording groups) with replacement 10,000 times, recompute both systems' WER, report mean difference + 95 % range | clips from one person are not independent |
-| A difference is "real" only if the 95 % range excludes 0 (and is larger than the seed spread, when there are several seeds) | avoid claiming noise |
-| **Holm correction** over the planned comparisons | many comparisons raise the chance of a false win |
-| Planned comparisons (fixed now): A vs B on SPRING; B vs C on custom; C vs D; C vs B on SPRING (forgetting); best trained vs best zero-shot; (optional) prompt vs no prompt on unseen words | decided before seeing test results |
+| **Exact sign-flip test** per speaker (D-061): swap A/B inside each speaker in all 2^speakers ways; p = share at least as extreme | the bootstrap p can read 0 with 8 speakers; the exact test cannot (smallest p = 2/256 = 0.0078) |
+| A difference is "real" only if the bootstrap 95 % range excludes 0 AND the Holm-adjusted exact p < 0.05 (and it is larger than the seed spread, when there are several seeds) | avoid claiming noise |
+| **Holm correction** over a small fixed family | with 8 speakers Holm can only pass with ≤ 6 tests (6 × 0.0078 = 0.047) |
+| **Confirmatory family on our test (fixed, D-061): 3 tests, WER only:** B vs C-small (main claim), A vs B, D vs C-small. One call: `p16_results.py compare --set esevai_test --pairs 'B:C-small_seed*' A_whisper_small:B 'D_seed0:C-small_seed*' --metrics wer` (`_seed*` = mean of all C-small seeds) | decided before seeing test results |
+| **What this means in advance (8 speakers, 3 tests):** B vs C-small can pass only if C-small wins for all 8 speakers, or for 7 with the one exception being the smallest difference (p = 2/256 or 4/256 < 0.05/3). Said now so it is not explained away later | honest power statement |
+| Exploratory (reported with exact p, labelled "exploratory", no claim): every other metric (WER_fair, civic core, CER ...), C-nonoise comparisons, best trained vs best zero-shot, noise conditions; on SPRING: A vs B and C vs B (forgetting; many recording groups, so these are well powered and use their own Holm family) | still shown, but not used for the main claims |
+| C-small with several seeds: the mean of the seeds is reported; one seed: seed 0 (D-061) | no picking the best seed after seeing test |
 
 With 8–10 test speakers the ranges will be wide. That is honest, not a bug; say so in Limitations.
+
+**Limitations to state (D-061):** 8 test speakers; dev references are draft-based (size of the lean measured by the
+blind dev check); some dev clips were re-recorded when model B or IndicConformer missed a code, so dev audio itself
+leans toward clear codes; the owner wrote the cards and can technically open any typist's text (agreement relies on
+procedure and the "before final" rule); train is mostly laptops while test is phones (device breakdown on dev).
+D-064 adds: SPRING held-out sets are recording-disjoint, not proven speaker-disjoint (R-033: no clear sign
+either way, only one unshared group to compare); "unseen" = not in our training data (Whisper's pre-training may contain the
+words); D is a fresh LoRA on the Stage 2 recipe (show its dev curve); dev was reused for several choices, so only
+the single test run (P15) supports claims; prompt results on fine-tuned models are exploratory.
 
 ---
 

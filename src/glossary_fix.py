@@ -3,7 +3,7 @@
 No model, no GPU: it only edits the text a speech model wrote.
 
     from glossary_fix import Fixer
-    Fixer().fix("code PDF 502 ல EW certificate க்கு")   ->  ("code PDS-502 ல EWS certificate க்கு", [changes])
+    Fixer().fix("code PDF 501 ல EW certificate க்கு")   ->  ("code PDS-501 ல EWS certificate க்கு", [changes])
 
     .venv/bin/python src/glossary_fix.py --hyp results/hyp/X.tsv --out results/hyp/X__fix.tsv              # fix a file
     .venv/bin/python src/glossary_fix.py --hyp results/hyp/X.tsv --out results/hyp/X__fix.tsv --ref dev.tsv  # + fix / harm
@@ -12,15 +12,19 @@ No model, no GPU: it only edits the text a speech model wrote.
 Rules (fixed in D-056, before any e-Sevai dev transcript exists; change them only from DEV results, never test):
 1. Codes: letters + 3 digits ("RIV 108", "PDF502", "rv 109") -> a known code with the SAME digits whose letters are
    1 edit away (or 2 edits, if the hyp has >= 4 letters and only one code fits: "fee 120" must stay). Ties -> no change.
-   Known codes = glossary codes + codes on train/dev cards (all from current official lists). Codes found only on test
-   cards are not used, so the fixer knows nothing special about the test set.
+   Known codes = glossary codes with role "seen" + codes on TRAIN cards (D-063). Held-out words (roles dev_unseen /
+   test_unseen) and codes found only on dev or test cards are never used, so the fixer cannot "know" a held-out
+   word and the seen/unseen comparison stays fair. The same rule holds for glossary words (step 2) and for the
+   words that are protected from changes.
+   scope="all" (--scope all) also uses the held-out glossary words: a separate, clearly labelled system
+   ("+fixer (all glossary)") = what a glossary that happens to list the new schemes could recover. Never the default.
 2. Words: a run of Latin words that is close to a Latin glossary term (or one of its other spellings) is replaced by it:
    similarity >= 0.85 (1 - edits / longer length, letters and digits only); single-word terms only when >= 7 letters
    and similarity >= 0.90 (SPRING dev: "tension" -> "pension" was the only change, and it was wrong),
    and never when the difference is only a missing/extra piece at the start or end ("approve" -> "approved",
    "district" -> "e-district", "transaction" -> "transaction ID" are NOT changed: people really say these).
 3. A span that already is a glossary term (any listed spelling) is never touched by rule 2; rule 1 still applies when
-   it is followed by 3 digits that form a near code ("PDF 502" -> "PDS-502"). Tamil words, Tamil endings after an
+   it is followed by 3 digits that form a near code ("PDF 501" -> "PDS-501"). Tamil words, Tamil endings after an
    English word, numbers and IDs are left as they are.
 Report both: how many changes helped (utterance WER went down) and how many hurt (went up). The harm rate matters as
 much as the fix rate, because a fixer can also invent civic words that were never said.
@@ -62,10 +66,11 @@ def sim(a, b):
     return 1 - edits(a, b) / max(len(a), len(b), 1)
 
 
-def known_codes(gloss=GLOSS, cards=CARDS):
-    codes = {r["word"] for r in csv.DictReader(open(gloss, encoding="utf-8")) if r["type"] == "code"}
+def known_codes(gloss=GLOSS, cards=CARDS, scope="seen"):
+    codes = {r["word"] for r in csv.DictReader(open(gloss, encoding="utf-8"))
+             if r["type"] == "code" and (scope == "all" or r["role"] == "seen")}
     for c in csv.DictReader(open(cards, encoding="utf-8"), delimiter="\t"):
-        if c["pool"] in ("train", "dev"):
+        if c["pool"] == "train":
             codes |= set(re.findall(r"\b[A-Z]{2,4}-\d{3}\b", " ".join(c.values())))
     by_digits = {}
     for c in sorted(codes):
@@ -75,13 +80,16 @@ def known_codes(gloss=GLOSS, cards=CARDS):
 
 
 class Fixer:
-    def __init__(self, gloss=GLOSS, cards=CARDS, min_sim=MIN_SIM, min_single=MIN_SINGLE):
-        self.gl = Glossary(gloss)
+    def __init__(self, gloss=GLOSS, cards=CARDS, min_sim=MIN_SIM, min_single=MIN_SINGLE, scope="seen"):
+        if scope not in ("seen", "all"):
+            raise ValueError("scope must be 'seen' or 'all'")
+        self.scope = scope
+        self.gl = Glossary(gloss, roles=None if scope == "all" else {"seen"})     # protected words, same scope
         self.min_sim, self.min_single = min_sim, min_single
-        self.codes = known_codes(gloss, cards)
+        self.codes = known_codes(gloss, cards, scope)
         self.terms = {}                                  # key -> written form (Latin forms of non-code terms)
         for r in csv.DictReader(open(gloss, encoding="utf-8")):
-            if r["type"] == "code":
+            if r["type"] == "code" or (scope == "seen" and r["role"] != "seen"):   # held-out words: only scope all
                 continue
             main = key(r["word"])
             for f in [r["word"]] + [x.strip() for x in r["other_spellings"].split(";") if x.strip()]:
@@ -210,12 +218,14 @@ def judge(ref_path, log):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--scope", choices=["seen", "all"], default="seen",
+                    help="seen (default, D-063) or all = also the held-out glossary words (separate labelled system)")
     ap.add_argument("--hyp")
     ap.add_argument("--out")
     ap.add_argument("--ref", help="reference manifest (DEV only) -> helped / hurt counts")
     ap.add_argument("--drafts", action="store_true", help="list what would change in data/private/transcripts/drafts.jsonl")
     a = ap.parse_args()
-    fx = Fixer()
+    fx = Fixer(scope=a.scope)
     if a.drafts:
         n = 0
         for line in open(ROOT / "data/private/transcripts/drafts.jsonl", encoding="utf-8"):

@@ -10,3 +10,12 @@ soundfile
 numpy
 pandas
 gradio
+huggingface_hub
+pyyaml
+rapidfuzz
+soxr
+fastapi          # typing page, demo page, recorder (local runs)
+uvicorn
+httpx            # fastapi TestClient in the src/test_*.py checks
+onnx             # IndicConformer baseline only (src/transcribe_indicconformer.py)
+onnxruntime
