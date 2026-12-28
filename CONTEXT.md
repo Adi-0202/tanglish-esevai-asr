@@ -150,7 +150,7 @@ Legend: [ ] not started, [~] in progress, [x] done
 
 ## 10. Current status
 
-**2026-12-28:** Stage 1 finished (B = Small+LoRA, dev_heldout WER 35.79; Turbo+LoRA 33.65). Recordings: 16 of 48 core speakers done and checked (dev 7/8: SPK_012-018; train 9/32: 021-024, 029-033; **test 0/8**). Transcripts typed: 0 (325 model-B drafts ready). P6 typing page and P7 freeze script built; P13 Stage 2 notebook not built yet. Older status below is history.
+**2026-12-28:** Stage 1 finished (B = Small+LoRA, dev_heldout WER 35.79; Turbo+LoRA 33.65). Recordings: 16 of 48 core speakers done and checked (dev 7/8: SPK_012-018; train 9/32: 021-024, 029-033; **test 0/8**). Transcripts typed: 0 (325 model-B drafts ready). P6 typing page and P7 freeze script built; P13 Stage 2 notebook built and tested on the Mac (D-055); Kaggle dry run waits for the owner. Older status below is history.
 
 **P0, P1, P2 done** (guide v1.0, glossary v1 + unseen words frozen, commit `9c81d49`). **P8 done: SPRING on Kaggle (`adityasuresh1010/spring-inx-tamil-flac`).** `ROADMAP.md` = step-by-step guide for the whole project.
 
@@ -162,7 +162,9 @@ Legend: [ ] not started, [~] in progress, [x] done
 
 ## 11. Next actions (in order)
 
-**Current (2026-12-25):** full plan from finished dataset to project end = `ROADMAP.md` P12-P17 (paper excluded; dates and items marked "proposed" wait for the owner's OK). First: (a) owner records the 8 test speakers next, on phones; (b) ✅ P6 typing tool built (ROADMAP P6): owner types the finished speakers; ✅ P7 freeze script built (run it after every typing day); next to build: the P13 Stage 2 notebook. Older items below are history.
+**Current (2026-12-28):** ✅ P13 built (`src/p13_prepare.py`, `notebooks/p13_stage2.ipynb`, Stage 2 options in `src/train_stage1.py`; D-055). **Owner decision (2026-12-28): no Kaggle runs (not even the dry run) until at least the 48 core speakers are recorded**; then upload the P13 data and run the notebook. Until then: only building and planning (no GPU). Recording priority unchanged: 8 test speakers first.
+
+**Earlier (2026-12-25):** full plan from finished dataset to project end = `ROADMAP.md` P12-P17 (paper excluded; dates and items marked "proposed" wait for the owner's OK). First: (a) owner records the 8 test speakers next, on phones; (b) ✅ P6 typing tool built (ROADMAP P6): owner types the finished speakers; ✅ P7 freeze script built (run it after every typing day); next to build: the P13 Stage 2 notebook. Older items below are history.
 
 0. **Now (2026-12-14), before own data arrives:** Stage 2 from both B and Turbo (D-049). Model side: build the P13 Stage 2 notebook (start from a Stage 1 adapter, train on e-Sevai train, pick by e-Sevai dev, forgetting check on SPRING) and test it on pilot clips; build the recorder-export -> manifest + model-B draft tool for P6. Owner side: recordings, card review, recorder deploy.
 
@@ -196,6 +198,8 @@ Legend: [ ] not started, [~] in progress, [x] done
 Scope cuts for 1 month: no DoRA, 1 seed (3 seeds only for model C if time), no LLM corrector; Path 1 only as a cheap inference-time glossary prompt if time is left.
 
 ## 13. Session log (newest first)
+
+- **2026-12-28 (P13 built, D-055):** Stage 2 options added to `src/train_stage1.py` (`--init-adapter` from a Stage 1 LoRA, `--noise-dir` mixing on train clips only, `--eval-every 0` = one dev check per epoch); `src/p13_prepare.py` packs train + dev (never test) for Kaggle with nested 25/50 % speaker subsets; `--dryrun` uses model-B drafts as labels (320 clips, 16 speakers, 60 MB in `data/private/p13_upload_dryrun/`). `notebooks/p13_stage2.ipynb`: runs C-small / C-turbo / D / C-small-50 / -25 / -nonoise; modes baseline / speedtest / train / evaluate (+ SPRING forgetting check). Tested on the Mac: B and Turbo adapters load from HF, noise hits the asked SNR exactly, D path and the old Stage 1 path work, resume guard blocks mixing runs, a simulated Kaggle session ran train -> evaluate -> zip and baseline. No result recorded: only pipeline checks on 3-6 clips with draft labels.
 
 - **2026-12-28 (handoff for Claude + Codex, D-054):** owner now works in T3 Code and switches models. New `HANDOFF.md` (full guide: project, rules, file map, external storage, progress step by step, current state, pending work with gates, expected outcome, pitfalls, end-of-session checklist) and `AGENTS.md` (Codex's copy of the CLAUDE.md rules). Claude memory notes (explain each step, record results, SPK_031 keep) copied into HANDOFF.md so Codex sees them. Fixed stale header/status here and the HF-Space wording in ROADMAP P5. No new results.
 

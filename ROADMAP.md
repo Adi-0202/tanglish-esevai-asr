@@ -133,7 +133,7 @@ record -> P6 transcribe -> P7 freeze -> P12 baselines (dev) -> P13 Stage 2 (trai
 |---|---|---|
 | ✅ Recorder export -> model-B drafts (train/dev only) + typing page with rule check | P6 | built 2026-12-25 |
 | ✅ Freeze script: manifests, leak checks, statistics, hashes | P7 | built 2026-12-25 |
-| `notebooks/p13_stage2.ipynb` + Stage 2 options in the trainer (start from a Stage 1 adapter, noise mixing) | P13 | yes, dry run on finished clips |
+| ✅ `notebooks/p13_stage2.ipynb` + Stage 2 options in the trainer (start from a Stage 1 adapter, noise mixing, one dev check per epoch) + `src/p13_prepare.py` (Kaggle data folder) | P13 | built 2026-12-28 (D-055); Kaggle dry run next |
 | Glossary spelling-fixer | P14 | yes, tuned on dev only |
 | Noisy copies of the test clips (20 / 10 / 5 dB) | P15 | after the test noise is recorded |
 | Demo page | P17 | after P13 |
@@ -144,6 +144,9 @@ record -> P6 transcribe -> P7 freeze -> P12 baselines (dev) -> P13 Stage 2 (trai
 - **Output:** dev table with WER, CER, civic-word error, acronym, number/code and looping rates.
 
 ### P13 Stage 2 training
+**How (built 2026-12-28, D-055):**
+1. `.venv/bin/python src/p13_prepare.py --dryrun` now (recordings so far, model-B drafts as labels; pipeline test only), or after the P7 freeze `src/p13_prepare.py --noise <train noise folder>`. Upload the printed folder as a **private** Kaggle dataset (`kaggle datasets create -p …`).
+2. Kaggle: `notebooks/p13_stage2.ipynb`, set `RUN`, `SEED`, `DRYRUN`, then `MODE` = `baseline` (P12 number of the starting model) → `speedtest` → `train` (re-run to resume) → `evaluate` (beam-5 on our dev + forgetting check on SPRING dev_heldout). Send `p13_results.zip`.
 Learning rate about 2e-4 or lower, up to about 15 epochs, dev check every epoch, stop after 3 checks without gain. Noise is mixed into train clips only.
 
 | Run | Starts from | Train data | Question |

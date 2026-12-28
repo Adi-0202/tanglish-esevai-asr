@@ -22,6 +22,13 @@ Mac tiny test:
     .venv/bin/python src/train_stage1.py --train data/spring/manifests/train_10h.tsv --dev data/spring/manifests/dev_300.tsv \
         --audio-dir data/spring/flac --out /tmp/s1 --max-steps 4 --batch 2 --eval-every 2 --save-every 2 --eval-limit 4 --workers 0
 Never pass a test manifest as --dev.
+
+Stage 2 (P13, our e-Sevai data; see notebooks/p13_stage2.ipynb) uses the same script with:
+- --init-adapter: start from a Stage 1 LoRA adapter (local folder, or "hf-repo:subfolder", e.g.
+  "Adi-0202/tanglish-s1-train-full-single:best"); its LoRA weights keep training. Leave it out for model D.
+- --noise-dir: background-noise files (wav/flac) mixed into TRAIN clips only, with probability --noise-prob at a
+  random SNR between --snr-min and --snr-max dB (D-050). Dev checks are always on clean audio.
+- --eval-every 0: one dev check (and checkpoint) per epoch; --patience 3 stops after 3 checks without gain.
 """
 import argparse
 import json
@@ -69,9 +76,41 @@ def make_items(rows, pack):
     return items
 
 
+def load_noise(noise_dir):
+    """All noise files below noise_dir as 16 kHz mono float32 arrays (kept in memory; a few minutes of audio)."""
+    import soundfile as sf
+    out = []
+    for p in sorted(Path(noise_dir).rglob("*")):
+        if p.suffix.lower() not in (".wav", ".flac"):
+            continue
+        x, sr = sf.read(p, dtype="float32", always_2d=True)
+        x = x.mean(axis=1)
+        if sr != SR:
+            import soxr
+            x = soxr.resample(x, sr, SR).astype(np.float32)
+        if len(x) >= SR and np.sqrt(np.mean(x ** 2)) > 1e-4:          # skip files shorter than 1 s or silent
+            out.append(x)
+    assert out, f"no usable noise files (wav/flac, >= 1 s) under {noise_dir}"
+    return out
+
+
+def mix_noise(speech, noise, snr_db, rng):
+    """Add a random stretch of `noise` to `speech` at snr_db (speech power / noise power, whole clip)."""
+    if len(noise) < len(speech):
+        noise = np.tile(noise, len(speech) // len(noise) + 1)
+    k = rng.integers(0, len(noise) - len(speech) + 1)
+    n = noise[k:k + len(speech)]
+    ps, pn = np.mean(speech ** 2), np.mean(n ** 2)
+    if ps < 1e-10 or pn < 1e-10:
+        return speech
+    out = speech + n * np.sqrt(ps / (pn * 10 ** (snr_db / 10)))
+    return np.clip(out, -1.0, 1.0).astype(np.float32)
+
+
 class SpringSet(Dataset):
-    def __init__(self, items, audio_dir, proc):
+    def __init__(self, items, audio_dir, proc, noise=None, noise_prob=0.0, snr=(5.0, 20.0)):
         self.items, self.audio_dir, self.proc = items, str(audio_dir), proc
+        self.noise, self.noise_prob, self.snr = noise or [], noise_prob, snr
 
     def __len__(self):
         return len(self.items)
@@ -85,6 +124,10 @@ class SpringSet(Dataset):
                 parts.append(gap)
             parts.append(load_clip(r, self.audio_dir))
         audio = np.concatenate(parts)[: int(MAX_SEC * SR)]
+        if self.noise and self.noise_prob > 0:
+            rng = np.random.default_rng()               # fresh randomness per call, also inside DataLoader workers
+            if rng.random() < self.noise_prob:
+                audio = mix_noise(audio, self.noise[rng.integers(len(self.noise))], rng.uniform(*self.snr), rng)
         feats = self.proc.feature_extractor(audio, sampling_rate=SR, return_tensors="np").input_features[0]
         labels = self.proc.tokenizer(" ".join(r["text"] for r in rows)).input_ids
         if labels[0] == self.proc.tokenizer.convert_tokens_to_ids("<|startoftranscript|>"):
@@ -148,6 +191,19 @@ def save_ckpt(path, model, opt, sched, scaler, state, api=None, repo=None):
             print("  (HF upload failed, kept locally:", e, ")")
 
 
+def fetch_adapter(spec):
+    """Local adapter folder, or 'hf-repo[:subfolder]' downloaded from Hugging Face -> local folder."""
+    if Path(spec).is_dir():
+        return Path(spec)
+    repo, _, sub = spec.partition(":")
+    from huggingface_hub import snapshot_download
+    pat = [f"{sub}/adapter*"] if sub else ["adapter*"]
+    root = Path(snapshot_download(repo, allow_patterns=pat, token=os.environ.get("HF_TOKEN")))
+    path = root / sub if sub else root
+    assert (path / "adapter_config.json").exists(), f"no LoRA adapter at {spec}"
+    return path
+
+
 def find_resume(out, resume_from, repo):
     last = Path(out) / "last"
     if (last / "state.json").exists():
@@ -198,7 +254,15 @@ def main():
     ap.add_argument("--speedtest", type=int, default=0)
     ap.add_argument("--diverge-x", type=float, default=4.0,
                     help="stop if two 25-step mean losses in a row exceed this x the lowest so far (0 = off)")
+    ap.add_argument("--init-adapter", default="",
+                    help="Stage 2: start from this Stage 1 LoRA adapter (folder or 'hf-repo:subfolder')")
+    ap.add_argument("--noise-dir", default="", help="Stage 2: noise files mixed into train clips (D-050)")
+    ap.add_argument("--noise-prob", type=float, default=0.5, help="share of train clips that get noise")
+    ap.add_argument("--snr-min", type=float, default=5.0)
+    ap.add_argument("--snr-max", type=float, default=20.0)
     a = ap.parse_args()
+    if a.init_adapter and a.method != "lora":
+        raise SystemExit("--init-adapter needs --method lora")
     t_start = time.time()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -209,7 +273,11 @@ def main():
     proc.tokenizer.set_prefix_tokens(language=LANG, task=TASK, predict_timestamps=False)
 
     items = make_items(load_manifest(a.train), a.pack)
-    data = SpringSet(items, a.audio_dir, proc)
+    noise = load_noise(a.noise_dir) if a.noise_dir else None
+    if noise:
+        print(f"noise mixing: {len(noise)} files, {sum(map(len, noise)) / SR / 60:.1f} min, "
+              f"{100 * a.noise_prob:.0f} % of train clips at {a.snr_min:g}-{a.snr_max:g} dB SNR (dev stays clean)")
+    data = SpringSet(items, a.audio_dir, proc, noise, a.noise_prob, (a.snr_min, a.snr_max))
     dev_rows = [r for r in load_manifest(a.dev) if not r.get("drop_reason")]
     if a.eval_limit:
         dev_rows = dev_rows[: a.eval_limit]
@@ -218,13 +286,16 @@ def main():
     total = a.max_steps or math.ceil(a.epochs * steps_per_epoch)
     if a.speedtest:
         total = a.speedtest
+    if a.eval_every <= 0:                    # Stage 2: one dev check + checkpoint per epoch
+        a.eval_every = steps_per_epoch
+        a.save_every = steps_per_epoch
     print(f"model {a.model} ({a.method}) | device {dev} | train {a.train}: {hours:.1f} h, {len(items)} samples ({'packed' if a.pack else 'single clips'}), "
           f"{steps_per_epoch} steps/epoch, {total} steps total | dev {len(dev_rows)} utts")
 
     resume = None if a.speedtest else find_resume(out, a.resume_from, a.hf_repo)
     if resume:      # never continue a checkpoint with a different model or method
         old = json.loads((Path(resume) / "state.json").read_text()).get("args", {})
-        for k, default in (("model", BASE), ("method", "lora")):
+        for k, default in (("model", BASE), ("method", "lora"), ("init_adapter", "")):
             if old.get(k, default) != getattr(a, k):
                 raise SystemExit(f"checkpoint in {resume} was trained with {k}={old.get(k, default)}, "
                                  f"not {getattr(a, k)}: use another --out / HF repo")
@@ -241,6 +312,13 @@ def main():
     else:
         if resume:
             model = PeftModel.from_pretrained(model, resume, is_trainable=True)
+        elif a.init_adapter:                 # Stage 2: keep training the Stage 1 adapter
+            init = fetch_adapter(a.init_adapter)
+            base = json.loads((init / "adapter_config.json").read_text())["base_model_name_or_path"]
+            if base != a.model:
+                raise SystemExit(f"adapter {a.init_adapter} was trained on {base}, not --model {a.model}")
+            model = PeftModel.from_pretrained(model, init, is_trainable=True)
+            print(f"Stage 2: starting from adapter {a.init_adapter}")
         else:
             model = get_peft_model(model, LoraConfig(r=a.rank, lora_alpha=a.alpha, lora_dropout=0.05, bias="none",
                                                      target_modules=["q_proj", "k_proj", "v_proj", "out_proj"]))

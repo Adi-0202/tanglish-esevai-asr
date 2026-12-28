@@ -15,7 +15,7 @@ Snapshot date of this handoff: **2026-12-28**. Owner works in T3 Code and switch
 |---|---|---|
 | 1 | this file | the whole picture |
 | 2 | `CONTEXT.md` section 11 "Next actions" + section 13 "Session log" (top 5 entries) | what happened last and what is next |
-| 3 | `docs/decision_log.md` (D-001 … D-054) | every decision with its reason; never contradict one without writing a new D-entry |
+| 3 | `docs/decision_log.md` (D-001 … D-055) | every decision with its reason; never contradict one without writing a new D-entry |
 | 4 | `ROADMAP.md` P12–P17 | the plan from finished dataset to end of project |
 | 5 | `results/result_metrics.md` index (top table) | every number we have, R-000 … R-030 |
 | 6 | only when the task needs it: `docs/transcription_guide.md` (writing rules), `docs/analysis_plan.md` (all paper analyses), `docs/data_collection_guide.md`, `docs/recorder_deploy.md` | details |
@@ -69,7 +69,7 @@ These come from `CLAUDE.md` (Claude reads it), `AGENTS.md` (Codex reads it) and 
 5. **Record every result** in `results/result_metrics.md`: new entry R-xxx (newest first) + one line in its index table:
    what was run, on which data, the numbers, what they mean in plain words, where raw files are, and a tag
    (REPORTABLE / DEV / CHECK / DATA). **Copy numbers from saved files only, never from memory.**
-6. **Decisions** go in `docs/decision_log.md` (next free ID: **D-055**). Never delete an entry; a change is a new entry that refers to the old one.
+6. **Decisions** go in `docs/decision_log.md` (next free ID: **D-056**). Never delete an entry; a change is a new entry that refers to the old one.
 7. **Frozen things — do not change:** writing rules v1.0 (`docs/transcription_guide.md`, D-021), glossary v1 + the 17
    unseen words (D-022), metric definitions and decoding (D-035: language `ta`, beam 5, max 225 tokens), cards of
    already-recorded speakers (D-028).
@@ -94,7 +94,7 @@ These come from `CLAUDE.md` (Claude reads it), `AGENTS.md` (Codex reads it) and 
 | `AGENTS.md` / `CLAUDE.md` | short rule files auto-read by Codex / Claude; both point here |
 | `CONTEXT.md` | live status, phase checklist, next actions, open questions, session log (newest first) |
 | `ROADMAP.md` | step-by-step guide for every phase P0–P17 (what / how / output / done-when) |
-| `docs/decision_log.md` | D-001 … D-054 |
+| `docs/decision_log.md` | D-001 … D-055 |
 | `results/result_metrics.md` | every number, R-000 … R-030 |
 | `results/all_runs_summary.md` | one table with every Stage 1 system × every metric (SPRING dev) |
 | `results/scores/*.summary.json` | the saved score files the numbers are copied from |
@@ -109,7 +109,7 @@ These come from `CLAUDE.md` (Claude reads it), `AGENTS.md` (Codex reads it) and 
 | `data/speaker_sheet.csv` | 60 speaker slots (IDs only). Core 48 = test SPK_001–008, dev SPK_011–018, train 32 slots; 12 stretch |
 | `app/recorder/` | web recorder (FastAPI + HTML/JS, Docker) used by 4 collectors |
 | `src/` | all code (see 3.3) |
-| `notebooks/` | Kaggle notebooks: `p10_zero_shot_baselines`, `p10b_indicconformer`, `p11_stage1_training` |
+| `notebooks/` | Kaggle notebooks: `p10_zero_shot_baselines`, `p10b_indicconformer`, `p11_stage1_training`, `p13_stage2` |
 
 **Git-ignored, local only:** `Datasets/` (SPRING tar.gz, 20 GB), `data/spring/` (FLAC + manifests), `data/private/`
 (recordings, speaker names, transcripts, drafts, P7 report), `Kaggle_results/` (raw Kaggle output zips), `.venv/`.
@@ -137,6 +137,7 @@ These come from `CLAUDE.md` (Claude reads it), `AGENTS.md` (Codex reads it) and 
   (LoRA or full FT, `--model`, resume from HF, divergence guard), `export_merged.py`, `smoke_test_whisper.py`.
 - **Our dataset:** `make_speaker_sheet.py`, `make_cards.py`, `make_examples.py`, `build_recorder.py`, `glossary_coverage.py`,
   `check_speaker.py` (listen-free check of one speaker's clips), `p6_prepare.py` (fetch recordings + model-B drafts),
+  `p13_prepare.py` (Stage 2 data folder for Kaggle; `--dryrun` = draft labels),
   `transcribe_app.py` + `transcribe_app.html` (typing page, http://127.0.0.1:8765), `p7_freeze.py` (leak checks + freeze).
 - **Rating study (optional):** `rating_sheet.py`, `metric_agreement.py`.
 - **Tests:** `test_p9.py`, `test_p6.py`, `test_p6_app.py`, `test_p7.py` — run them after touching the related code.
@@ -186,7 +187,7 @@ Phases: Lane A = our dataset, Lane B = models. ✅ done · 🔄 in progress · �
 
 **Transcripts:** 0 typed. Model-B drafts exist for train/dev (`data/private/transcripts/drafts.jsonl`).
 
-**Models:** Stage 1 is finished (B and Turbo+LoRA on HF). No Stage 2 code yet.
+**Models:** Stage 1 is finished (B and Turbo+LoRA on HF). Stage 2 code built and tested on the Mac (2026-12-28, D-055): `src/p13_prepare.py`, `notebooks/p13_stage2.ipynb`, Stage 2 options in `src/train_stage1.py`. Kaggle dry run not done yet.
 
 **Uncommitted work in git (owner should commit + push):** `src/check_speaker.py`, `src/glossary_coverage.py`,
 `src/p6_prepare.py`, `src/p7_freeze.py`, `src/transcribe_app.py/.html`, `src/test_p6.py`, `src/test_p6_app.py`,
@@ -206,7 +207,7 @@ Phases: Lane A = our dataset, Lane B = models. ✅ done · 🔄 in progress · �
 | 3 | owner | record background noise files (separate files for train and test) for software noise mixing (D-050) | `docs/data_collection_guide.md` section 5 |
 | 4 | model | after each new speaker: `p6_prepare.py` then `check_speaker.py SPK_xxx` → new R-entry (CHECK) | test speakers: do **not** run check_speaker (it refuses) |
 | 5 | owner (+ friend for test) | type transcripts daily in the typing page; friend types test clips independently | `transcribe_app.py`; status `--status` |
-| 6 | model | **build `notebooks/p13_stage2.ipynb`** + Stage 2 options in the trainer: start from a Stage 1 adapter (B or Turbo), train on our train manifest, pick by our dev, noise mixing on train clips, forgetting check on SPRING dev_heldout. Dry-run it on the already-recorded clips (dev/train only) | this is the **biggest model-side task left** |
+| 6 | owner (+ model reads the zip) | ✅ P13 notebook built (D-055). **Kaggle dry run:** `src/p13_prepare.py --dryrun`, upload `data/private/p13_upload_dryrun` as a private Kaggle dataset, run `notebooks/p13_stage2.ipynb` with `DRYRUN = True`, `RUN = "C-small"`: baseline → speedtest → train → evaluate; check `p13_results.zip` | dry-run numbers use draft labels: never report them |
 | 7 | model (optional) | glossary spelling-fixer (P14), tuned on dev only, no GPU | ROADMAP P14 |
 
 ### 7.2 After recording + typing (P7 → P17), with gates
@@ -289,7 +290,7 @@ train/dev.
 1. `CONTEXT.md`: update "Last updated", section 9 phase checklist, section 10 current status, section 11 next actions,
    section 12 open questions, and add a **Session log** entry at the top of section 13 (date, what was done, which R/D IDs).
 2. `ROADMAP.md`: update status marks (✅ 🔄 ⬜) and the recordings line.
-3. `docs/decision_log.md`: any new decision (next ID D-055).
+3. `docs/decision_log.md`: any new decision (next ID D-056).
 4. `results/result_metrics.md`: any new number (next ID R-031), with the index line.
 5. `logs/test_access_log.md`: any test-split run.
 6. Update section 6 ("Where we are right now") and 7 of **this file** if the big picture changed.
