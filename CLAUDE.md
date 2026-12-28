@@ -1,6 +1,7 @@
 # Instructions for Claude in this project
 
-1. At the start of every session, read `CONTEXT.md` fully, then `docs/decision_log.md`. Continue from "Next actions" in `CONTEXT.md`.
+0. The owner switches between Claude and Codex. `HANDOFF.md` is the full guide for any new model; `AGENTS.md` (read by Codex) holds the same rules as this file. Keep all three in step.
+1. At the start of every session, read `HANDOFF.md`, then `CONTEXT.md` fully, then `docs/decision_log.md`. Continue from "Next actions" in `CONTEXT.md`.
 2. At the end of every session (or when the owner says "update context"), update `CONTEXT.md`: Current status, Phase checklist, Next actions, Open questions, and add a Session log entry (newest first). Log decisions in `docs/decision_log.md`.
 3. Git: **never add Claude or any AI as author or co-author. No `Co-Authored-By` lines, no "Generated with Claude" lines** in commit messages or PRs. Prefer to let the owner run `git commit` and `git push` themselves.
 4. Never commit `Datasets/`, audio, checkpoints, PDFs, or private speaker data (see `.gitignore`).

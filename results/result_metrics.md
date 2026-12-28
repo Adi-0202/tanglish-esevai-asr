@@ -41,6 +41,16 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 
 | ID | Date | Experiment | Data | Key number | Tag |
 |---|---|---|---|---|---|
+| R-030 | 2026-12-27 | **Check of SPK_033** (train) + voice comparison of all 16 speakers | 20 clips, 4.5 min | 20/20 usable, right cards, must-say right in 10/10, no held-out word heard; no two speaker numbers sound like the same person | CHECK |
+| R-029 | 2026-12-27 | **Check of SPK_016** (dev), **021, 024** (train) and the rest of **031** (train) | 80 clips, 18.3 min | 80/80 usable and on the right card after SPK_016 clip 20 and SPK_021 clip 8 were re-recorded; must-say confirmed in 38/40, 2 more to listen to (024 clips 5 and 6); no held-out word in the train speakers | CHECK |
+| R-028 | 2026-12-27 | **Check of SPK_023** (train, MacBook): audio quality, card match, must-say values, held-out words | 20 clips, 4.3 min | 20/20 on the right card, no held-out word heard; must-say right in 10/10 after clip 17 was re-recorded (13 and 14 redone too); speech is soft (-28.2 to -34.7 dB) | CHECK |
+| R-027 | 2026-12-26 | **Check of SPK_022** (train) + microphone comparison of all 11 speakers | 20 clips, 5.2 min | right cards, must-say right in 10/10, no held-out word heard; but nothing above ~3.7 kHz: same narrow sound in all 3 speakers of collector vivethasri (014, 022, 031), in none of the other 8 | CHECK |
+| R-026 | 2026-12-26 | **Check of SPK_032** (train, MacBook): audio quality, card match, must-say values, held-out words | 20 clips, 4.6 min | 20/20 usable, right cards; must-say right in 10/10; no held-out word heard; speech is soft (-28.9 to -37.4 dB) | CHECK |
+| R-025 | 2026-12-26 | **Check of SPK_015** (dev, MacBook): audio quality, card match, must-say values | 20 clips, 3.1 min | 20/20 usable, right cards; must-say right in 10/10; held-out words heard in all 8 clips that ask for them; speech is soft (-30.5 to -36.1 dB) | CHECK |
+| R-024 | 2026-12-25 | **Glossary coverage**: words on all cards, and on the cards recorded so far | 1,200 planned clips; 160 recorded (dev 100, train 60) | all 241/241 words are on cards; recorded cards have 185/241 so far; train cards 131/224 seen words | DATA |
+| R-023 | 2026-12-25 | **Check of 5 new speakers** (dev 014, 017, 018; train 029, 030) plus the first 3 clips of 031 | 100 clips, 20.5 min (+3) | 100/100 usable, right cards; must-say right in 49/50, SPK_018 clip 17 sounds like 103/9B instead of 313/9B; SPK_014 and SPK_031 have a Bluetooth-type narrow sound | CHECK |
+| R-022 | 2026-12-19 | **Pilot check of SPK_013** (dev, laptop mic): audio quality, card match, must-say values | 20 clips, 5.8 min | 20/20 usable, must-say right in 10/10; the laptop removes background sound, so its 7 clips labelled noisy are in fact silent behind the voice | CHECK |
+| R-021 | 2026-12-19 | **Pilot check of SPK_012** (dev, first own recordings): audio quality, card match, must-say values | 20 clips, 4.9 min | 20/20 pass the audio check, right cards; must-say right in 9 of the 10 clips that have one; clip 8 sounds like 53/67 instead of 53/6A (owner to listen) | CHECK |
 | R-020 | 2026-12-14 | **WER_translit + lenient WER for Small full FT, Medium, Turbo** (Mac re-scoring) + one all-runs table `results/all_runs_summary.md` | dev_heldout outputs (no new decoding) | Turbo WER 33.65 -> translit 33.32, lenient 20.85; ranking unchanged under every metric | DEV |
 | R-019 | 2026-12-14 | **Model/method comparison, official dev numbers** (beam-5): Small full fine-tune, Medium+LoRA, Turbo+LoRA vs model B | dev_heldout (2,029 utts) | WER: Turbo **33.65**, Medium 34.35, Small full 35.63, B 35.79. Only Turbo beats B for sure (−2.14 [−2.81, −1.42]); full fine-tune = LoRA | DEV |
 | R-018 | 2026-12-14 | **Model/method comparison training (D-043)**: Small full fine-tune, Medium+LoRA (lr 1e-4), Turbo+LoRA, all on train_full, 3 epochs | dev_300, greedy (checkpoint choice only) | best greedy dev WER: Medium 33.28, Turbo 33.52, Small full 35.07 vs Small+LoRA (B) 37.86; official dev_heldout numbers still to come | DEV |
@@ -63,6 +73,104 @@ Exact definitions: `src/asr_metrics.py` (frozen as D-035).
 | R-000 | 2026-12-02 | SPRING cleaning and splits (P8) | SPRING-INX Tamil R1 | 222.1 h kept of 225.7 h | DATA |
 
 ---
+
+## R-030 · Check of SPK_033 (train) and voice comparison · CHECK
+- **Date:** 2026-12-27 · **Where:** Mac; `src/check_speaker.py` (recorder's audio check, model B beam 5, IndicConformer RNNT) on all 20 clips. No human transcripts yet, so no WER.
+- **Audio:** 267.9 s, all labelled quiet, no warnings. Speech -27.6 to -29.9 dB, very even. 4-5.5 kHz at -23 to -31 dB relative to 300-3000 Hz, so not a Bluetooth-type sound.
+- **Content:** all 20 clips on their planned cards. Must-say values agree with at least one model in 10/10 clips that have one. No held-out word found.
+- **Voice comparison:** done because clip 20 has almost the same words as the first, wrong take of SPK_016 clip 20 (dev). Simple measure: distance between average voice shapes (16 MFCCs, 100-3600 Hz) and median pitch. Two halves of the same speaker differ by 0.2-0.7; the closest two different speaker numbers (013 and 018) differ by 2.8; SPK_016 and SPK_033 by 18.0 (pitch 116 and 221 Hz).
+- **What it means:** all 20 clips can be kept for training. No sign that one person recorded under two numbers. This is a rough check, not a speaker-recognition model; microphones differ between collectors.
+- **Files:** audio in `data/private/recordings/` (not in git).
+
+## R-029 · Check of SPK_016 (dev), SPK_021, SPK_024 and SPK_031 (train) · CHECK
+- **Date:** 2026-12-27 · **Where:** Mac; recorder's audio check, model B (beam 5) and IndicConformer RNNT on all 80 clips; 7 doubtful clips heard again in short pieces with IndicConformer. No human transcripts yet, so no WER.
+- **Audio (all labelled quiet, no warnings):**
+
+| Speaker | Length | Speech level | 4-5.5 kHz rel. to 300-3000 Hz |
+|---|---|---|---|
+| SPK_016 | 278.5 s | -25.6 to -29.7 dB | -21 to -29 dB |
+| SPK_021 | 277.8 s | -24.7 to -32.2 dB | -21 to -33 dB |
+| SPK_024 | 282.2 s | -22.3 to -29.1 dB | -17 to -28 dB |
+| SPK_031 | 261.1 s | -20.4 to -30.0 dB | -44 to -72 dB (narrow, known from R-027) |
+
+- **SPK_016:** clip 20 is wrong. Card DV04-05 (certified copy, சிட்டா, survey number 169/2A), but both models hear a birth certificate with birth year 2006, which is the subject of train card TR27-03. Must be re-recorded. Must-say confirmed in the other 9 clips that have one. Held-out dev words heard by at least one model: EMIS (clips 2, 7), a-register (3, 13), unemployment certificate (6, 15); PDS-502 (19) as "five not two"; TANGEDCO (8) only roughly.
+- **SPK_021:** must-say confirmed in 9/10; clip 8 (329/6C) heard as "by six-innu", the C is not certain.
+- **SPK_024:** must-say confirmed in 8/10; clip 5 (EMP-503) heard as "E P five zero three"; clip 6 (TN-67535-12569) heard with different digits (6 7 3 5 1 2 5 6 9 and 6 7 3 5 3 5 1 2 5 6 9). Clips 5, 6 and 9 use written-style Tamil ("போடப்பட்டுள்ளது", "என்னிடம் உள்ளது").
+- **SPK_031:** must-say confirmed in 10/10; clip 3 sounds like "RGB/RGV 104" instead of REV-104 (not a must-say value).
+- **Held-out words (D-022):** none found in the three train speakers.
+- **Redone the same evening:** SPK_016 clip 20 (11.2 s, -25.0 dB) now has survey number 169/2A, certified copy and சிட்டா, so its must-say count is 10/10; SPK_021 clip 8 (17.8 s, -27.2 dB) now "three twenty-nine bar six C" and IGR-401 in both models, also 10/10. The lengths and levels in the table are from before the redo.
+- **What it means:** all 80 clips are usable. For the doubtful codes the typed text must follow what is said, not the card.
+- **Files:** audio in `data/private/recordings/` (not in git).
+
+## R-028 · Check of SPK_023 (train) · CHECK
+- **Date:** 2026-12-27 · **Where:** Mac; recorder's audio check, model B (beam 5) and IndicConformer RNNT on all 20 clips; clips 16 and 17 heard again in short pieces with IndicConformer. No human transcripts yet, so no WER.
+- **Audio (with the new takes):** 258.9 s, all labelled quiet, no warnings. Speech -28.2 to -34.7 dB: soft, but above the warning limit of -38. 4-5.5 kHz at -17 to -26 dB relative to 300-3000 Hz, so not a Bluetooth-type sound.
+- **Content:** all 20 clips on their planned cards. Must-say values agree with at least one model in 10/10 clips that have one.
+- **Redone the same day (take 2):** clip 17, first take heard as "fourteen bar sixty" by both models, now "one four bar six D" by both; clip 13, now "agricultural"; clip 14, now "residence certificate" and "DOB" (IndicConformer).
+- **Held-out words (D-022):** none found in either model's text.
+- **What it means:** all 20 clips can be kept for training, nothing to redo.
+- **Files:** audio in `data/private/recordings/` (not in git).
+
+## R-027 · Check of SPK_022 (train) and microphone comparison · CHECK
+- **Date:** 2026-12-26 · **Where:** Mac; recorder's audio check, model B (beam 5) and IndicConformer RNNT on all 20 clips. No human transcripts yet, so no WER.
+- **Content:** all 20 clips on their planned cards; must-say values agree with at least one model in 10/10 clips that have one; no held-out word found in either model's text.
+- **Audio:** 309.2 s, no warnings, good loudness (-19.8 to -24.7 dB). **Narrow sound on all 20 clips:** 4-5.5 kHz at -45 to -72 dB relative to 300-3000 Hz.
+- **Comparison (loudest 40 % of frames, average per speaker, 4-4.5 kHz relative to 300-3000 Hz):** SPK_014 -49, SPK_022 -50, SPK_031 -51; the other eight speakers -7 to -25. The three have one collector (vivethasri, Windows); SPK_014 is entered as AirPods, 022 and 031 as built-in laptop mic.
+- **What it means:** the sound is cut at about telephone quality. The likely cause is a Bluetooth earphone still chosen as the microphone, but a setting of that laptop is also possible (not confirmed). The words are still understandable, so the clips are usable as phone-like speech; new recordings on that setup should wait until one test clip is checked.
+- **Also seen:** SPK_032 is entered as "Android phone", but its clips came from a Mac browser.
+- **Files:** audio in `data/private/recordings/` (not in git).
+
+## R-026 · Check of SPK_032 (train) · CHECK
+- **Date:** 2026-12-26 · **Where:** Mac; recorder's audio check, model B (beam 5) and IndicConformer RNNT on all 20 clips. No human transcripts yet, so no WER.
+- **Audio:** 278.3 s, all labelled quiet, no warnings. Speech -28.9 to -37.4 dB: soft, clips 13 to 18 are close to the warning limit of -38. 4-5.5 kHz at -16 to -26 dB relative to 300-3000 Hz, so not a Bluetooth-type sound.
+- **Content:** all 20 clips on their planned cards. Must-say values agree with at least one model in 10/10 clips that have one (clip 9, 318/8A, was re-heard in short pieces).
+- **Held-out words (D-022):** none found in either model's text. The typed text will be checked again by `src/p7_freeze.py`.
+- **Small differences from the card:** clip 15 has no "village"; clip 3 sounds like "resident certificate", clip 18 like "deserted women".
+- **What it means:** all 20 clips can be kept for training, nothing to redo.
+- **Files:** audio in `data/private/recordings/` (not in git).
+
+## R-025 · Check of SPK_015 (dev) · CHECK
+- **Date:** 2026-12-26 · **Where:** Mac; recorder's audio check on all 20 clips, model B (beam 5) on all 20, IndicConformer RNNT on 10 doubtful clips. No human transcripts yet, so no WER.
+- **Audio:** 187.6 s (4.3 to 16.0 s per clip), all labelled quiet, no warnings. Speech -30.5 to -36.1 dB: soft, the warning limit is -38. High sounds are present (4-5.5 kHz at -16 to -23 dB relative to 300-3000 Hz, measured on clips 1-19), so not a Bluetooth-type sound.
+- **Content:** all 20 clips on their planned cards. Must-say values agree with at least one model in 10/10 clips that have one.
+- **Held-out dev words:** a-register, EMIS and unemployment certificate (2 clips each), PDS-502 and TANGEDCO (1 each) all heard by at least one model.
+- **Card words not heard:** RI (clip 1), hostel (clip 6), sub registrar office (clip 20); these are optional words. Clip 9: both models hear "desert" instead of "deserted"; clip 1: both hear "EW" instead of "EWS". The owner listened (2026-12-26): both are said correctly, so these are model errors.
+- **What it means:** all 20 clips can be kept, nothing to redo.
+- **Files:** audio in `data/private/recordings/` (not in git).
+
+## R-024 · Glossary coverage of the cards and of the clips recorded so far · DATA
+- **Date:** 2026-12-25 · **Script:** `src/glossary_coverage.py` (word counts as covered when it is in the card's words, must-say value or situation).
+- **Planned:** all 60 speakers 241/241 words; 48 core speakers 241/241; core train clips 224/224 seen words, 204 of them on 5+ clips.
+- **Recorded so far (160 clips, 8 speakers):** 185/241 words on the cards (180/224 seen, 5/5 dev_unseen, 0/12 test_unseen because no test speaker has recorded). Train clips only: 131/224 seen words, 11 on 5+ clips.
+- **Heard in the audio (model B drafts, nothing typed yet, rough):** 127 different words exactly, 160 with close spellings. Of the words listed on those cards, 51 % found exactly, 66 % with close spellings. A miss can be the speaker skipping the word or the model misspelling it; only typing tells which.
+- **What it means:** the design uses every glossary word; the missing 56 come with the remaining speakers. The 17 held-out words are absent from train on purpose (D-022).
+- **Files:** `results/glossary_coverage.md`.
+
+## R-023 · Check of SPK_014, 017, 018, 029, 030 (and 031, first 3 clips) · CHECK
+- **Date:** 2026-12-25 · **Where:** Mac; `audio_check.py` limits on all 103 clips, model B (beam 5) on all, IndicConformer on 31 doubtful clips. No human transcripts yet, so no WER. No test speakers involved.
+- **Data:** 014: 310.0 s, 017: 213.1 s, 018: 234.7 s, 029: 217.6 s, 030: 252.2 s (total 1227.6 s, 5.6 to 21.8 s per clip); 031: 3 clips, 39.9 s, session still open. All labelled quiet.
+- **Audio:** no warnings on any clip, no distortion; speech -23 to -31 dB.
+- **Content:** all clips on their assigned cards. Must-say values agree with at least one model in 49 of the 50 clips that have one. **SPK_018 clip 17:** card says 313/9B, both models hear "one zero three by nine B" (103/9B).
+- **Narrow sound:** SPK_014 (AirPods) and SPK_031 have almost nothing above 4 kHz (-51 to -53 dB at 4-5.5 kHz relative to 300-3000 Hz; the other speakers -8 to -32). This is what a Bluetooth mic gives. SPK_031 is entered as "Windows laptop (built-in mic)", but its sound matches the AirPods pattern (inferred, not confirmed).
+- **What it means:** all five complete speakers can be kept. One take to redo (018 clip 17). SPK_014 stays as a phone-call-like speaker; more Bluetooth recordings should be avoided, since the high sounds (s, sh, f) are lost for good.
+- **Files:** audio and tables in `data/private/recordings/` (not in git).
+
+## R-022 · Pilot check of SPK_013 (dev) · CHECK
+- **Date:** 2026-12-19 · **Where:** Mac; `audio_check.py` on the saved files, model B (beam 5) and IndicConformer RNNT on all 20 clips. No human transcripts yet, so no WER.
+- **Data:** 20 clips, 348.4 s (12.0 to 25.2 s each), Windows laptop with built-in mic. Clips 1-13 labelled quiet, 14-20 noisy (old rule, before D-050). Dev speaker; test not touched.
+- **Content:** all clips on their assigned cards; must-say values right in all 10 clips that have one. IndicConformer dropped the start of clips 3, 8, 14 and gave nothing for clip 11; model B transcribed all of them, so this is the model, not the audio.
+- **Audio:** no warnings, no distortion; speech -26 to -31 dB (about 9 dB lower than SPK_012, above the -38 limit).
+- **Background is removed by the laptop:** average level in the pauses is -58 to -81 dB (SPK_012's phone: -44 to -52), and up to 32 % of 20 ms frames are almost digital silence (phone: at most 1 %). The recorder asks the browser not to do this, so it probably happens in the laptop's own sound driver. Clips 14-20 have pauses of -73 to -81 dB: **do not count them as noisy data.**
+- **What it means:** the clips are fine to keep. Real-noise clips for test speakers must come from a device that keeps the background (a phone did).
+- **Files:** audio and tables in `data/private/recordings/` (not in git).
+
+## R-021 · Pilot check of SPK_012 (dev) · CHECK
+- **Date:** 2026-12-19 · **Where:** Mac; `app/recorder/audio_check.py` re-run on the saved files, model B (beam 5) on all clips, IndicConformer on parts of clips 3, 6, 8, 9, 10. No human transcripts yet, so no WER.
+- **Data:** 20 clips, 291.7 s (10.8 to 22.9 s each), all quiet room. Dev speaker; test not touched.
+- **Audio:** 16 kHz, no warnings on any clip; speech -17 to -22 dB, rough speech-to-background gap 21 to 33 dB, at most 0.01 % samples at full scale. Clips 7 and 18 end while the voice is still loud.
+- **Content:** every clip is on its assigned card. Must-say values agree with the model output except **clip 8**: card says 53/6A, both models hear "53 slash 6 7" (both hear "two A" correctly in clip 10). Clip 3 says "verify" where the card word is "approved" (not a must-say).
+- **What it means:** the recording setup works; only clip 8 needs listening and probably one new take. About 9 clips use details that appear only in the "Need an idea?" example (D-042 risk), though in the speaker's own wording (judged by eye).
+- **Files:** audio and tables in `data/private/recordings/` (not in git).
 
 ## R-020 · Extra metrics for the three new Stage 1 models + all-runs table · DEV
 - **Date:** 2026-12-14 · **Where:** Mac CPU, `src/score_translit.py` (R-017 rules) and `src/error_analysis.py` (R-015 rules), with the three R-019 systems added. Older systems re-scored too; their numbers are unchanged.
@@ -509,7 +617,7 @@ on a slightly harder mix.
 
 ## R-001 · Card coverage and leak checks (P4) · DATA
 - **Date:** 2026-12-03 · **Script:** `src/make_cards.py` · 600 cards (train 400, dev 100, test_main 70, test_unseen 30), each used by 2 speakers.
-- Seen glossary words used ≥ 5 times in train clips: **214/224** (48 core speakers), **220/224** (all 60).
+- Seen glossary words used ≥ 5 times in train clips: **214/224** (48 core speakers), **220/224** (all 60). *(First card version. After the later card fixes the current numbers are 204/224 and 217/224, see `results/card_checks.md`.)*
 - Leak checks **PASS**: templates disjoint by pool, no shared situations, each unseen word only in its own pool, no unseen word in SPRING train_pool.
 
 **What it means:** almost every civic word is practised often enough in training, and the test is clean.

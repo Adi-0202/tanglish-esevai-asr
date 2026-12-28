@@ -63,17 +63,22 @@ Main result table (the whole project exists to fill this):
 ## P5 Recorder + pilot + collection 🔄 (D-031, D-032)
 - **What:** web recorder for phones and laptops (FastAPI + custom UI): 4 logins (Aditya = owner, Ashwin, Divya, Vivethasri) → dashboard of all 60 slots in recording order → open a slot → speaker details + consent (blocks recording without it) → mic check + practice (not saved) → the speaker's 20 cards (quiet 1–13, noisy 14–20) → record → automatic audio check → save. Resume at the first unsaved clip; re-record replaces a clip. Recordings page: play every speaker's clips, delete a clip (collector/owner) or a whole speaker (owner). Owner downloads: speakers CSV, clips CSV, all audio (.zip of WAV).
 - **Audio check** (`app/recorder/audio_check.py`): converts to **16 kHz mono 16-bit WAV**; rejects < 1.5 s, > 30 s, no speech; warns on quiet, distorted, much silence ("Save anyway" possible).
-- **Where it runs:** Hugging Face **Docker** Space (free, HTTPS so phone mics work); clips pushed every 2 min to a **private** HF dataset; local laptop mode as fallback.
+- **Where it runs:** **Render** free Docker web service (D-033; the HF Space was paused for quota), HTTPS so phone mics work; clips pushed every 2 min to the **private** HF dataset `Adi-0202/tanglish-esevai-audio`; local laptop mode as fallback.
 - **How:** `src/build_recorder.py` (copies cards/assignment/speaker slots, no names) → owner deploys with `docs/recorder_deploy.md`.
 - **Pilot:** 5 dev speakers; check audio, card naturalness; then test → dev → train.
 - **Done when:** Space running, pilot passed, all speakers recorded and checked.
 
-## P6 Transcription ⬜
+## P6 Transcription 🔄 (tool ready 2026-12-25, D-051)
+- **How, each day:** (1) `.venv/bin/python src/p6_prepare.py` gets new recordings and makes drafts (train/dev only). (2) `.venv/bin/python src/transcribe_app.py`, open http://127.0.0.1:8765, enter your name, type. (3) `.venv/bin/python src/transcribe_app.py --status` shows progress.
+- **Human agreement on test:** `src/transcribe_app.py --export-test aditya friend`, then `src/compare_transcripts.py` on the two files. The page runs only on the owner's Mac, so the friend types there under their own name.
+- **Settling test clips (D-053):** after both have typed, choose the name `final`; the differing words are marked.
+- **Checks:** `src/test_p6.py`, `src/test_p6_app.py`. Transcripts live in `data/private/transcripts/` (never in git): back them up.
 - **Owner:** all clips (1,200 at 60 speakers; 960 at 48). Test (200 / 160) typed **by hand**, no model draft (≈ 1.5–2 min per clip ≈ 6 / 5 h). Train + dev (1,000 / 800) by **correcting a draft from model B** (≈ 0.8 min per clip ≈ 13 / 11 h).
 - **Friend:** the test clips (200 / 160), by hand, **independently** (≈ 6 / 5 h). Gives the human-agreement number for the paper.
 - **Tools:** `check_rules` on every line; `compare_transcripts.py` for owner vs friend on test.
 
-## P7 Freeze our data ⬜
+## P7 Freeze our data 🔄 (script ready 2026-12-25, D-052)
+- **How:** `.venv/bin/python src/p7_freeze.py` checks at any time and lists STOP / TO DO / LOOK (full private report: `data/private/p7_report.md`). When both STOP and TO DO are 0: `--freeze`. Later: `--verify`. Leak tests: `src/test_p7.py`.
 - Manifests, speaker-disjoint check, unseen-word leak check, statistics, file hashes. After this nothing changes.
 
 ---
@@ -107,8 +112,106 @@ Full list of analyses for the paper: `docs/analysis_plan.md`.
 - **Plan (D-024): use as much SPRING as the GPU budget allows, ideally train_full (208 h).** Train on 25 h too if time allows → "how much Stage 1 data" curve.
 - Select checkpoints on dev_heldout only.
 
-## P12–P15 ⬜
-- P12 A and B on our dev/test. P13 Stage 2 on our train → model C; model D; data-size curve (25/50/75/100 % of our train). P14 optional glossary prompt. P15 final test once, tables, paper.
+## P12–P17: from the finished dataset to the end of the project ⬜
+
+Expanded 2026-12-25. Paper writing is left out on purpose. Items marked **(proposed)** are extra ideas, not yet decisions.
+
+### Order and gates
+
+```
+record -> P6 transcribe -> P7 freeze -> P12 baselines (dev) -> P13 Stage 2 (train, pick on dev)
+       -> P14 extras (tuned on dev) -> LOCK everything -> P15 final test, once -> P16 analysis -> P17 wrap-up + demo
+```
+
+- **Gate 1, before P13:** all P7 leak checks pass.
+- **Gate 2, before P15:** the list of final systems, their settings and the planned comparisons are in `docs/decision_log.md`. After that nothing is tuned.
+- Transcribe while recording continues. Only the freeze needs everyone finished.
+
+### Still to build
+
+| Tool | Phase | Can start now? |
+|---|---|---|
+| ✅ Recorder export -> model-B drafts (train/dev only) + typing page with rule check | P6 | built 2026-12-25 |
+| ✅ Freeze script: manifests, leak checks, statistics, hashes | P7 | built 2026-12-25 |
+| `notebooks/p13_stage2.ipynb` + Stage 2 options in the trainer (start from a Stage 1 adapter, noise mixing) | P13 | yes, dry run on finished clips |
+| Glossary spelling-fixer | P14 | yes, tuned on dev only |
+| Noisy copies of the test clips (20 / 10 / 5 dB) | P15 | after the test noise is recorded |
+| Demo page | P17 | after P13 |
+
+### P12 Baselines on our data
+- **What:** run on our **dev** set: Whisper-Small (A), Medium, Turbo and IndicConformer without training; then the Stage 1 models B and Turbo+LoRA.
+- **Why:** gives the "before" numbers. The gap between B and C is the main result.
+- **Output:** dev table with WER, CER, civic-word error, acronym, number/code and looping rates.
+
+### P13 Stage 2 training
+Learning rate about 2e-4 or lower, up to about 15 epochs, dev check every epoch, stop after 3 checks without gain. Noise is mixed into train clips only.
+
+| Run | Starts from | Train data | Question |
+|---|---|---|---|
+| **C-small** (3 seeds if GPU allows) | B | all | main result: does our dataset help? |
+| **C-turbo** | Turbo + SPRING | all | does the gain hold for a stronger model? |
+| **D** | raw Whisper-Small | all | was SPRING training needed? |
+| C-small 25 % and 50 % | B | part of the speakers | would more recordings still help? |
+| C-small without noise mixing **(proposed)** | B | all | does the added noise help? |
+
+- **Forgetting check:** each chosen C model on SPRING `dev_heldout` against its Stage 1 parent.
+- **If C forgets SPRING (proposed):** mix some SPRING clips into Stage 2, or average the weights of B and C. Pick on dev.
+- **GPU guess:** 640 train clips are about 40 steps per epoch, so roughly 1 h per Small run and 2-4 h for Turbo. Confirm with a speed test.
+
+### P14 Extras (pick on dev; drop first if time is short)
+1. **Glossary spelling-fixer (do this one first):** replaces near-miss words with the closest glossary term, e.g. `PDF 502` -> `PDS-502`. No GPU. Report the fix rate **and** the harm rate.
+2. **Glossary prompt:** give the model 10-15 likely words before it listens. Report false insertions.
+3. The AI corrector and DoRA stay cut (one-month scope).
+
+**Why the fixer matters:** 17 words are kept out of training on purpose (D-022: TANGEDCO, EMIS, PDS-502, a-register, unemployment certificate in dev; 12 others in test). Stage 2 never sees them, so new schemes and codes need the glossary, not only more training.
+
+### P15 Final test (once)
+| Test set | Systems |
+|---|---|
+| Our test, all clips | A, Medium, Turbo, IndicConformer, B, Turbo+SPRING, C-small, C-turbo, D, best extra from P14 |
+| Our quiet test clips + noise at 20 / 10 / 5 dB | A, B, C-small, C-turbo |
+| SPRING `test_heldout` | B, Turbo+SPRING, C-small, C-turbo (A is done, R-007) |
+
+Every run goes in `logs/test_access_log.md` first, and every number in `results/result_metrics.md` as REPORTABLE.
+
+### P16 Analysis (no more training; details in `docs/analysis_plan.md`)
+**Core**
+1. Dataset description: hours, speakers, devices, English share, switch points, compared with SPRING.
+2. Human floor: owner vs friend on the test clips.
+3. Main table with speaker-resampling 95 % ranges and Holm correction.
+4. Civic words, acronyms, codes and numbers; **seen vs unseen** words.
+5. Noise: clean vs 20 / 10 / 5 dB, and the small real-noise set.
+6. Switch points and Tamil endings after English words.
+7. Data-size curve and forgetting check.
+8. About 150 errors from A, B and C labelled by hand, plus 5-10 worked examples.
+9. Speed, memory and model size.
+
+**Extra (proposed, all cheap)**
+- **Did speakers copy the example sentence?** Word overlap of each transcript with its card's example, and WER for low vs high overlap (risk noted in D-042).
+- **Per-speaker WER:** is one difficult voice driving the average?
+- **By device:** phone, laptop, Bluetooth (descriptive; few speakers per group).
+- **What did Stage 2 fix?** Count words wrong in B and right in C, and the reverse, by word type.
+- **Task view:** share of clips where *every* code and number is right. This is closer to what an e-Sevai operator needs than WER.
+- **Human rating study** (D-045, D-046), only if raters are available.
+
+### P17 Wrap-up
+- **Demo (proposed):** a small local page: speak -> transcript -> civic words and codes highlighted, with A, B and C side by side. Useful for the viva.
+- Dataset package: only speakers who agreed to public release, no names, with a data card. Model card for C.
+- Clean repository, one command per table and figure, final `CONTEXT.md`.
+- Then the paper (not planned here).
+
+### Time plan (proposed; works back from the SLT-Eval deadline 2027-01-22, if sir confirms it)
+
+| Dates | Recording and typing | Models |
+|---|---|---|
+| Dec 26 - Jan 5 | test speakers first, then dev, then train; type transcripts daily | build P6, P7, P13 tools; dry run |
+| Jan 6 - 9 | finish typing, friend's test copy, freeze (P7) | P12 on dev |
+| Jan 10 - 13 | manual spot checks | P13 runs, P14 fixer |
+| Jan 14 - 15 | | lock, final test (P15) |
+| Jan 16 - 18 | label 150 errors | P16 analysis, P17 demo |
+
+**Recordings on 2026-12-25, core slots:** test 0 of 8, dev 5 of 8, train 2 of 32 (SPK_031 started). 41 left.
+**If time runs short:** all 8 test speakers and at least 18 train speakers (the 30-speaker minimum in `CONTEXT.md` section 7). Cut train first, never test.
 
 ---
 

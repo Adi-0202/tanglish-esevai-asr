@@ -7,7 +7,9 @@
 > 4. Any decision (what, why, date) also goes into `docs/decision_log.md`.
 > 5. Git: commits are made by the owner only. **Never add Claude/AI as author or co-author** (no `Co-Authored-By` lines).
 
-Last updated: 2026-12-02 (session 4, Claude Code)
+Last updated: 2026-12-28 (handoff file for Claude + Codex)
+
+> **New model?** Read `HANDOFF.md` first: the full guide to the project, rules, file map, progress and what is pending.
 
 ---
 
@@ -148,6 +150,8 @@ Legend: [ ] not started, [~] in progress, [x] done
 
 ## 10. Current status
 
+**2026-12-28:** Stage 1 finished (B = Small+LoRA, dev_heldout WER 35.79; Turbo+LoRA 33.65). Recordings: 16 of 48 core speakers done and checked (dev 7/8: SPK_012-018; train 9/32: 021-024, 029-033; **test 0/8**). Transcripts typed: 0 (325 model-B drafts ready). P6 typing page and P7 freeze script built; P13 Stage 2 notebook not built yet. Older status below is history.
+
 **P0, P1, P2 done** (guide v1.0, glossary v1 + unseen words frozen, commit `9c81d49`). **P8 done: SPRING on Kaggle (`adityasuresh1010/spring-inx-tamil-flac`).** `ROADMAP.md` = step-by-step guide for the whole project.
 
 - Size: **target 60 speakers, minimum 48** (D-027). Speaker sheet: 60 slots, first 48 = complete core 32/8/8. Cards: 600 (train 400, dev 100, test_main 70, test_unseen 30), all leak checks pass.
@@ -157,6 +161,8 @@ Legend: [ ] not started, [~] in progress, [x] done
 - Stage 1 plan: as much SPRING as possible, target all 208 h (D-024); speed test on 10 h first.
 
 ## 11. Next actions (in order)
+
+**Current (2026-12-25):** full plan from finished dataset to project end = `ROADMAP.md` P12-P17 (paper excluded; dates and items marked "proposed" wait for the owner's OK). First: (a) owner records the 8 test speakers next, on phones; (b) ✅ P6 typing tool built (ROADMAP P6): owner types the finished speakers; ✅ P7 freeze script built (run it after every typing day); next to build: the P13 Stage 2 notebook. Older items below are history.
 
 0. **Now (2026-12-14), before own data arrives:** Stage 2 from both B and Turbo (D-049). Model side: build the P13 Stage 2 notebook (start from a Stage 1 adapter, train on e-Sevai train, pick by e-Sevai dev, forgetting check on SPRING) and test it on pilot clips; build the recorder-export -> manifest + model-B draft tool for P6. Owner side: recordings, card review, recorder deploy.
 
@@ -190,6 +196,21 @@ Legend: [ ] not started, [~] in progress, [x] done
 Scope cuts for 1 month: no DoRA, 1 seed (3 seeds only for model C if time), no LLM corrector; Path 1 only as a cheap inference-time glossary prompt if time is left.
 
 ## 13. Session log (newest first)
+
+- **2026-12-28 (handoff for Claude + Codex, D-054):** owner now works in T3 Code and switches models. New `HANDOFF.md` (full guide: project, rules, file map, external storage, progress step by step, current state, pending work with gates, expected outcome, pitfalls, end-of-session checklist) and `AGENTS.md` (Codex's copy of the CLAUDE.md rules). Claude memory notes (explain each step, record results, SPK_031 keep) copied into HANDOFF.md so Codex sees them. Fixed stale header/status here and the HF-Space wording in ROADMAP P5. No new results.
+
+- **2026-12-27 (SPK_033 checked, R-030):** 20/20 usable, nothing to redo. Rough voice comparison: no two speaker numbers sound like the same person. New `src/check_speaker.py` (run after `src/p6_prepare.py`; `--pieces` for doubtful clips; refuses test speakers). 16 speakers have 20 clips (7 dev, 9 train); no test speaker yet.
+- **2026-12-27 (SPK_016, 021, 024, 031 checked, R-029):** 80/80 usable; SPK_016 clip 20 and SPK_021 clip 8 were redone the same evening and are right now. Listen: SPK_024 clips 5 (EMP-503) and 6 (TN-67535-12569), SPK_031 clip 3 (REV-104). **SPK_031 note (owner, 2026-12-27): keep all 20 clips as they are, no redo needed; phone-like sound is known; type clip 3 as spoken.** 15 speakers have 20 clips (dev 012-018; train 021-024, 029-032), all checked; no test speaker yet.
+- **2026-12-27 (SPK_023 checked, R-028):** 20/20 usable after clips 13, 14 and 17 were redone; nothing left to do. Example sentences for SPK_023 in `data/cards/examples/SPK_023_examples.md`. SPK_022/031: keep for now, redo at the end only if time allows.
+- **2026-12-25 (roadmap):** ROADMAP.md P12-P17 written: gates, runs, extras, final test list, analyses, time plan. 
+- **2026-12-25 (P6 tool):** `src/p6_prepare.py` (fetch + model-B drafts), `src/transcribe_app.py` + `.html` (typing page), tests `src/test_p6.py`, `src/test_p6_app.py` (D-051). No real transcripts typed yet.
+- **2026-12-26 (SPK_015 checked, R-025):** 20/20 usable, nothing to redo. SPK_032 checked (R-026): 20/20 usable, no held-out word heard. SPK_022 checked (R-027): words fine, but telephone-like narrow sound, as in all 3 of vivethasri's speakers (014, 022, 031). Before that collector records more: fix the mic, one test clip, check. Redoing 022/031 is preferred if easy; otherwise keep them. SPK_032's device is entered as Android phone but it was a Mac (owner to confirm and correct). SPK_031 not redone yet (Bluetooth-type sound on all 20). Some card stories do not fit their service (e.g. DV05-09): offered the owner a check of unrecorded cards.
+- **2026-12-25 (glossary coverage, R-024):** all 241 words are on the cards; 185 on the 160 clips recorded so far (SPK_031 now has 20 clips). `src/glossary_coverage.py` re-counts at any time.
+- **2026-12-25 (P7 script + new typing page):** `src/p7_freeze.py`, `src/test_p7.py` (D-052); typing page restyled like the recorder, `final` mode for test differences (D-053). First check run: STOP 0, 49 TO DO lines (nothing typed yet). Open: keep the typing page on the Mac or put it online (owner decides).
+
+- **2026-12-25 (recordings check):** 7 speakers complete (dev 012, 013, 014, 017, 018; train 029, 030), 140 clips. New five checked (R-023): all usable. To redo: SPK_018 clip 17 (103/9B heard, card 313/9B) and still SPK_012 clip 8. SPK_014 and the first 3 clips of SPK_031 have Bluetooth-type sound: disconnect Bluetooth and restart 031. SPK_011 and SPK_021 are registered without clips. No test speaker recorded yet.
+
+- **2026-12-19 (pilot check):** SPK_012 (dev) checked (R-021): audio good on 20/20, cards right; clip 8 probably says 53/67 instead of 53/6A (owner listens, re-records). Examples used as a base in about 9 clips: open them only when stuck. SPK_013 (dev, R-022): all 20 usable, must-say 10/10, but the laptop removes background sound, so clips 14-20 (labelled noisy) are not really noisy. Open: make test speakers record on a phone.
 
 - **2026-12-15 (noise plan, D-050):** Train/dev speakers record all 20 clips quiet; only test speakers do clips 14-20 with real noise in the same building (56 core clips). Other noise is added by software (train in Stage 2; test at 20/10/5 dB). Card lists, recorder, collection guide, analysis plan updated; cards and order unchanged. Owner: push + redeploy recorder, record background noise (guide section 5), separate files for train and test. P13 must include noise mixing.
 

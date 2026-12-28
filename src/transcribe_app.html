@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tanglish Transcripts</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>
+/* only what the recorder's style.css does not have */
+#text{min-height:210px;font-family:var(--tamil);font-size:20px;line-height:1.8;padding:14px 16px}
+.tile .bar{width:100%}
+.toast:not(.show){visibility:hidden}
+.dot.again{background:var(--bad);color:#fff}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.tools select{width:auto;min-height:34px;padding:4px 10px;font-size:14px;border-radius:10px}
+.keys{font-size:12px;color:var(--muted);margin:0}
+.keys kbd{font:inherit;font-weight:700;color:var(--ink-2)}
+.both{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:10px}
+.both p{font-family:var(--tamil);font-size:18px;line-height:1.7;margin:2px 0 8px}
+.both mark{background:#fde68a;border-radius:4px;padding:0 3px}
+.side .check{margin-top:14px}
+</style>
+</head>
+<body>
+<header class="topbar" id="topbar" hidden>
+  <a class="brand" href="#" id="home"><span class="logo">✍️</span><span class="brand-text"><b>Tanglish Transcripts</b><small>e-Sevai speech project</small></span></a>
+  <div class="who"><span class="avatar" id="avatar"></span><span class="who-name" id="whoName"></span><button class="btn ghost sm" id="switch" type="button">Change name</button></div>
+</header>
+<main id="app"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const $=(s,e=document)=>e.querySelector(s),app=$("#app");
+const PEOPLE=[["aditya","Owner"],["friend","Types the test clips"],["ashwin","Collector"],["divya","Collector"],["vivethasri","Collector"],["final","Settle test differences"]];
+const SPLIT={test:"Test",dev:"Dev",train:"Train"},HOW={test:"Type by ear",dev:"Correct the draft",train:"Correct the draft"};
+let who="",list=[],cur=null,heard=false,dirty=false,timer=0,seen=0,busy=false;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let tt;function toast(m,k=""){const t=$("#toast");t.textContent=m;t.className="toast show "+k;clearTimeout(tt);tt=setTimeout(()=>t.className="toast",3200)}
+async function api(u,b){const r=await fetch(u,b?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}:{});const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.detail||"Error "+r.status);return j}
+const isDone=c=>c.state==="done"||c.state==="unsure",open=c=>c.state==="todo"||c.state==="again";
+const leave=()=>!dirty||confirm("Leave this clip without saving?");
+const guard=f=>async(...a)=>{try{await f(...a)}catch(e){toast(e.message,"bad")}};
+
+function login(){document.body.className="login";$("#topbar").hidden=true;cur=null;
+ app.innerHTML=`<div class="login-wrap"><div class="login-card"><div class="logo">✍️</div><h1>Tanglish Transcripts</h1><p class="sub">Who is typing today?</p>
+ <div class="people">${PEOPLE.map(([n,d])=>`<button class="person" type="button" data-n="${n}"><span class="avatar">${n[0]}</span><span><span class="n">${n}</span><small>${d}</small></span></button>`).join("")}</div>
+ <div class="login-foot">Always use your own name. Test clips are typed alone by two people.</div></div></div>`;
+ app.querySelectorAll(".person").forEach(b=>b.onclick=guard(async()=>{who=b.dataset.n;try{sessionStorage.who=who}catch(_){}await home()}))}
+
+function frame(){document.body.className="";$("#topbar").hidden=false;$("#avatar").textContent=who[0];$("#whoName").textContent=who}
+
+async function home(){list=await api("/api/clips?who="+who);cur=null;dirty=false;frame();scrollTo(0,0);
+ const n=list.filter(isDone).length,sec=list.filter(isDone).reduce((a,c)=>a+c.dur,0),by={};
+ list.forEach(c=>(by[c.speaker]??=[]).push(c));const next=list.find(open);
+ const stat=(k,v,s="")=>`<div class="stat"><div class="k">${k}</div><div class="v">${v} <small>${s}</small></div></div>`;
+ app.innerHTML=`<div class="page-head"><div><h1>${who==="final"?"Settle test clips":"Transcripts"}</h1><p>${who==="final"?"Clips that two people have typed. Choose the correct text.":"Listen, type exactly what was said, save."}</p></div>
+ ${next?`<button class="btn primary" id="go" type="button">${n?"Continue":"Start"} typing</button>`:""}</div>
+ <div class="stats">${stat("Typed",n,"of "+list.length)}${stat("Minutes typed",(sec/60).toFixed(1))}${stat("Listen again",list.filter(c=>c.state==="unsure").length)}${stat("Recorded again",list.filter(c=>c.state==="again").length)}</div>
+ ${["test","dev","train"].map(s=>{const sp=Object.entries(by).filter(([,c])=>c[0].split===s);return sp.length?`<div class="section-title">${SPLIT[s]} · ${HOW[s]}</div><div class="tiles">${sp.map(([id,c])=>{const d=c.filter(isDone).length;return`<button class="tile ${s} ${d===c.length?"done":""}" type="button" data-s="${id}"><span class="top"><span class="id">${id}</span><span class="badge ${s}">${SPLIT[s]}</span></span><span class="bar ${d===c.length?"ok":""}"><i style="width:${100*d/c.length}%"></i></span><span class="foot"><span class="status-pill ${d===c.length?"done":d?"recording":""}">${d===c.length?"Done":d?"Typing":"Not started"}</span><span>${d} / ${c.length}</span></span></button>`}).join("")}</div>`:""}).join("")}
+ ${list.length?"":`<div class="empty-state">${who==="final"?"No test clip has been typed by two people yet.":"No recordings on this Mac yet. Run src/p6_prepare.py first."}</div>`}`;
+ if(next)$("#go").onclick=guard(()=>clip(next.id));
+ app.querySelectorAll(".tile").forEach(t=>t.onclick=guard(()=>{const c=by[t.dataset.s];return clip((c.find(open)||c[0]).id)}))}
+
+/* words that the two typists wrote differently */
+function marked(a,b){const x=a.split(" "),y=b.split(" "),L=Array.from({length:x.length+1},()=>Array(y.length+1).fill(0));
+ for(let i=x.length-1;i>=0;i--)for(let j=y.length-1;j>=0;j--)L[i][j]=x[i]===y[j]?1+L[i+1][j+1]:Math.max(L[i+1][j],L[i][j+1]);
+ let i=0,j=0,o=[];while(i<x.length){if(j<y.length&&x[i]===y[j]){o.push(esc(x[i]));i++;j++}else if(j<y.length&&L[i][j+1]>=L[i+1][j])j++;else o.push(`<mark>${esc(x[i++])}</mark>`)}return o.join(" ")}
+
+async function clip(id){if(!leave())return;const c=await api("/api/clip/"+id+"?who="+who);clearTimeout(timer);cur=c;heard=!!c.saved_by;dirty=false;frame();
+ const spk=id.slice(0,7),mine=list.filter(x=>x.speaker===spk),both=Object.entries(c.both||{});
+ const info=c.locked?"Settled and locked":c.saved_by?"Typed by "+c.saved_by:c.both?"Listen, then choose or write the correct text":c.split==="test"?"No draft: type what you hear":c.has_draft?"Model draft: it has mistakes, check every word":"No draft yet";
+ app.innerHTML=`<button class="back" id="back" type="button">← All speakers</button>
+ <div class="rec-head"><div class="t">${spk} <small>clip ${+id.slice(-2)}</small></div><span class="badge ${c.split}">${SPLIT[c.split]}</span></div>
+ <div class="strip">${mine.map(x=>`<button type="button" class="dot ${{done:"saved",unsure:"warned",again:"again"}[x.state]||""} ${x.id===id?"cur":""}" data-c="${x.id}" title="${{todo:"Not typed",done:"Typed",unsure:"Listen again later",again:"Recorded again: type it again"}[x.state]}">${+x.id.slice(-2)}</button>`).join("")}</div>
+ <div class="rec-layout"><div class="prompt"><div class="ph"><span class="cid">${esc(info)}</span><span class="cid">${c.dur.toFixed(1)} s</span></div><div class="pb">
+ <audio id="audio" controls preload="auto" src="/api/audio/${id}?t=${encodeURIComponent(c.rec)}"></audio>
+ <div class="tools"><button class="btn light sm" id="rew" type="button">Back 2 s</button><select id="speed" aria-label="Playing speed"><option value="1">Normal speed</option><option value="0.8">Slower (0.8)</option><option value="0.65">Slowest (0.65)</option></select></div>
+ ${both.map(([n,t],i)=>`<div class="both"><span class="lbl">${esc(n)}</span><p>${marked(t,both[1-i]?.[1]??t)}</p><button class="btn light sm use" type="button" data-i="${i}">Use this text</button></div>`).join("")}
+ <label class="lbl" for="text">What was said</label><textarea id="text" spellcheck="false" ${c.locked?"readonly":""}></textarea>
+ <div class="tools"><button class="btn light sm" id="unk" type="button">Unclear word</button><button class="btn light sm" id="tidy" type="button">Fix spacing and punctuation</button></div>
+ <p class="keys"><kbd>Ctrl+Space</kbd> play or pause · <kbd>Ctrl+J</kbd> back 2 s · <kbd>Ctrl+U</kbd> unclear word · <kbd>Ctrl+Enter</kbd> save</p></div></div>
+ <div class="rec-side side"><div class="panel"><div id="probs"></div><label class="check"><input type="checkbox" id="unsure"><span><b>Listen again later</b><small>Saves the text and marks the clip yellow</small></span></label>
+ <div class="field"><label for="note">Note (optional)</label><input type="text" id="note"></div><button class="btn primary block" id="save" type="button">Save and next</button></div>
+ ${c.words?`<details class="idea panel"><summary>Card words (for spelling only)</summary><p class="lbl">Words</p><div class="words">${c.words.split("|").map(w=>`<span class="word">${esc(w.trim())}</span>`).join("")}</div>${c.must_say?`<p class="lbl">Must say</p><div class="must">${c.must_say.split("|").map(w=>`<span class="word">${esc(w.trim())}</span>`).join("")}</div>`:""}<small>Type what was really said, even if it differs from the card.</small></details>`:""}</div></div>`;
+ $("#text").value=c.text;$("#unsure").checked=c.unsure;$("#note").value=c.note;$("#save").disabled=c.locked;
+ const a=$("#audio");let sp="1";try{sp=sessionStorage.speed||"1"}catch(_){}$("#speed").value=sp;a.onloadedmetadata=()=>{a.playbackRate=+($("#speed")?.value||1)};a.onended=()=>{heard=true};
+ $("#speed").onchange=()=>{a.playbackRate=+$("#speed").value;try{sessionStorage.speed=$("#speed").value}catch(_){}};
+ $("#back").onclick=guard(async()=>{if(leave())await home()});$("#rew").onclick=rew;$("#unk").onclick=()=>insert("<unk> ");$("#save").onclick=save;
+ $("#text").oninput=edited;$("#note").oninput=$("#unsure").onchange=()=>{dirty=true};
+ $("#tidy").onclick=guard(async()=>{if(cur.locked)return;$("#text").value=(await api("/api/check",{id:cur.id,text:$("#text").value})).tidy;edited()});
+ app.querySelectorAll(".dot").forEach(d=>d.onclick=guard(()=>clip(d.dataset.c)));app.querySelectorAll(".use").forEach(b=>b.onclick=()=>{$("#text").value=both[b.dataset.i][1];edited()});
+ $(".dot.cur")?.scrollIntoView({block:"nearest",inline:"center"});await check()}
+
+async function check(){const n=++seen,id=cur.id,text=$("#text").value;const r=await api("/api/check",{id,text});if(n!==seen||cur?.id!==id)return;
+ const ul=(k,h,a)=>a.length?`<div class="result ${k}"><b>${h}</b><ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:"";
+ $("#probs").innerHTML=!text.trim()?`<div class="result warn"><b>Nothing typed yet</b></div>`:ul("bad","Writing rules to fix",r.problems)+ul("warn","Check the card value",r.hints)||`<div class="result ok"><b>Writing rules look fine</b></div>`}
+function edited(){dirty=true;clearTimeout(timer);timer=setTimeout(guard(check),300)}
+function rew(){const a=$("#audio");a.currentTime=Math.max(0,a.currentTime-2)}
+function insert(t){if(cur.locked)return;const a=$("#text");a.focus();if(a.selectionStart&&!/\s/.test(a.value[a.selectionStart-1]))t=" "+t;a.setRangeText(t,a.selectionStart,a.selectionEnd,"end");edited()}
+async function save(){if(!cur||cur.locked||busy)return;if(!heard)return toast("Listen to the clip to the end first.","bad");busy=true;$("#save").disabled=true;
+ try{const id=cur.id;await api("/api/save",{who,id,rec:cur.rec,text:$("#text").value,unsure:$("#unsure").checked,note:$("#note").value,listened:heard});dirty=false;
+ list=await api("/api/clips?who="+who);const i=list.findIndex(c=>c.id===id),nx=[...list.slice(i+1),...list.slice(0,i)].find(open);
+ if(nx)await clip(nx.id);else await home();toast(id+" saved","ok")}catch(e){toast(e.message,"bad")}finally{busy=false;if($("#save"))$("#save").disabled=!!cur?.locked}}
+$("#home").onclick=e=>{e.preventDefault();if(leave())guard(home)()};
+$("#switch").onclick=()=>{if(!leave())return;dirty=false;try{delete sessionStorage.who}catch(_){}login()};
+document.onkeydown=e=>{if(!e.ctrlKey||!cur)return;const f={Space:()=>{const a=$("#audio");a.paused?a.play():a.pause()},KeyJ:rew,KeyU:()=>insert("<unk> "),Enter:save}[e.code];if(f){e.preventDefault();f()}};
+onbeforeunload=e=>{if(dirty)e.preventDefault()};
+try{who=sessionStorage.who||""}catch(_){}
+PEOPLE.some(p=>p[0]===who)?guard(home)():login();
+</script>
+</body>
+</html>
