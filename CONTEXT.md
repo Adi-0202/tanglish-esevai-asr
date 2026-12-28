@@ -162,7 +162,7 @@ Legend: [ ] not started, [~] in progress, [x] done
 
 ## 11. Next actions (in order)
 
-**Current (2026-12-28):** ✅ P13 built (`src/p13_prepare.py`, `notebooks/p13_stage2.ipynb`, Stage 2 options in `src/train_stage1.py`; D-055). **Owner decision (2026-12-28): no Kaggle runs (not even the dry run) until at least the 48 core speakers are recorded**; then upload the P13 data and run the notebook. Until then: only building and planning (no GPU). Recording priority unchanged: 8 test speakers first.
+**Current (2026-12-28):** ✅ P13 built (`src/p13_prepare.py`, `notebooks/p13_stage2.ipynb`, Stage 2 options in `src/train_stage1.py`; D-055). **Owner decision (2026-12-28): no Kaggle runs (not even the dry run) until at least the 48 core speakers are recorded**; then upload the P13 data and run the notebook. Until then: only building and planning (no GPU). Recording priority unchanged: 8 test speakers first. Built since: glossary fixer (D-056), P12 notebook, P15 noisy test copies (D-057), P16 analysis scripts (D-058).
 
 **Earlier (2026-12-25):** full plan from finished dataset to project end = `ROADMAP.md` P12-P17 (paper excluded; dates and items marked "proposed" wait for the owner's OK). First: (a) owner records the 8 test speakers next, on phones; (b) ✅ P6 typing tool built (ROADMAP P6): owner types the finished speakers; ✅ P7 freeze script built (run it after every typing day); next to build: the P13 Stage 2 notebook. Older items below are history.
 
@@ -198,6 +198,8 @@ Legend: [ ] not started, [~] in progress, [x] done
 Scope cuts for 1 month: no DoRA, 1 seed (3 seeds only for model C if time), no LLM corrector; Path 1 only as a cheap inference-time glossary prompt if time is left.
 
 ## 13. Session log (newest first)
+
+- **2026-12-28 (P16 analysis scripts, D-058):** `src/p16_dataset.py` (dataset description: size, speakers, audio, language vs SPRING, civic words, card use + example copying; writes per-clip info), `src/p16_results.py` (`table` with civic seen/unseen, codes, acronyms, switch points, endings, loops + "all codes right" task view; `compare` = paired speaker bootstrap + Holm; `breakdown`; `fixed` = what Stage 2 fixed / broke by word type; `noise`), `src/p16_error_sheet.py` (blind sheet of ~150 error pieces from A/B/C, `tally`, worked examples). `src/test_p16.py` on made-up score files: ALL OK. Checked on SPRING dev score files: table numbers equal the saved summaries (B WER 35.79, English accuracy 81.87, ending error 32.93); outputs went to a temp folder, nothing reported. `p16_dataset.py --preview` on the 16 recorded speakers works (draft labels, never reported). Nothing big left to build before the data.
 
 - **2026-12-28 (noisy test copies, D-057):** `src/p15_noisy_test.py` builds the private P15 test package (all test clips; quiet clips clean + test noise at 20/10/5 dB; real-noise clips) with one fixed noise stretch per clip; mixing moved to `src/noise_mix.py` (shared with training). `src/test_p15.py` on made-up audio: SNR of saved files exact, repeatable, same stretch at every level, no clipping, refuses train noise / changed or unfrozen test / existing output. Trainer re-checked with noise. No real test data read. Next to build: P16 analysis scripts.
 

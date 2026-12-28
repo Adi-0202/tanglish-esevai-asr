@@ -69,7 +69,7 @@ These come from `CLAUDE.md` (Claude reads it), `AGENTS.md` (Codex reads it) and 
 5. **Record every result** in `results/result_metrics.md`: new entry R-xxx (newest first) + one line in its index table:
    what was run, on which data, the numbers, what they mean in plain words, where raw files are, and a tag
    (REPORTABLE / DEV / CHECK / DATA). **Copy numbers from saved files only, never from memory.**
-6. **Decisions** go in `docs/decision_log.md` (next free ID: **D-058**). Never delete an entry; a change is a new entry that refers to the old one.
+6. **Decisions** go in `docs/decision_log.md` (next free ID: **D-059**). Never delete an entry; a change is a new entry that refers to the old one.
 7. **Frozen things — do not change:** writing rules v1.0 (`docs/transcription_guide.md`, D-021), glossary v1 + the 17
    unseen words (D-022), metric definitions and decoding (D-035: language `ta`, beam 5, max 225 tokens), cards of
    already-recorded speakers (D-028).
@@ -140,6 +140,7 @@ These come from `CLAUDE.md` (Claude reads it), `AGENTS.md` (Codex reads it) and 
   `p13_prepare.py` (Stage 2 data folder for Kaggle; `--dryrun` = draft labels),
   `transcribe_app.py` + `transcribe_app.html` (typing page, http://127.0.0.1:8765), `p7_freeze.py` (leak checks + freeze).
 - **P15:** `p15_noisy_test.py` (test package + noisy copies at 20/10/5 dB, D-057; mixing in `noise_mix.py`), test `test_p15.py`.
+- **P16:** `p16_dataset.py` (dataset description; `--preview` on recordings so far), `p16_results.py` (table / compare / breakdown / fixed / noise from `results/scores/*.utts.tsv` -> `results/p16/`), `p16_error_sheet.py` (blind error sheet, tally, worked examples; D-058), test `test_p16.py`.
 - **P14 extras:** `glossary_fix.py` (glossary spelling-fixer, D-056; `--ref` gives helped/hurt), test `test_glossary_fix.py`.
 - **Rating study (optional):** `rating_sheet.py`, `metric_agreement.py`.
 - **Tests:** `test_p9.py`, `test_p6.py`, `test_p6_app.py`, `test_p7.py` — run them after touching the related code.
@@ -210,7 +211,7 @@ Phases: Lane A = our dataset, Lane B = models. ✅ done · 🔄 in progress · �
 | 4 | model | after each new speaker: `p6_prepare.py` then `check_speaker.py SPK_xxx` → new R-entry (CHECK) | test speakers: do **not** run check_speaker (it refuses) |
 | 5 | owner (+ friend for test) | type transcripts daily in the typing page; friend types test clips independently | `transcribe_app.py`; status `--status` |
 | 6 | owner (+ model reads the zip) | ✅ P13 notebook built (D-055). **Owner rule: no Kaggle runs until the 48 core speakers are recorded.** Then: `src/p13_prepare.py --dryrun`, upload `data/private/p13_upload_dryrun` as a private Kaggle dataset, run `notebooks/p13_stage2.ipynb` with `DRYRUN = True`, `RUN = "C-small"`: baseline → speedtest → train → evaluate; check `p13_results.zip` | dry-run numbers use draft labels: never report them |
-| 7 | model | ✅ glossary spelling-fixer built (D-056, R-031). ✅ P12 notebook and ✅ P15 noisy test copies (D-057) built. Next build (no GPU): P16 analysis scripts | ROADMAP "Still to build" |
+| 7 | model | ✅ glossary spelling-fixer built (D-056, R-031). ✅ P12 notebook and ✅ P15 noisy test copies (D-057) built. ✅ P16 analysis scripts built (D-058). Nothing big left to build before the data; next: demo page (P17) or paper skeleton if the owner wants | ROADMAP "Still to build" |
 
 ### 7.2 After recording + typing (P7 → P17), with gates
 
@@ -292,7 +293,7 @@ train/dev.
 1. `CONTEXT.md`: update "Last updated", section 9 phase checklist, section 10 current status, section 11 next actions,
    section 12 open questions, and add a **Session log** entry at the top of section 13 (date, what was done, which R/D IDs).
 2. `ROADMAP.md`: update status marks (✅ 🔄 ⬜) and the recordings line.
-3. `docs/decision_log.md`: any new decision (next ID D-058).
+3. `docs/decision_log.md`: any new decision (next ID D-059).
 4. `results/result_metrics.md`: any new number (next ID R-032), with the index line.
 5. `logs/test_access_log.md`: any test-split run.
 6. Update section 6 ("Where we are right now") and 7 of **this file** if the big picture changed.

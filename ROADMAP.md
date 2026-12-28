@@ -137,6 +137,7 @@ record -> P6 transcribe -> P7 freeze -> P12 baselines (dev) -> P13 Stage 2 (trai
 | ✅ Glossary spelling-fixer `src/glossary_fix.py` (D-056, R-031) | P14 | built 2026-12-28; fix/harm on e-Sevai dev after P6 |
 | ✅ P12 baselines notebook `notebooks/p12_esevai_baselines.ipynb` (zero-shot + Stage 1 on our dev, with and without fixer) | P12 | built 2026-12-28; runs after the 48 speakers + freeze |
 | ✅ Noisy copies of the test clips (20 / 10 / 5 dB): `src/p15_noisy_test.py` + `src/test_p15.py` (D-057) | P15 | built 2026-12-28; run once at P15, after the lock and the test-noise recording |
+| ✅ P16 analysis scripts: `src/p16_dataset.py` (dataset description + per-clip info), `src/p16_results.py` (main table, planned comparisons, breakdowns, what Stage 2 fixed, noise), `src/p16_error_sheet.py` (blind sheet for ~150 hand-labelled errors + worked examples), test `src/test_p16.py` (D-058) | P16 | built 2026-12-28; `p16_dataset.py --preview` works on recordings so far (never reported) |
 | Demo page | P17 | after P13 |
 
 ### P12 Baselines on our data
@@ -191,6 +192,13 @@ Every run goes in `logs/test_access_log.md` first, and every number in `results/
 7. Data-size curve and forgetting check.
 8. About 150 errors from A, B and C labelled by hand, plus 5-10 worked examples.
 9. Speed, memory and model size.
+
+**How (scripts, D-058):** after the P7 freeze run `src/p16_dataset.py` (item 1; writes `results/dataset_description.md`
+and the per-clip info `data/private/p16/clip_info.tsv`). After scoring, `src/p16_results.py`: `table` (items 3, 4, 6 +
+"all codes right"), `compare --pairs` (95 % ranges + Holm over the planned pairs), `breakdown` (speaker, device, gender,
+room, clip length, English share, example copying), `fixed --before B --after C` (what Stage 2 fixed and broke), `noise`
+(item 5). Human floor (item 2) = `src/score.py` with the friend's typed text as the "system". Item 8:
+`src/p16_error_sheet.py make` -> label `data/private/p16/error_sheet.tsv` -> `tally`; `examples` drafts worked examples.
 
 **Extra (proposed, all cheap)**
 - **Did speakers copy the example sentence?** Word overlap of each transcript with its card's example, and WER for low vs high overlap (risk noted in D-042).
