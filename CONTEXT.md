@@ -7,7 +7,7 @@
 > 4. Any decision (what, why, date) also goes into `docs/decision_log.md`.
 > 5. Git: commits are made by the owner only. **Never add Claude/AI as author or co-author** (no `Co-Authored-By` lines).
 
-Last updated: 2026-12-28 (handoff file for Claude + Codex)
+Last updated: 2026-12-28 (all code built; waiting for recordings)
 
 > **New model?** Read `HANDOFF.md` first: the full guide to the project, rules, file map, progress and what is pending.
 
@@ -131,10 +131,10 @@ Legend: [ ] not started, [~] in progress, [x] done
 - [x] **P1 Writing rules** (Step 2): `docs/transcription_guide.md` with 20 solved examples; agreement test with friend; freeze
 - [x] **P2 Glossary** (Step 3): 150 to 300 civic words with source + date; pick 12 `test_unseen` + 5 `dev_unseen`; freeze
 - [x] **P3 Dataset design** (Step 4): 60 slots (48 core minimum) in `data/speaker_sheet.csv`; `docs/data_collection_guide.md` (D-027)
-- [~] **P4 Cards** (Step 5): 600 cards generated, leak checks pass (`results/card_checks.md`, D-028); **waiting: owner review of templates + friend tries 10 cards aloud**
-- [~] **P5 Recorder + pilot + collection** (Step 6): recorder v2 built + tested locally (`app/recorder/`, FastAPI + custom UI, 4 logins, 60-slot dashboard, details form, CSV/zip exports; D-031, D-032); waiting: owner deploys to HF Docker Space, pilot 5 dev speakers
-- [ ] **P6 Transcription** (Step 11): test by hand (both), dev/train via Whisper draft; progress sheet; human-agreement WER
-- [ ] **P7 Freeze data** (Step 12): manifests, leak checks, statistics, hashes
+- [x] **P4 Cards** (Step 5): 600 cards, leak checks pass (`results/card_checks.md`, D-028/029); in use since recording started
+- [~] **P5 Recorder + collection** (Step 6): recorder live on Render (D-032, D-033); **16 of 48 core speakers recorded and checked** (dev 7/8, train 9/32, test 0/8); background noise files not recorded yet
+- [~] **P6 Transcription** (Step 11): typing page + model-B drafts built (`src/transcribe_app.py`, `src/p6_prepare.py`); 325 drafts ready, **0 typed**; test typed by ear by owner and friend separately
+- [~] **P7 Freeze data** (Step 12): script built (`src/p7_freeze.py`); runs after typing
 
 **Lane B: models (runs in parallel with Lane A)**
 - [x] **P8 SPRING-INX prep** (Step 7): cut clips from `segments`, 16 kHz mono; light cleaning; subset 10 h first; held-out test list; boundary check; ending list
@@ -143,14 +143,17 @@ Legend: [ ] not started, [~] in progress, [x] done
 - [x] **P11 Stage 1 training** (Step 9, done 2026-12-08): train_full, single clips, 3 epochs (D-040/041); model B dev_heldout WER **35.79** vs 111.92 zero-shot (R-010, R-011). Adapter in HF `Adi-0202/tanglish-s1-train-full-single`
 
 **After collection**
-- [ ] **P12 Baselines on custom dev/test** (Step 13)
-- [ ] **P13 Stage 2 + model D + data-size curve** (Step 14)
-- [ ] **P14 (optional) Path 1 glossary prompt, Path 2 spelling fixer** (Steps 15, 16)
-- [ ] **P15 Final evaluation, analysis, paper** (Steps 17, 18)
+All tools below are **built and tested**; none has run on real e-Sevai data yet (owner rule: no Kaggle until 48 core speakers).
+- [ ] **P12 Baselines on our dev** (Step 13): `notebooks/p12_esevai_baselines.ipynb` built (+ fixer and prompt variants)
+- [ ] **P13 Stage 2 + model D + data-size curve** (Step 14): `notebooks/p13_stage2.ipynb`, `src/p13_prepare.py` built (D-055)
+- [ ] **P14 extras** (Steps 15, 16): spelling fixer `src/glossary_fix.py` (D-056, R-031) and glossary prompt `src/glossary_prompt.py` (D-059) built
+- [ ] **P15 Final test, once**: noisy test copies `src/p15_noisy_test.py` built (D-057)
+- [ ] **P16 Analysis**: `src/p16_dataset.py`, `src/p16_results.py`, `src/p16_error_sheet.py` built (D-058)
+- [ ] **P17 Wrap-up**: demo `src/demo_app.py`, release + model cards `src/p17_release.py` (D-060) built; paper not planned here
 
 ## 10. Current status
 
-**2026-12-28:** Stage 1 finished (B = Small+LoRA, dev_heldout WER 35.79; Turbo+LoRA 33.65). Recordings: 16 of 48 core speakers done and checked (dev 7/8: SPK_012-018; train 9/32: 021-024, 029-033; **test 0/8**). Transcripts typed: 0 (325 model-B drafts ready). P6 typing page and P7 freeze script built; P13 Stage 2 notebook built and tested on the Mac (D-055); Kaggle dry run waits for the owner. Older status below is history.
+**2026-12-28 (end of day):** **All code for P6-P17 is built, tested and pushed** (last commit `69271ad`). What is left needs the data or is the paper. Stage 1 finished (B = Small+LoRA, dev_heldout WER 35.79; Turbo+LoRA 33.65). Recordings: 16 of 48 core speakers done and checked (dev 7/8: SPK_012-018; train 9/32: 021-024, 029-033; **test 0/8**). Transcripts typed: 0 (325 model-B drafts ready). No Kaggle runs until 48 core speakers (owner rule). Older status below is history.
 
 **P0, P1, P2 done** (guide v1.0, glossary v1 + unseen words frozen, commit `9c81d49`). **P8 done: SPRING on Kaggle (`adityasuresh1010/spring-inx-tamil-flac`).** `ROADMAP.md` = step-by-step guide for the whole project.
 
@@ -162,7 +165,14 @@ Legend: [ ] not started, [~] in progress, [x] done
 
 ## 11. Next actions (in order)
 
-**Current (2026-12-28):** ✅ P13 built (`src/p13_prepare.py`, `notebooks/p13_stage2.ipynb`, Stage 2 options in `src/train_stage1.py`; D-055). **Owner decision (2026-12-28): no Kaggle runs (not even the dry run) until at least the 48 core speakers are recorded**; then upload the P13 data and run the notebook. Until then: only building and planning (no GPU). Recording priority unchanged: 8 test speakers first. Built since: glossary fixer (D-056), P12 notebook, P15 noisy test copies (D-057), P16 analysis scripts (D-058), demo page (P17).
+**Now (2026-12-28, end of day), in order — all code is built, only data work is left:**
+1. Owner + collectors: record the **8 test speakers** first (phones; clips 14-20 in real noise), then SPK_011, then the remaining train speakers (23 more to reach 32).
+2. Owner: record background noise files, separate sets for training and for test (D-050, `docs/data_collection_guide.md` section 5).
+3. Model, after each new train/dev speaker: `src/p6_prepare.py` then `src/check_speaker.py SPK_xxx` -> CHECK entry in `results/result_metrics.md` (never for test speakers).
+4. Owner types train/dev daily in the typing page (`src/transcribe_app.py`); owner and friend type test clips separately by ear.
+5. At 48 speakers typed: `src/p7_freeze.py` (STOP 0, TO DO 0) -> `--freeze`; `src/glossary_prompt.py` (real prompt list); commit + push; then Kaggle: P13 dry run, P12, P13 real runs (ROADMAP order).
+
+**Earlier (2026-12-28):** ✅ P13 built (`src/p13_prepare.py`, `notebooks/p13_stage2.ipynb`, Stage 2 options in `src/train_stage1.py`; D-055). **Owner decision (2026-12-28): no Kaggle runs (not even the dry run) until at least the 48 core speakers are recorded**; then upload the P13 data and run the notebook. Until then: only building and planning (no GPU). Recording priority unchanged: 8 test speakers first. Built since: glossary fixer (D-056), P12 notebook, P15 noisy test copies (D-057), P16 analysis scripts (D-058), demo page (P17).
 
 **Earlier (2026-12-25):** full plan from finished dataset to project end = `ROADMAP.md` P12-P17 (paper excluded; dates and items marked "proposed" wait for the owner's OK). First: (a) owner records the 8 test speakers next, on phones; (b) ✅ P6 typing tool built (ROADMAP P6): owner types the finished speakers; ✅ P7 freeze script built (run it after every typing day); next to build: the P13 Stage 2 notebook. Older items below are history.
 
@@ -199,6 +209,8 @@ Legend: [ ] not started, [~] in progress, [x] done
 Scope cuts for 1 month: no DoRA, 1 seed (3 seeds only for model C if time), no LLM corrector; Path 1 only as a cheap inference-time glossary prompt if time is left.
 
 ## 13. Session log (newest first)
+
+- **2026-12-28 (wrap-up of the build day):** everything built today is committed and pushed: P13 notebook (6d16806), glossary fixer (83acde8), P12 notebook (82313b6), P15 noisy test copies (9d61939), P16 analysis scripts (862f918), demo page (85b2ab7), glossary prompt + release package (69271ad). Phase checklist and next actions rewritten: **no code is left to build before the data**; next is recording (test speakers first), noise files, typing, freeze, then Kaggle. No new results.
 
 - **2026-12-28 (last code pieces, D-059, D-060):** glossary prompt: `src/glossary_prompt.py` (15 seen civic words most said in frozen train transcripts; `--preview` from train cards), `src/transcribe.py --prompt-file` (off by default, earlier results unchanged; checked on Mac: works, prompt not copied into output), `__prompt` runs in the P12 and P13 notebooks, switch in the demo; `src/test_glossary_prompt.py` ALL OK. Release: `src/p17_release.py` `dataset` (consenting speakers only, public fields only, frozen-hash check, long-number check against the card, licence required) and `model-card` (numbers from saved summaries); `src/test_p17.py` ALL OK on made-up data. **All code is built; everything left needs the recorded data, or is the paper.** Open question added: licence.
 

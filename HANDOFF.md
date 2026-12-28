@@ -208,7 +208,7 @@ Phases: Lane A = our dataset, Lane B = models. ✅ done · 🔄 in progress · �
 
 | # | Who | Task | How |
 |---|---|---|---|
-| 1 | owner | commit + push the uncommitted work | suggest a message; no AI co-author line |
+| 1 | owner | ✅ all work committed and pushed (69271ad) | — |
 | 2 | owner + collectors | **record the 8 test speakers** (phones, clips 14–20 in real noise), then SPK_011, then train | recorder on Render |
 | 3 | owner | record background noise files (separate files for train and test) for software noise mixing (D-050) | `docs/data_collection_guide.md` section 5 |
 | 4 | model | after each new speaker: `p6_prepare.py` then `check_speaker.py SPK_xxx` → new R-entry (CHECK) | test speakers: do **not** run check_speaker (it refuses) |
