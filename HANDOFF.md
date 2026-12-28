@@ -109,7 +109,7 @@ These come from `CLAUDE.md` (Claude reads it), `AGENTS.md` (Codex reads it) and 
 | `data/speaker_sheet.csv` | 60 speaker slots (IDs only). Core 48 = test SPK_001–008, dev SPK_011–018, train 32 slots; 12 stretch |
 | `app/recorder/` | web recorder (FastAPI + HTML/JS, Docker) used by 4 collectors |
 | `src/` | all code (see 3.3) |
-| `notebooks/` | Kaggle notebooks: `p10_zero_shot_baselines`, `p10b_indicconformer`, `p11_stage1_training`, `p13_stage2` |
+| `notebooks/` | Kaggle notebooks: `p10_zero_shot_baselines`, `p10b_indicconformer`, `p11_stage1_training`, `p12_esevai_baselines`, `p13_stage2` |
 
 **Git-ignored, local only:** `Datasets/` (SPRING tar.gz, 20 GB), `data/spring/` (FLAC + manifests), `data/private/`
 (recordings, speaker names, transcripts, drafts, P7 report), `Kaggle_results/` (raw Kaggle output zips), `.venv/`.
@@ -209,7 +209,7 @@ Phases: Lane A = our dataset, Lane B = models. ✅ done · 🔄 in progress · �
 | 4 | model | after each new speaker: `p6_prepare.py` then `check_speaker.py SPK_xxx` → new R-entry (CHECK) | test speakers: do **not** run check_speaker (it refuses) |
 | 5 | owner (+ friend for test) | type transcripts daily in the typing page; friend types test clips independently | `transcribe_app.py`; status `--status` |
 | 6 | owner (+ model reads the zip) | ✅ P13 notebook built (D-055). **Kaggle dry run:** `src/p13_prepare.py --dryrun`, upload `data/private/p13_upload_dryrun` as a private Kaggle dataset, run `notebooks/p13_stage2.ipynb` with `DRYRUN = True`, `RUN = "C-small"`: baseline → speedtest → train → evaluate; check `p13_results.zip` | dry-run numbers use draft labels: never report them |
-| 7 | model | ✅ glossary spelling-fixer built (D-056, R-031). Next builds (no GPU): P12 zero-shot notebook, noisy test copies, P16 analysis scripts | ROADMAP "Still to build" |
+| 7 | model | ✅ glossary spelling-fixer built (D-056, R-031). ✅ P12 notebook built. Next builds (no GPU): noisy test copies, P16 analysis scripts | ROADMAP "Still to build" |
 
 ### 7.2 After recording + typing (P7 → P17), with gates
 

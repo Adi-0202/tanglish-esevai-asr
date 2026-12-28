@@ -135,10 +135,12 @@ record -> P6 transcribe -> P7 freeze -> P12 baselines (dev) -> P13 Stage 2 (trai
 | ✅ Freeze script: manifests, leak checks, statistics, hashes | P7 | built 2026-12-25 |
 | ✅ `notebooks/p13_stage2.ipynb` + Stage 2 options in the trainer (start from a Stage 1 adapter, noise mixing, one dev check per epoch) + `src/p13_prepare.py` (Kaggle data folder) | P13 | built 2026-12-28 (D-055); Kaggle dry run next |
 | ✅ Glossary spelling-fixer `src/glossary_fix.py` (D-056, R-031) | P14 | built 2026-12-28; fix/harm on e-Sevai dev after P6 |
+| ✅ P12 baselines notebook `notebooks/p12_esevai_baselines.ipynb` (zero-shot + Stage 1 on our dev, with and without fixer) | P12 | built 2026-12-28; runs after the 48 speakers + freeze |
 | Noisy copies of the test clips (20 / 10 / 5 dB) | P15 | after the test noise is recorded |
 | Demo page | P17 | after P13 |
 
 ### P12 Baselines on our data
+**How (built 2026-12-28):** `notebooks/p12_esevai_baselines.ipynb` on Kaggle, same e-Sevai dataset as P13 (`src/p13_prepare.py`). Runs A, Medium, Turbo, IndicConformer (zero-shot) and B, Turbo+SPRING (Stage 1) on our dev with the frozen decoding, scores each, and scores each again after the glossary fixer (`__fix`, helped/hurt counts). Re-run continues where it stopped. Send `p12_results.zip`; WER_translit afterwards on the Mac.
 - **What:** run on our **dev** set: Whisper-Small (A), Medium, Turbo and IndicConformer without training; then the Stage 1 models B and Turbo+LoRA.
 - **Why:** gives the "before" numbers. The gap between B and C is the main result.
 - **Output:** dev table with WER, CER, civic-word error, acronym, number/code and looping rates.
