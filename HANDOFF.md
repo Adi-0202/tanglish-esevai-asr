@@ -215,7 +215,7 @@ Phases: Lane A = our dataset, Lane B = models. ✅ done · 🔄 in progress · �
 
 | # | Who | Task | How |
 |---|---|---|---|
-| 1 | owner | ✅ all work committed and pushed (69271ad) | — |
+| 1 | owner | ✅ all work committed and pushed (last: `addc34b`, 2026-12-28: audit fixes D-061–D-065, re-score R-035) | — |
 | 2 | owner + collectors | **record the 8 test speakers** (phones, clips 14–20 in real noise), then SPK_011, then train | recorder on Render |
 | 3 | owner | record background noise files (separate files for train and test) for software noise mixing (D-050) | `docs/data_collection_guide.md` section 5 |
 | 4 | model | after each new speaker: `p6_prepare.py` then `check_speaker.py SPK_xxx` → new R-entry (CHECK) | test speakers: do **not** run check_speaker (it refuses) |
@@ -292,6 +292,8 @@ train/dev.
 - Medium+LoRA diverges at lr 5e-4 → use 1e-4; the trainer has a divergence guard (D-044).
 - Private HF storage can fill up (full fine-tune repo hit ~75 GB) → upload only `best/` + `last/`, delete old copies.
 - Kaggle notebooks clone GitHub → unpushed code = old code on Kaggle.
+- Pushing from the model's shell: the Mac's saved GitHub login (gh / keychain) is expired, so `git push` there fails with "could not read Username". Let the owner push from Terminal (or run `gh auth login`); never write a token into the repo, the remote URL or git config.
+- Relaxed scoring once depended on Python set order (ஐடி = ID or IT); fixed by sorting (D-065). Any new map built from a set must iterate in sorted order, or scores change between runs.
 - Render's disk is wiped on sleep → all recordings live in the HF dataset, never only on Render.
 - A re-recorded clip needs its transcript typed again (transcript belongs to a take, D-051).
 - Test clips: no model draft, no card hints; settle differences only as the `final` user (D-053).

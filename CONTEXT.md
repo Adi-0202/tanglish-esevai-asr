@@ -7,7 +7,7 @@
 > 4. Any decision (what, why, date) also goes into `docs/decision_log.md`.
 > 5. Git: commits are made by the owner only. **Never add Claude/AI as author or co-author** (no `Co-Authored-By` lines).
 
-Last updated: 2026-12-28 night (audit fixes committed as 4805575; SPRING dev re-scored with the new metrics, R-035 / D-065; 17 of 48 speakers recorded)
+Last updated: 2026-12-28 night (audit fixes + R-035 re-score committed and pushed, last code commit addc34b; 17 of 48 speakers recorded; next = recording)
 
 > **New model?** Read `HANDOFF.md` first: the full guide to the project, rules, file map, progress and what is pending.
 
@@ -154,7 +154,7 @@ All tools below are **built and tested**; none has run on real e-Sevai data yet 
 
 ## 10. Current status
 
-**2026-12-28 (late): independent audit fixed (D-061 to D-064, R-033, R-034), committed as 4805575 (owner to push).** All SPRING dev score files now also carry the new columns (R-035); two small scorer fixes (D-065). A read-only reviewer listed the project's flaws in 4 groups; each group was fixed and re-checked by a fresh read-only reviewer until it came back solved. All 15 test suites pass. The recorder change goes live only after commit + push (Render redeploys).
+**2026-12-28 (night): everything is committed and pushed** (`4805575` audit fixes D-061 to D-064 + R-033/R-034; `addc34b` re-score R-035 + scorer fixes D-065). Render redeploys the safer recorder with the v2 consent text from the push. All SPRING dev score files carry the new columns (WER_fair, fair number/code exact, civic core); old numbers unchanged except IndicConformer CTC relaxed (R-035). All 15 test suites pass. Corrected-consent message sent to the 24 earlier speakers. Nothing to rerun on Kaggle: model B and every Stage 1 result stand (the trainer fixes apply to Stage 2 runs only). **Only data work is left:** record, type, freeze, then Kaggle.
 
 **2026-12-28 (end of day):** **All code for P6-P17 is built, tested and pushed** (last commit `69271ad`). What is left needs the data or is the paper. Stage 1 finished (B = Small+LoRA, dev_heldout WER 35.79; Turbo+LoRA 33.65). Recordings: 17 of 48 core speakers done and checked (dev 7/8: SPK_012-018; train 10/32: 021-024, 029-034; **test 0/8**). Transcripts typed: 0 (345 model-B drafts ready). No Kaggle runs until 48 core speakers (owner rule). Older status below is history.
 
@@ -169,7 +169,7 @@ All tools below are **built and tested**; none has run on real e-Sevai data yet 
 ## 11. Next actions (in order)
 
 **After the audit (2026-12-28, late), do these first:**
-- Owner: commit + push the audit fixes (Render then redeploys the safer recorder with the v2 consent text).
+- ✅ Audit fixes and R-035 committed and pushed (2026-12-28). Owner: open the recorder once and check the consent text shows version 2 (Render redeploy).
 - Owner: ask sir about ethics clearance (left for later). Done 2026-12-28: corrected-consent message sent to the 24 speakers who saw the old wording.
 - Collectors: record the remaining **train** speakers on **phones** where possible (D-061: P7 warns if fewer than 1 in 3 train speakers used a phone).
 - Friend (never saw the dev cards or drafts): after test typing, do the **Blind dev check** on the typing page (about 40 dev clips), then `src/blind_dev_check.py` -> CHECK entry.
@@ -199,8 +199,8 @@ All tools below are **built and tested**; none has run on real e-Sevai data yet 
 4. ✅ **P11 done (R-011).** Was: on Kaggle set `MODE="train"`, `TRAIN_SET="train_full.tsv"`, `PACK=False`, `EPOCHS=3` (D-041, ~10.8 h; if PAUSED, re-run cell 4 to resume), send `p11_results.zip`; then `MODE="evaluate"` (beam-5 on dev_heldout) -> model B. Earlier: owner commits + pushes; on Kaggle: add secret `HF_TOKEN` (HF write token), attach SPRING datasets, GPU T4, Internet on; run notebook with `MODE = "speedtest"` (~15 min), send `p11_results.zip`. Then choose train size + packing, run `MODE = "train"` (re-run to resume), then `MODE = "evaluate"` (dev only).
 
 ## 12. Open questions for the owner
-- **Ethics clearance (D-063):** does the college need an ethics / IRB approval for recording people? Ask sir now, before more speakers; note the answer in the paper.
-- **Consent wording (D-063):** speakers recorded before 2026-12-28 saw the old line "name and phone never stored with the audio" (they are stored in a separate private file). Suggested: send them one short message with the corrected wording and the offer to delete; or move `private/personal.jsonl` to a separate private repo (your choice; it deletes data online).
+- **Ethics clearance (D-063):** does the college need an ethics / IRB approval for recording people? Owner left this for later; ask sir before the paper and note the answer there.
+- ✅ **Consent wording (D-063):** the 24 speakers recorded before 2026-12-28 got a short message with the corrected wording and the offer to delete (2026-12-28). If anyone asks for deletion: remove their rows/clips from the private HF dataset and mark them `dropped` in `data/speaker_sheet.csv`.
 - Licence for the public dataset and adapters (needed only at P17 release): e.g. CC BY 4.0 (anyone, with credit) or CC BY-NC 4.0 (no commercial use). Ask sir if the college has a rule.
 - SLT-Eval 2027 (deadline 2027-01-22): main target or backup? (ask sir)
 - **Parked (do last, only if time):** Stage 2 ablation with weighted loss on English / switch points / Tamil endings (D-037, `docs/literature_check_novelty.md`). Cite as extension of arXiv 2510.18724 + 2606.06985.
@@ -224,6 +224,7 @@ Scope cuts for 1 month: no DoRA, 1 seed (3 seeds only for model C if time), no L
 
 ## 13. Session log (newest first)
 
+- **2026-12-28 (night, wrap-up):** committed `addc34b` and pushed both commits (the saved GitHub login on the Mac is expired; the owner pushed `4805575`, the model pushed `addc34b` with a token the owner gave once, not stored). CONTEXT / HANDOFF updated so Claude or Codex can continue: next = recording (test speakers first).
 - **2026-12-28 (night, re-score R-035 / D-065):** owner sent a corrected-consent message to the 24 earlier speakers (ethics question left for later). Re-scored all 11 SPRING dev outputs on the Mac with the new metrics (no model run, test not touched): every old number identical except IndicConformer CTC relaxed (a run-to-run wobble from set order, ஐடி = ID/IT; fixed, D-065); fair view now splits `forty-five` before digits (D-065). R-019 comparisons redone with the exact p: only Turbo beats B (p 0.0004, Holm 0.0021) under WER and WER_fair. Tests: all suites pass.
 
 - **2026-12-28 (independent audit + fixes, D-061 to D-064):** owner asked for a read-only subagent with no project background to list the project's mistakes; it found 17 confirmed + 9 suspected issues. Fixed in 4 groups, each re-checked by a fresh read-only reviewer: (1) recorder can no longer overwrite its online tables (restore-or-refuse, merge before every upload, deletes pushed at once; `app/recorder/test_restore.py`) and transcripts are backed up (`src/backup_transcripts.py`); (2) format-fair WER / number / civic-core scores, civic core as the headline, exact sign-flip test with a fixed 3-test family, seed mean, blind dev check (friend only, no card hints), agreement from text saved before "final" opened the clip, C-small-nonoise required, device-mix warning; (3) consent wording v2 + `consent_version`, freeze with `dropped` / `partial` speakers, SpecAugment docs corrected, grad-accumulation leftover dropped (+ guard), training noise seeded, fixer knows only seen words (`--scope all` = labelled upper bound), requirements + lock; (4) SPRING speaker-overlap check (R-033: no clear sign; "recording-disjoint, not proven speaker-disjoint"), decoding-cap check (R-034), written limitations. Nothing committed yet.
