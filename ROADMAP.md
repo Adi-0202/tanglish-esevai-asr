@@ -138,7 +138,7 @@ record -> P6 transcribe -> P7 freeze -> P12 baselines (dev) -> P13 Stage 2 (trai
 | ✅ P12 baselines notebook `notebooks/p12_esevai_baselines.ipynb` (zero-shot + Stage 1 on our dev, with and without fixer) | P12 | built 2026-12-28; runs after the 48 speakers + freeze |
 | ✅ Noisy copies of the test clips (20 / 10 / 5 dB): `src/p15_noisy_test.py` + `src/test_p15.py` (D-057) | P15 | built 2026-12-28; run once at P15, after the lock and the test-noise recording |
 | ✅ P16 analysis scripts: `src/p16_dataset.py` (dataset description + per-clip info), `src/p16_results.py` (main table, planned comparisons, breakdowns, what Stage 2 fixed, noise), `src/p16_error_sheet.py` (blind sheet for ~150 hand-labelled errors + worked examples), test `src/test_p16.py` (D-058) | P16 | built 2026-12-28; `p16_dataset.py --preview` works on recordings so far (never reported) |
-| Demo page | P17 | after P13 |
+| ✅ Demo page `src/demo_app.py` + `src/demo_app.html` (speak / upload / our dev clip -> A, B, C side by side, civic words + codes marked, optional fixer, word errors when the sentence is known), test `src/test_demo_app.py` | P17 | built 2026-12-28; A and B work now, C appears after P13 |
 
 ### P12 Baselines on our data
 **How (built 2026-12-28):** `notebooks/p12_esevai_baselines.ipynb` on Kaggle, same e-Sevai dataset as P13 (`src/p13_prepare.py`). Runs A, Medium, Turbo, IndicConformer (zero-shot) and B, Turbo+SPRING (Stage 1) on our dev with the frozen decoding, scores each, and scores each again after the glossary fixer (`__fix`, helped/hurt counts). Re-run continues where it stopped. Send `p12_results.zip`; WER_translit afterwards on the Mac.
@@ -209,7 +209,7 @@ room, clip length, English share, example copying), `fixed --before B --after C`
 - **Human rating study** (D-045, D-046), only if raters are available.
 
 ### P17 Wrap-up
-- **Demo (proposed):** a small local page: speak -> transcript -> civic words and codes highlighted, with A, B and C side by side. Useful for the viva.
+- **Demo (built 2026-12-28, `.venv/bin/python src/demo_app.py` -> http://127.0.0.1:8770):** a small local page: speak -> transcript -> civic words and codes highlighted, with A, B and C side by side. Useful for the viva.
 - Dataset package: only speakers who agreed to public release, no names, with a data card. Model card for C.
 - Clean repository, one command per table and figure, final `CONTEXT.md`.
 - Then the paper (not planned here).

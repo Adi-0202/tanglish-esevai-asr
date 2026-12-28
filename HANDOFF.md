@@ -141,6 +141,7 @@ These come from `CLAUDE.md` (Claude reads it), `AGENTS.md` (Codex reads it) and 
   `transcribe_app.py` + `transcribe_app.html` (typing page, http://127.0.0.1:8765), `p7_freeze.py` (leak checks + freeze).
 - **P15:** `p15_noisy_test.py` (test package + noisy copies at 20/10/5 dB, D-057; mixing in `noise_mix.py`), test `test_p15.py`.
 - **P16:** `p16_dataset.py` (dataset description; `--preview` on recordings so far), `p16_results.py` (table / compare / breakdown / fixed / noise from `results/scores/*.utts.tsv` -> `results/p16/`), `p16_error_sheet.py` (blind error sheet, tally, worked examples; D-058), test `test_p16.py`.
+- **P17:** `demo_app.py` + `demo_app.html` (local demo, http://127.0.0.1:8770; systems A, B, C by default, `--systems A B T` etc.; only dev clips offered), test `test_demo_app.py`.
 - **P14 extras:** `glossary_fix.py` (glossary spelling-fixer, D-056; `--ref` gives helped/hurt), test `test_glossary_fix.py`.
 - **Rating study (optional):** `rating_sheet.py`, `metric_agreement.py`.
 - **Tests:** `test_p9.py`, `test_p6.py`, `test_p6_app.py`, `test_p7.py` — run them after touching the related code.
@@ -211,7 +212,7 @@ Phases: Lane A = our dataset, Lane B = models. ✅ done · 🔄 in progress · �
 | 4 | model | after each new speaker: `p6_prepare.py` then `check_speaker.py SPK_xxx` → new R-entry (CHECK) | test speakers: do **not** run check_speaker (it refuses) |
 | 5 | owner (+ friend for test) | type transcripts daily in the typing page; friend types test clips independently | `transcribe_app.py`; status `--status` |
 | 6 | owner (+ model reads the zip) | ✅ P13 notebook built (D-055). **Owner rule: no Kaggle runs until the 48 core speakers are recorded.** Then: `src/p13_prepare.py --dryrun`, upload `data/private/p13_upload_dryrun` as a private Kaggle dataset, run `notebooks/p13_stage2.ipynb` with `DRYRUN = True`, `RUN = "C-small"`: baseline → speedtest → train → evaluate; check `p13_results.zip` | dry-run numbers use draft labels: never report them |
-| 7 | model | ✅ glossary spelling-fixer built (D-056, R-031). ✅ P12 notebook and ✅ P15 noisy test copies (D-057) built. ✅ P16 analysis scripts built (D-058). Nothing big left to build before the data; next: demo page (P17) or paper skeleton if the owner wants | ROADMAP "Still to build" |
+| 7 | model | ✅ glossary spelling-fixer built (D-056, R-031). ✅ P12 notebook and ✅ P15 noisy test copies (D-057) built. ✅ P16 analysis scripts built (D-058). ✅ Demo page built (P17; C shows once P13 has run). Nothing left to build before the data; optional: paper skeleton | ROADMAP "Still to build" |
 
 ### 7.2 After recording + typing (P7 → P17), with gates
 

@@ -162,7 +162,7 @@ Legend: [ ] not started, [~] in progress, [x] done
 
 ## 11. Next actions (in order)
 
-**Current (2026-12-28):** ✅ P13 built (`src/p13_prepare.py`, `notebooks/p13_stage2.ipynb`, Stage 2 options in `src/train_stage1.py`; D-055). **Owner decision (2026-12-28): no Kaggle runs (not even the dry run) until at least the 48 core speakers are recorded**; then upload the P13 data and run the notebook. Until then: only building and planning (no GPU). Recording priority unchanged: 8 test speakers first. Built since: glossary fixer (D-056), P12 notebook, P15 noisy test copies (D-057), P16 analysis scripts (D-058).
+**Current (2026-12-28):** ✅ P13 built (`src/p13_prepare.py`, `notebooks/p13_stage2.ipynb`, Stage 2 options in `src/train_stage1.py`; D-055). **Owner decision (2026-12-28): no Kaggle runs (not even the dry run) until at least the 48 core speakers are recorded**; then upload the P13 data and run the notebook. Until then: only building and planning (no GPU). Recording priority unchanged: 8 test speakers first. Built since: glossary fixer (D-056), P12 notebook, P15 noisy test copies (D-057), P16 analysis scripts (D-058), demo page (P17).
 
 **Earlier (2026-12-25):** full plan from finished dataset to project end = `ROADMAP.md` P12-P17 (paper excluded; dates and items marked "proposed" wait for the owner's OK). First: (a) owner records the 8 test speakers next, on phones; (b) ✅ P6 typing tool built (ROADMAP P6): owner types the finished speakers; ✅ P7 freeze script built (run it after every typing day); next to build: the P13 Stage 2 notebook. Older items below are history.
 
@@ -198,6 +198,8 @@ Legend: [ ] not started, [~] in progress, [x] done
 Scope cuts for 1 month: no DoRA, 1 seed (3 seeds only for model C if time), no LLM corrector; Path 1 only as a cheap inference-time glossary prompt if time is left.
 
 ## 13. Session log (newest first)
+
+- **2026-12-28 (demo page, P17):** `src/demo_app.py` + `src/demo_app.html`, local only (http://127.0.0.1:8770). Speak (max 30 s), upload a file, or pick one of our dev clips (never test or train); A, B, C transcribe one after another with the frozen decoding; text in our writing style, civic words (seen / never in training), codes and numbers coloured; glossary fixer as a switch; with a known sentence: word errors, civic words right, codes right. C (and C-turbo, D) show "not trained yet" until their adapters are on HF. Tried on a dev clip (A, B ran on mps; C message shown) and on raw audio; `src/test_demo_app.py` ALL OK. No result recorded (demo check only).
 
 - **2026-12-28 (P16 analysis scripts, D-058):** `src/p16_dataset.py` (dataset description: size, speakers, audio, language vs SPRING, civic words, card use + example copying; writes per-clip info), `src/p16_results.py` (`table` with civic seen/unseen, codes, acronyms, switch points, endings, loops + "all codes right" task view; `compare` = paired speaker bootstrap + Holm; `breakdown`; `fixed` = what Stage 2 fixed / broke by word type; `noise`), `src/p16_error_sheet.py` (blind sheet of ~150 error pieces from A/B/C, `tally`, worked examples). `src/test_p16.py` on made-up score files: ALL OK. Checked on SPRING dev score files: table numbers equal the saved summaries (B WER 35.79, English accuracy 81.87, ending error 32.93); outputs went to a temp folder, nothing reported. `p16_dataset.py --preview` on the 16 recorded speakers works (draft labels, never reported). Nothing big left to build before the data.
 
