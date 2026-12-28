@@ -138,6 +138,8 @@ record -> P6 transcribe -> P7 freeze -> P12 baselines (dev) -> P13 Stage 2 (trai
 | ✅ P12 baselines notebook `notebooks/p12_esevai_baselines.ipynb` (zero-shot + Stage 1 on our dev, with and without fixer) | P12 | built 2026-12-28; runs after the 48 speakers + freeze |
 | ✅ Noisy copies of the test clips (20 / 10 / 5 dB): `src/p15_noisy_test.py` + `src/test_p15.py` (D-057) | P15 | built 2026-12-28; run once at P15, after the lock and the test-noise recording |
 | ✅ P16 analysis scripts: `src/p16_dataset.py` (dataset description + per-clip info), `src/p16_results.py` (main table, planned comparisons, breakdowns, what Stage 2 fixed, noise), `src/p16_error_sheet.py` (blind sheet for ~150 hand-labelled errors + worked examples), test `src/test_p16.py` (D-058) | P16 | built 2026-12-28; `p16_dataset.py --preview` works on recordings so far (never reported) |
+| ✅ Glossary prompt `src/glossary_prompt.py` + `transcribe.py --prompt-file` + `__prompt` runs in the P12/P13 notebooks + switch in the demo (D-059), test `src/test_glossary_prompt.py` | P14 | built 2026-12-28; real list after the freeze |
+| ✅ Release package + model cards `src/p17_release.py` (consenting speakers only, privacy checks, D-060), test `src/test_p17.py` | P17 | built 2026-12-28; run after P15/P16 |
 | ✅ Demo page `src/demo_app.py` + `src/demo_app.html` (speak / upload / our dev clip -> A, B, C side by side, civic words + codes marked, optional fixer, word errors when the sentence is known), test `src/test_demo_app.py` | P17 | built 2026-12-28; A and B work now, C appears after P13 |
 
 ### P12 Baselines on our data

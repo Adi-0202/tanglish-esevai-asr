@@ -9,6 +9,9 @@ Resumable: ids already in --out are skipped, results are appended batch by batch
         --audio-dir data/spring/flac --out results/hyp/A_dev300.tsv --limit 40
     # Kaggle: --audio-dir /kaggle/input  (fp16 on GPU automatically)
 
+Glossary prompt (P14, D-059): --prompt-file data/glossary/prompt_v1.txt gives Whisper the 15 civic words as previous
+text (name the output ...__prompt). Off by default: every earlier result used no prompt.
+
 If the manifest is a TEST set, log the run in logs/test_access_log.md first.
 """
 import argparse
@@ -33,6 +36,7 @@ def main():
     ap.add_argument("--limit", type=int, default=0, help="only the first N utterances (0 = all)")
     ap.add_argument("--batch", type=int, default=8)
     ap.add_argument("--beams", type=int, default=BEAMS)
+    ap.add_argument("--prompt-file", default=None, help="glossary prompt text (P14, D-059); default: no prompt")
     a = ap.parse_args()
 
     rows = [r for r in load_manifest(a.manifest) if not r.get("drop_reason")]
@@ -52,6 +56,11 @@ def main():
     dtype = torch.float16 if dev == "cuda" else torch.float32
     proc = WhisperProcessor.from_pretrained(a.model)
     model = WhisperForConditionalGeneration.from_pretrained(a.model, torch_dtype=dtype).to(dev).eval()
+    prompt = {}
+    if a.prompt_file:
+        text = Path(a.prompt_file).read_text(encoding="utf-8").strip()
+        prompt = {"prompt_ids": proc.get_prompt_ids(text, return_tensors="pt").to(dev)}
+        print(f"glossary prompt ({prompt['prompt_ids'].shape[-1]} tokens): {text}")
     new_file = not out.exists()
     f = open(out, "a", encoding="utf-8", newline="")
     w = csv.writer(f, delimiter="\t", quoting=csv.QUOTE_NONE, escapechar="\\")
@@ -64,7 +73,7 @@ def main():
         audio_s += sum(len(x) for x in audios) / 16000
         feats = proc(audios, sampling_rate=16000, return_tensors="pt").input_features.to(dev, dtype)
         with torch.no_grad():
-            ids = model.generate(feats, language=LANG, task=TASK, num_beams=a.beams, max_new_tokens=MAX_NEW)
+            ids = model.generate(feats, language=LANG, task=TASK, num_beams=a.beams, max_new_tokens=MAX_NEW, **prompt)
         hyps = proc.batch_decode(ids, skip_special_tokens=True)
         for r, h, x in zip(chunk, hyps, audios):
             w.writerow([r["utt_id"], " ".join(h.replace("\t", " ").split()), f"{len(x) / 16000:.2f}"])

@@ -77,6 +77,8 @@ audio{width:100%;margin:6px 0}
         <textarea id="ref" placeholder="Type the sentence to count word errors. Filled in for typed dev clips."></textarea></div>
       <label class="check" id="fixbox"><input type="checkbox" id="fix"><span><b>Glossary spelling-fixer</b>
         <small>fixes near-miss civic words and codes (PDF 502 → PDS-502); never adds words</small></span></label>
+      <label class="check" id="promptbox" style="margin-top:10px"><input type="checkbox" id="prompt"><span><b>Glossary prompt</b>
+        <small id="promptinfo">gives Whisper 15 likely civic words before it listens; watch for words it invents</small></span></label>
       <button class="btn primary block" id="go" type="button" disabled style="margin-top:14px">Transcribe</button>
     </section>
   </div>
@@ -164,6 +166,7 @@ $("#mode").onclick=e=>{
   if(mode!=="clip")$("#ref").value="";ready();
 };
 $("#fix").onchange=()=>$("#fixbox").classList.toggle("on",$("#fix").checked);
+$("#prompt").onchange=()=>$("#promptbox").classList.toggle("on",$("#prompt").checked);
 
 /* ---------- results */
 function words(ws){
@@ -195,7 +198,7 @@ function draw(res){$("#results").innerHTML=systems.map(s=>card(s,res[s.key])).jo
 
 $("#go").onclick=async()=>{
   busy=true;ready();const res={};draw(res);
-  const base={fix:$("#fix").checked,ref:$("#ref").value.trim()};
+  const base={fix:$("#fix").checked,prompt:$("#prompt").checked,ref:$("#ref").value.trim()};
   if(mode==="clip")base.clip=clipId;else base.pcm16=pcm;
   $("#refpanel").hidden=true;
   for(const s of systems){
@@ -215,6 +218,9 @@ $("#go").onclick=async()=>{
   try{
     systems=await api("/api/systems");
     document.documentElement.style.setProperty("--n",systems.length);draw({});
+    const pr=await api("/api/prompt");
+    if(pr.text){$("#promptinfo").textContent=(pr.preview?"(preview list from the cards) ":"")+pr.text}
+    else{$("#prompt").disabled=true;$("#promptinfo").textContent="no prompt list yet: run src/glossary_prompt.py --preview"}
     clips=await api("/api/clips");
     $("#clip").innerHTML=`<option value="">${clips.length?`choose one of ${clips.length} dev clips`:"no dev clips on this Mac"}</option>`+
       clips.map(c=>`<option value="${esc(c.id)}">${esc(c.id)} · ${esc(c.topic)} · ${c.dur.toFixed(1)} s${c.ref?" · typed":""}${c.room!=="quiet"?" · noisy room":""}</option>`).join("");

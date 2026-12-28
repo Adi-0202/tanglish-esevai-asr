@@ -179,6 +179,7 @@ Legend: [ ] not started, [~] in progress, [x] done
 4. ✅ **P11 done (R-011).** Was: on Kaggle set `MODE="train"`, `TRAIN_SET="train_full.tsv"`, `PACK=False`, `EPOCHS=3` (D-041, ~10.8 h; if PAUSED, re-run cell 4 to resume), send `p11_results.zip`; then `MODE="evaluate"` (beam-5 on dev_heldout) -> model B. Earlier: owner commits + pushes; on Kaggle: add secret `HF_TOKEN` (HF write token), attach SPRING datasets, GPU T4, Internet on; run notebook with `MODE = "speedtest"` (~15 min), send `p11_results.zip`. Then choose train size + packing, run `MODE = "train"` (re-run to resume), then `MODE = "evaluate"` (dev only).
 
 ## 12. Open questions for the owner
+- Licence for the public dataset and adapters (needed only at P17 release): e.g. CC BY 4.0 (anyone, with credit) or CC BY-NC 4.0 (no commercial use). Ask sir if the college has a rule.
 - SLT-Eval 2027 (deadline 2027-01-22): main target or backup? (ask sir)
 - **Parked (do last, only if time):** Stage 2 ablation with weighted loss on English / switch points / Tamil endings (D-037, `docs/literature_check_novelty.md`). Cite as extension of arXiv 2510.18724 + 2606.06985.
 
@@ -198,6 +199,8 @@ Legend: [ ] not started, [~] in progress, [x] done
 Scope cuts for 1 month: no DoRA, 1 seed (3 seeds only for model C if time), no LLM corrector; Path 1 only as a cheap inference-time glossary prompt if time is left.
 
 ## 13. Session log (newest first)
+
+- **2026-12-28 (last code pieces, D-059, D-060):** glossary prompt: `src/glossary_prompt.py` (15 seen civic words most said in frozen train transcripts; `--preview` from train cards), `src/transcribe.py --prompt-file` (off by default, earlier results unchanged; checked on Mac: works, prompt not copied into output), `__prompt` runs in the P12 and P13 notebooks, switch in the demo; `src/test_glossary_prompt.py` ALL OK. Release: `src/p17_release.py` `dataset` (consenting speakers only, public fields only, frozen-hash check, long-number check against the card, licence required) and `model-card` (numbers from saved summaries); `src/test_p17.py` ALL OK on made-up data. **All code is built; everything left needs the recorded data, or is the paper.** Open question added: licence.
 
 - **2026-12-28 (demo page, P17):** `src/demo_app.py` + `src/demo_app.html`, local only (http://127.0.0.1:8770). Speak (max 30 s), upload a file, or pick one of our dev clips (never test or train); A, B, C transcribe one after another with the frozen decoding; text in our writing style, civic words (seen / never in training), codes and numbers coloured; glossary fixer as a switch; with a known sentence: word errors, civic words right, codes right. C (and C-turbo, D) show "not trained yet" until their adapters are on HF. Tried on a dev clip (A, B ran on mps; C message shown) and on raw audio; `src/test_demo_app.py` ALL OK. No result recorded (demo check only).
 
